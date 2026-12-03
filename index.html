@@ -1,11 +1,12 @@
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trợ giảng AI Song ngữ (Lớp 1–9) – Khám phá Xứ Lạng</title>
+  <title>Trợ giảng AI Song ngữ (Lớp 1–9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1d4ed8;
@@ -13,7 +14,6 @@
       --primary-light: #3b82f6;
       --teal: #0d9488;
       --accent: #f97316;
-      --accent-dark: #ea580c;
       --success: #10b981;
       --bg: #f4f7fb;
       --card: #ffffff;
@@ -37,9 +37,9 @@
       min-height: 100vh;
     }
 
-    /* ===== TOP NAVBAR (PHONG CÁCH MẪU) ===== */
+    /* ===== TOP NAVBAR ===== */
     header {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid #e2e8f0;
       padding: 12px 20px;
@@ -99,75 +99,30 @@
     }
 
     /* ===== NÚT BẤM ===== */
-    button, select, input {
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
+    button, select, input { font-family: inherit; font-size: 0.88rem; }
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      text-decoration: none;
+      border: none; border-radius: 10px; padding: 9px 14px; cursor: pointer;
+      font-weight: 600; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; white-space: nowrap; text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-nav {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-    }
-    .btn-nav:hover {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #bae6fd;
-    }
+    .btn-nav { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+    .btn-nav:hover { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
     .btn-pill-cta {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+      border-radius: 999px; padding: 9px 18px; font-weight: 700;
       box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
     }
-    .btn-pill-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
+    .btn-pill-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
-    .btn-teal {
-      background: linear-gradient(135deg, #0d9488, #0f766e);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-    }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); }
     .btn-teal:hover { transform: translateY(-1px); }
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-    }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
     .btn-success:hover { transform: translateY(-1px); }
-    .btn-accent {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
-    }
-    .btn-outline {
-      background: #fff;
-      color: #1e40af;
-      border: 1px solid #cbd5e1;
-    }
+    .btn-accent { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28); }
+    .btn-outline { background: #fff; color: #1e40af; border: 1px solid #cbd5e1; }
     .btn-outline:hover { background: #eff6ff; border-color: #93c5fd; }
     .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
     .btn-icon-round {
@@ -176,88 +131,45 @@
     }
     .btn-icon-round:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
 
-    /* ===== HERO BANNER XỨ LẠNG ===== */
+    /* ===== HERO BANNER PHONG CẢNH THUNG LŨNG BẮC SƠN - LẠNG SƠN ===== */
     .hero-banner {
       position: relative;
       background:
-        linear-gradient(100deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.52) 55%, rgba(13, 148, 136, 0.35) 100%),
+        linear-gradient(100deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.48) 60%, rgba(13, 148, 136, 0.3) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/1600px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg') center/cover no-repeat,
         url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #fff;
-      padding: 46px 20px 64px;
+      padding: 44px 20px 64px;
       overflow: hidden;
     }
     .hero-inner {
       max-width: 1180px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
     }
-    .hero-text {
-      max-width: 680px;
-    }
+    .hero-text { max-width: 760px; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 15px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
     }
     .hero-banner h2 {
       margin: 0 0 10px;
-      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.2;
-      text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800; line-height: 1.25;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.35);
     }
     .hero-banner p {
-      margin: 0 0 20px;
-      font-size: 0.98rem;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 600px;
+      margin: 0 0 20px; font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.94); max-width: 650px;
     }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .hero-pill {
-      background: rgba(255, 255, 255, 0.94);
-      color: #0f172a;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.95); color: #0f172a;
+      padding: 8px 15px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .hero-script {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      color: #fef08a;
-      text-shadow: 0 4px 16px rgba(0,0,0,0.45);
-      text-align: right;
-      line-height: 1.15;
-    }
-    .hero-script span {
-      display: block;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #fff;
-      margin-top: 6px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 6px;
     }
 
     /* ===== LAYOUT CHÍNH ===== */
@@ -271,26 +183,20 @@
       z-index: 10;
     }
 
-    /* ===== 5 THẺ KHÁM PHÁ XỨ LẠNG (GIỐNG ẢNH MẪU) ===== */
+    /* ===== 5 THẺ KHÁM PHÁ THỰC TẾ LẠNG SƠN ===== */
     .cards-5-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
     .topic-card {
-      border-radius: 18px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 18px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: var(--shadow-md);
       border: 2px solid rgba(255,255,255,0.85);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .topic-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.18);
-    }
+    .topic-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.18); }
     .tc-blue   { background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); }
     .tc-amber  { background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%); }
     .tc-purple { background: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 100%); }
@@ -298,56 +204,24 @@
     .tc-green  { background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%); }
 
     .tc-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 13px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      background: #cbd5e1;
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      border-radius: 13px; overflow: hidden; margin-bottom: 10px; background: #cbd5e1;
     }
     .tc-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease;
     }
     .topic-card:hover .tc-img-wrap img { transform: scale(1.06); }
     .tc-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0f172a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(255, 255, 255, 0.94); color: #0f172a;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-    .tc-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0 0 5px;
-    }
-    .tc-desc {
-      font-size: 0.78rem;
-      color: #475569;
-      margin: 0 0 12px;
-      line-height: 1.45;
-      flex: 1;
-    }
+    .tc-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin: 0 0 5px; }
+    .tc-desc { font-size: 0.78rem; color: #475569; margin: 0 0 12px; line-height: 1.45; flex: 1; }
     .tc-btn {
-      width: 100%;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: filter 0.2s;
+      width: 100%; padding: 8px 10px; border: none; border-radius: 10px;
+      font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: filter 0.2s;
     }
     .tc-blue .tc-btn   { background: #bae6fd; color: #0369a1; }
     .tc-amber .tc-btn  { background: #fde68a; color: #92400e; }
@@ -358,37 +232,16 @@
 
     /* ===== PANEL TRỢ GIẢNG ===== */
     .panel {
-      background: var(--card);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
+      background: var(--card); border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
     }
-
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 18px;
-    }
+    .status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: 999px; font-weight: 600; font-size: 0.8rem;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
     }
-    .badge::before {
-      content: "";
-      width: 8px; height: 8px; border-radius: 50%; background: #3b82f6;
-    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; }
     .badge.ai-on { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .badge.ai-on::before { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
     .audio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -398,33 +251,18 @@
     }
 
     /* ===== BỘ LỌC TRA CỨU ===== */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      align-items: end;
-    }
-    .field label {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px;
-    }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: end; }
+    .field label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
     .step-num {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #dbeafe; color: #1d4ed8; font-size: 0.74rem; font-weight: 800;
+      width: 20px; height: 20px; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-size: 0.74rem; font-weight: 800;
     }
     .field select, .field input {
       width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
       border-radius: 10px; background: #fff; color: var(--text); transition: all 0.2s;
     }
-    .field select:focus, .field input:focus {
-      outline: none; border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
-    }
-    .action-row {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;
-    }
+    .field select:focus, .field input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
 
     /* ===== KHUNG CHAT & KẾT QUẢ ===== */
     #chatBox {
@@ -435,10 +273,7 @@
       background-size: 18px 18px;
       border: 1px solid var(--border); border-radius: var(--radius);
     }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .msg { padding: 16px 18px; border-radius: 14px; max-width: 96%; line-height: 1.6; animation: fadeInUp 0.25s ease-out; }
     .msg.bot { background: #ffffff; border: 1px solid #e2e8f0; align-self: flex-start; width: 100%; box-shadow: var(--shadow-sm); }
     .msg.user { background: linear-gradient(135deg, #2563eb, #1e40af); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
@@ -491,68 +326,23 @@
     .chat-input-wrap:focus-within { border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
     .chat-input-wrap input { flex: 1; border: none; outline: none; padding: 8px 4px; font-size: 0.94rem; background: transparent; }
 
-    /* ===== 3 THẺ ĐỐI TƯỢNG (HỌC SINH – GIÁO VIÊN – PHỤ HUYNH) ===== */
-    .roles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 6px;
-    }
-    .role-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 18px 20px;
-      border: 1px solid #e2e8f0;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .role-icon {
-      width: 46px; height: 46px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; flex-shrink: 0;
-    }
-    .role-card h4 { margin: 0 0 4px; font-size: 0.98rem; font-weight: 800; color: #0f172a; }
-    .role-card p { margin: 0; font-size: 0.82rem; color: #475569; line-height: 1.5; }
-
-    /* ===== FOOTER PHONG CẢNH XỨ LẠNG (GIỐNG ẢNH MẪU) ===== */
+    /* ===== FOOTER PHONG CẢNH LẠNG SƠN ===== */
     .scenic-footer {
       background:
-        linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.72) 100%),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.52) 55%, rgba(15, 23, 42, 0.78) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/1600px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg') center/cover no-repeat,
         url('https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #fff;
-      padding: 42px 20px;
+      padding: 36px 20px;
       margin-top: 24px;
     }
     .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
     }
-    .footer-brand h3 {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.3rem;
-      margin: 0 0 4px;
-      color: #fef08a;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-    }
-    .footer-brand p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: rgba(255,255,255,0.9);
-      font-weight: 500;
-    }
-    .footer-credit {
-      text-align: right;
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.9);
-      line-height: 1.6;
-    }
+    .footer-brand h3 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; color: #fef08a; }
+    .footer-brand p { margin: 0; font-size: 0.9rem; color: rgba(255,255,255,0.9); }
+    .footer-credit { text-align: right; font-size: 0.86rem; color: rgba(255,255,255,0.95); line-height: 1.6; }
 
     /* ===== MODALS ===== */
     .modal-backdrop {
@@ -572,19 +362,14 @@
     .modal-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .cards-5-grid { grid-template-columns: repeat(2, 1fr); }
-      .roles-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1024px) { .cards-5-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
       .cards-5-grid { grid-template-columns: 1fr; }
-      .hero-script { text-align: left; }
       .footer-credit { text-align: left; }
       .action-row .btn { flex: 1 1 100%; }
     }
-
     @media print {
-      header, .hero-banner, .cards-5-grid, .panel, .chat-input-wrap, .roles-grid, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; }
+      header, .hero-banner, .cards-5-grid, .panel, .chat-input-wrap, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; }
       body { background: #fff; }
       #chatBox { max-height: none; border: none; background: #fff; padding: 0; }
     }
@@ -599,7 +384,7 @@
       <div class="brand-icon">🤖</div>
       <div>
         <h1>Trợ giảng AI Song ngữ (Lớp 1–9)</h1>
-        <div class="subtitle">HỌC TIẾNG ANH TỪ QUÊ HƯƠNG • TÍCH HỢP VĂN HÓA LẠNG SƠN</div>
+        <div class="subtitle">Đưa tiếng Anh trở thành ngôn ngữ thứ hai • Tích hợp Văn hóa Lạng Sơn</div>
       </div>
     </a>
     <div class="toolbar">
@@ -608,27 +393,23 @@
       <button class="btn btn-nav btn-sm" onclick="exportToWord()">📄 Xuất Word</button>
       <button class="btn btn-nav btn-sm" onclick="window.print()">🖨️ In</button>
       <button class="btn btn-nav btn-sm" onclick="clearChat()">🗑️ Xóa</button>
-      <a href="#workspace" class="btn btn-pill-cta btn-sm">Bắt đầu khám phá ›</a>
+      <a href="#workspace" class="btn btn-pill-cta btn-sm">Bắt đầu tra cứu ›</a>
     </div>
   </div>
 </header>
 
-<!-- ===== HERO BANNER PHONG CẢNH XỨ LẠNG ===== -->
+<!-- ===== HERO BANNER PHONG CẢNH THỰC TẾ LẠNG SƠN ===== -->
 <section class="hero-banner">
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-badge">✨ Đưa tiếng Anh trở thành ngôn ngữ thứ hai trong trường học</div>
-      <h2>Cùng Trợ giảng AI khám phá Xứ Lạng</h2>
-      <p>Mỗi tiết học là một hành trình giao tiếp song ngữ tự nhiên, gắn liền với 16 môn học GDPT 2018 và vẻ đẹp lịch sử, văn hóa, đặc sản quê hương Lạng Sơn.</p>
+      <h2>Trợ giảng AI Song ngữ Lớp 1 – Lớp 9</h2>
+      <p>Hỗ trợ giáo viên và học sinh giao tiếp tiếng Anh tự nhiên trong 16 môn học GDPT 2018, gắn liền với vẻ đẹp lịch sử, văn hóa và đặc sản quê hương Lạng Sơn.</p>
       <div class="hero-pills">
         <span class="hero-pill">🌱 Học từ thực tiễn quê hương</span>
         <span class="hero-pill">🗣️ 2 Giọng đọc Nam / Nữ chuẩn</span>
         <span class="hero-pill">🚀 Phát triển năng lực số</span>
       </div>
-    </div>
-    <div class="hero-script">
-      Lạng Sơn<br/>trong tim em
-      <span>Trường TH & THCS Hùng Sơn • Tràng Định</span>
     </div>
   </div>
 </section>
@@ -636,14 +417,17 @@
 <!-- ===== NỘI DUNG CHÍNH ===== -->
 <div class="container">
 
-  <!-- 5 THẺ KHÁM PHÁ XỨ LẠNG & KỊCH BẢN MẪU -->
+  <!-- 5 THẺ KHÁM PHÁ VỚI ẢNH THỰC TẾ LẠNG SƠN -->
   <div class="cards-5-grid">
-    <!-- Thẻ 1 -->
+    <!-- Thẻ 1: Thung lũng Bắc Sơn - Lạng Sơn -->
     <div class="topic-card tc-blue">
       <div>
         <div class="tc-img-wrap">
-          <img src="https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=600&q=80" alt="Non nước Xứ Lạng" loading="lazy">
-          <span class="tc-badge">🏔️ Xứ Lạng</span>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/800px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=600&q=80'"
+            alt="Thung lũng Bắc Sơn Lạng Sơn" loading="lazy">
+          <span class="tc-badge">🏔️ Bắc Sơn – Lạng Sơn</span>
         </div>
         <h3 class="tc-title">Quê hương trong em</h3>
         <p class="tc-desc">Giới thiệu Ải Chi Lăng, Động Tam Thanh, hát Then UNESCO & đặc sản vịt quay, lợn quay bằng tiếng Anh.</p>
@@ -651,11 +435,14 @@
       <button class="tc-btn" onclick="jumpAndRun(() => runDemo('langson'))">Khám phá ngay →</button>
     </div>
 
-    <!-- Thẻ 2 -->
+    <!-- Thẻ 2: Thành nhà Mạc - Lạng Sơn -->
     <div class="topic-card tc-amber">
       <div>
         <div class="tc-img-wrap">
-          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Tin học Scratch" loading="lazy">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Thanh_Nha_Mac_Lang_Son.jpg/800px-Thanh_Nha_Mac_Lang_Son.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80'"
+            alt="Thành nhà Mạc Lạng Sơn" loading="lazy">
           <span class="tc-badge">💻 Tin học 5</span>
         </div>
         <h3 class="tc-title">Sáng tạo cùng Scratch</h3>
@@ -664,11 +451,14 @@
       <button class="tc-btn" onclick="jumpAndRun(() => runDemo('tin5'))">Khám phá ngay →</button>
     </div>
 
-    <!-- Thẻ 3 -->
+    <!-- Thẻ 3: Động Tam Thanh - Lạng Sơn -->
     <div class="topic-card tc-purple">
       <div>
         <div class="tc-img-wrap">
-          <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Toán học THCS" loading="lazy">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Tam_Thanh_Cave%2C_Lang_Son.jpg/800px-Tam_Thanh_Cave%2C_Lang_Son.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80'"
+            alt="Động Tam Thanh Lạng Sơn" loading="lazy">
           <span class="tc-badge">📐 Toán học 6</span>
         </div>
         <h3 class="tc-title">Tư duy Toán song ngữ</h3>
@@ -677,11 +467,14 @@
       <button class="tc-btn" onclick="jumpAndRun(() => runDemo('toan6'))">Khám phá ngay →</button>
     </div>
 
-    <!-- Thẻ 4 -->
+    <!-- Thẻ 4: Đỉnh Mẫu Sơn - Lạng Sơn -->
     <div class="topic-card tc-rose">
       <div>
         <div class="tc-img-wrap">
-          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80" alt="Âm nhạc & Mỹ thuật" loading="lazy">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Mau_Son_Lang_Son.jpg/800px-Mau_Son_Lang_Son.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80'"
+            alt="Đỉnh Mẫu Sơn Lạng Sơn" loading="lazy">
           <span class="tc-badge">🎵 Nghệ thuật</span>
         </div>
         <h3 class="tc-title">Âm nhạc & Mỹ thuật</h3>
@@ -690,17 +483,20 @@
       <button class="tc-btn" onclick="jumpAndRun(() => { document.getElementById('subjectSelect').value='amnhac'; lookupSubject(); })">Khám phá ngay →</button>
     </div>
 
-    <!-- Thẻ 5 -->
+    <!-- Thẻ 5: Hoa hồi / Nông sản Lạng Sơn & Lớp 1-2 -->
     <div class="topic-card tc-green">
       <div>
         <div class="tc-img-wrap">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Đạo đức lớp 1" loading="lazy">
-          <span class="tc-badge">🌱 Tiểu học 1</span>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Illicium_verum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-074.jpg/800px-Illicium_verum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-074.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80'"
+            alt="Hoa hồi Xứ Lạng" loading="lazy">
+          <span class="tc-badge">🌱 Lớp 1–2 (30 câu)</span>
         </div>
-        <h3 class="tc-title">Chào hỏi lễ phép</h3>
-        <p class="tc-desc">Tốc độ đọc chậm 0.75x, câu ngắn gọn giúp học sinh lớp 1 tự tin chào hỏi và giao tiếp.</p>
+        <h3 class="tc-title">Chào hỏi & Xin phép</h3>
+        <p class="tc-desc">Bộ 30 câu chào hỏi đầu giờ, xin phép & câu lệnh lớp học tốc độ chậm 0.75x cho lớp 1, 2.</p>
       </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => runDemo('daoduc1'))">Khám phá ngay →</button>
+      <button class="tc-btn" onclick="jumpAndRun(() => { document.getElementById('gradeSelect').value='1'; document.getElementById('activitySelect').value='1'; document.getElementById('speechRate').value='0.75'; lookupActivity(); })">Khám phá ngay →</button>
     </div>
   </div>
 
@@ -736,8 +532,8 @@
         <div class="field">
           <label for="gradeSelect"><span class="step-num">1</span> Khối lớp (Lớp 1 – Lớp 9)</label>
           <select id="gradeSelect">
-            <option value="1">Lớp 1 (Tiểu học – Câu ngắn, đơn giản)</option>
-            <option value="2">Lớp 2 (Tiểu học – Câu ngắn, đơn giản)</option>
+            <option value="1">Lớp 1 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
+            <option value="2">Lớp 2 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
             <option value="3">Lớp 3 (Tiểu học chuẩn)</option>
             <option value="4">Lớp 4 (Tiểu học chuẩn)</option>
             <option value="5" selected>Lớp 5 (Tiểu học chuẩn)</option>
@@ -751,7 +547,7 @@
           <label for="activitySelect"><span class="step-num">2</span> 10 Nhóm hoạt động sư phạm</label>
           <select id="activitySelect">
             <option value="">-- Chọn nhóm hoạt động --</option>
-            <option value="1">1. Chào hỏi đơn giản, Ổn định lớp & Khởi động</option>
+            <option value="1">1. Chào hỏi đầu giờ, Xin phép & Câu lệnh thường dùng</option>
             <option value="2">2. Kiểm tra bài cũ</option>
             <option value="3">3. Giới thiệu bài mới</option>
             <option value="4">4. Giao nhiệm vụ & Thảo luận nhóm</option>
@@ -802,43 +598,18 @@
       <button class="btn btn-accent" onclick="sendPrompt()">Gửi yêu cầu ➤</button>
     </div>
   </div>
-
-  <!-- 3 THẺ ĐỐI TƯỢNG (GIỐNG ẢNH MẪU) -->
-  <div class="roles-grid">
-    <div class="role-card">
-      <div class="role-icon" style="background:#ffe4e6;">🎒</div>
-      <div>
-        <h4>Học sinh</h4>
-        <p>Tự tin nghe phát âm chuẩn, làm quen thuật ngữ song ngữ trong mọi môn học và tự hào giới thiệu quê hương Lạng Sơn.</p>
-      </div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon" style="background:#e0f2fe;">📖</div>
-      <div>
-        <h4>Giáo viên</h4>
-        <p>Có sẵn kho câu lệnh sư phạm phân hóa lớp 1–9, trắc nghiệm tương tác và tính năng xuất kế hoạch bài dạy ra Word tức thì.</p>
-      </div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon" style="background:#fef3c7;">🤝</div>
-      <div>
-        <h4>Phụ huynh</h4>
-        <p>Cùng con luyện nghe – nói tiếng Anh ngay tại nhà với 2 giọng đọc Nam/Nữ và các chủ đề gần gũi với đời sống hàng ngày.</p>
-      </div>
-    </div>
-  </div>
 </div>
 
-<!-- ===== CHÂN TRANG PHONG CẢNH XỨ LẠNG ===== -->
+<!-- ===== CHÂN TRANG PHONG CẢNH LẠNG SƠN ===== -->
 <footer class="scenic-footer">
   <div class="footer-inner">
     <div class="footer-brand">
       <h3>Trợ giảng AI Song ngữ</h3>
-      <p>Đưa tiếng Anh trở thành ngôn ngữ thứ hai • Lớn lên cùng tri thức quê hương</p>
+      <p>Đưa tiếng Anh trở thành ngôn ngữ thứ hai • Tích hợp Văn hóa Lạng Sơn</p>
     </div>
     <div class="footer-credit">
       <strong>GV: Nông Bích Huệ</strong><br/>
-      Trường Tiểu học và THCS Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
+      Trường Tiểu học Trung học cơ sở Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
     </div>
   </div>
 </footer>
@@ -936,16 +707,46 @@
     { en: "Stretching", ipa: "/ˈstretʃ.ɪŋ/", vi: "Giãn cơ / Khởi động", icon: "🤸" }
   ];
 
-  // ====== 10 NHÓM HOẠT ĐỘNG SƯ PHẠM ======
+  // ====== 10 NHÓM HOẠT ĐỘNG SƯ PHẠM (LỚP 1-2 GỒM 30 CÂU CHÀO HỎI, XIN PHÉP & CÂU LỆNH THƯỜNG DÙNG) ======
   const ACTIVITIES = {
     "1": {
-      title: "1. Chào hỏi đơn giản, Ổn định lớp & Khởi động",
+      title: "1. Chào hỏi đầu giờ, Xin phép & Câu lệnh thường dùng",
       g12: [
+        // --- 1. Chào hỏi đầu giờ (GV - HS) ---
         { en: "Hello, class!", ipa: "/həˈloʊ klæs/", vi: "Chào cả lớp!" },
-        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "Chào buổi sáng cả lớp!" },
-        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "Chào buổi chiều cả lớp!" },
-        { en: "How are you today?", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "Hôm nay cả lớp có khỏe không?" },
-        { en: "Sit down, please. Let's sing a song!", ipa: "/sɪt daʊn pliːz. lets sɪŋ ə sɔːŋ/", vi: "Mời cả lớp ngồi xuống. Chúng ta cùng hát một bài nhé!" }
+        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "GV: Chào buổi sáng cả lớp!" },
+        { en: "Good morning, teacher!", ipa: "/ɡʊd ˈmɔːr.nɪŋ ˈtiː.tʃər/", vi: "HS: Chúng em chào thầy/cô ạ!" },
+        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "GV: Chào buổi chiều cả lớp!" },
+        { en: "How are you today?", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "GV: Hôm nay các em thế nào?" },
+        { en: "I'm fine, thank you.", ipa: "/aɪm faɪn θæŋk juː/", vi: "HS: Em khỏe ạ, cảm ơn thầy/cô." },
+        { en: "How are you?", ipa: "/haʊ ɑːr juː/", vi: "GV: Em có khỏe không?" },
+        { en: "I'm very well, thank you.", ipa: "/aɪm ˈver.i wel θæŋk juː/", vi: "HS: Em rất khỏe ạ, cảm ơn thầy/cô." },
+        { en: "Are you ready?", ipa: "/ɑːr juː ˈred.i/", vi: "GV: Các em sẵn sàng chưa?" },
+        { en: "Yes, we are!", ipa: "/jes wiː ɑːr/", vi: "HS: Rồi ạ!" },
+
+        // --- 2. Học sinh xin phép – Giáo viên trả lời ---
+        { en: "May I go out, please?", ipa: "/meɪ aɪ ɡoʊ aʊt pliːz/", vi: "HS: Em xin phép ra ngoài ạ." },
+        { en: "Yes, you may.", ipa: "/jes juː meɪ/", vi: "GV: Được, em đi đi." },
+        { en: "May I go to the toilet?", ipa: "/meɪ aɪ ɡoʊ tuː ðə ˈtɔɪ.lət/", vi: "HS: Em xin phép đi vệ sinh ạ." },
+        { en: "May I come in?", ipa: "/meɪ aɪ kʌm ɪn/", vi: "HS: Em xin phép vào lớp ạ." },
+        { en: "Yes, come in.", ipa: "/jes kʌm ɪn/", vi: "GV: Được, em vào đi." },
+        { en: "May I drink some water?", ipa: "/meɪ aɪ drɪŋk sʌm ˈwɔː.tər/", vi: "HS: Em xin phép uống nước ạ." },
+        { en: "May I borrow a pencil?", ipa: "/meɪ aɪ ˈbɒr.oʊ ə ˈpen.səl/", vi: "HS: Em xin mượn bút chì ạ." },
+        { en: "Of course.", ipa: "/əv kɔːrs/", vi: "GV: Tất nhiên rồi." },
+
+        // --- 3. Những câu giáo viên thường dùng ---
+        { en: "Stand up, please!", ipa: "/stænd ʌp pliːz/", vi: "Các em đứng lên!" },
+        { en: "Sit down, please!", ipa: "/sɪt daʊn pliːz/", vi: "Các em ngồi xuống!" },
+        { en: "Be quiet, please!", ipa: "/biː ˈkwaɪ.ət pliːz/", vi: "Các em trật tự nào!" },
+        { en: "Listen carefully!", ipa: "/ˈlɪs.ən ˈker.fəl.i/", vi: "Hãy lắng nghe nhé!" },
+        { en: "Look at the board!", ipa: "/lʊk æt ðə bɔːrd/", vi: "Nhìn lên bảng!" },
+        { en: "Repeat after me!", ipa: "/rɪˈpiːt ˈæf.tər miː/", vi: "Nhắc lại theo thầy/cô!" },
+        { en: "Sing together!", ipa: "/sɪŋ təˈɡeð.ər/", vi: "Cùng hát nào!" },
+        { en: "Clap your hands!", ipa: "/klæp jɔːr hændz/", vi: "Vỗ tay nào!" },
+        { en: "Let's start!", ipa: "/lets stɑːrt/", vi: "Chúng ta bắt đầu nhé!" },
+        { en: "Very good!", ipa: "/ˈver.i ɡʊd/", vi: "Rất tốt!" },
+        { en: "Excellent!", ipa: "/ˈek.səl.ənt/", vi: "Xuất sắc!" },
+        { en: "Try again!", ipa: "/traɪ əˈɡen/", vi: "Thử lại nhé!" }
       ],
       g35: [
         { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "Chào buổi sáng cả lớp!" },
@@ -1425,12 +1226,12 @@
   }
 
   function buildCommandsHtml(items) {
-    return `<div class="cmd-list">` + items.map(it => {
+    return `<div class="cmd-list">` + items.map((it, idx) => {
       const copyPayload = `${it.en} (${it.vi})`;
       return `
         <div class="cmd-item">
           <div>
-            <div class="cmd-en">${escapeHtml(it.en)}</div>
+            <div class="cmd-en">${idx + 1}. ${escapeHtml(it.en)}</div>
             ${it.ipa ? `<div class="cmd-ipa">${escapeHtml(it.ipa)}</div>` : ""}
             <div class="cmd-vi">→ ${escapeHtml(it.vi)}</div>
           </div>
@@ -1689,7 +1490,7 @@ Hãy trả lời ngắn gọn, dễ dùng ngay trên lớp, KHÔNG nêu số tra
       <h3>👋 Xin chào thầy/cô!</h3>
       <p style="margin:4px 0 8px;"><strong>Trợ giảng AI Song ngữ</strong> hỗ trợ giáo viên các môn <strong>Lớp 1 – Lớp 9</strong> đưa tiếng Anh vào lớp học tự nhiên, dễ áp dụng:</p>
       <ul style="margin:6px 0; padding-left:20px; color:#334155;">
-        <li><strong>5 Thẻ khám phá phía trên:</strong> Bấm <em>Khám phá ngay →</em> để mở nhanh kịch bản Văn hóa Lạng Sơn, Tin học, Toán, Nghệ thuật và Đạo đức.</li>
+        <li><strong>Lớp 1 & 2 (Mới):</strong> Đã cập nhật đủ <strong>30 câu chào hỏi đầu giờ, xin phép & câu lệnh lớp học</strong> (bấm thẻ <em>Chào hỏi & Xin phép</em> hoặc chọn Lớp 1/2 → Nhóm 1).</li>
         <li><strong>2 Giọng đọc Nam / Nữ:</strong> Chọn giọng ở thanh phía trên và bấm <em>🔊 Nghe thử</em>.</li>
         <li><strong>Tra cứu tách biệt:</strong> Chọn Khối lớp (1–9) rồi bấm riêng <em>🔍 Tra cứu Hoạt động sư phạm</em> hoặc <em>📚 Tra cứu Môn học</em>.</li>
       </ul>

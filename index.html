@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -15,604 +15,768 @@
       --teal: #0d9488;
       --accent: #f97316;
       --success: #10b981;
-      --bg: #f4f7fb;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 28px -4px rgba(15, 23, 42, 0.12);
-      --radius: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top left, #e0f2fe 0%, transparent 38%),
+                  radial-gradient(circle at top right, #ede9fe 0%, transparent 35%),
+                  var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
     }
 
-    /* ===== TOP NAVBAR ===== */
+    /* ===== HEADER HIỆN ĐẠI ===== */
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
-      padding: 12px 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: inherit;
     }
     .brand-icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-      flex-shrink: 0;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     header h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      color: #0f172a;
       letter-spacing: -0.02em;
-      text-transform: uppercase;
     }
     .subtitle {
-      font-size: 0.76rem;
-      color: #475569;
-      font-weight: 600;
-      margin-top: 1px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+      font-weight: 400;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
     }
 
-    /* ===== NÚT BẤM ===== */
-    button, select, input { font-family: inherit; font-size: 0.88rem; }
+    /* ===== NÚT BẤM & FORM ===== */
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
     .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; cursor: pointer;
-      font-weight: 600; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; white-space: nowrap; text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-nav { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
-    .btn-nav:hover { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-    .btn-pill-cta {
-      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
-      border-radius: 999px; padding: 9px 18px; font-weight: 700;
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-    }
-    .btn-pill-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
-    .btn-teal { background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); }
-    .btn-teal:hover { transform: translateY(-1px); }
-    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
-    .btn-success:hover { transform: translateY(-1px); }
-    .btn-accent { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28); }
-    .btn-outline { background: #fff; color: #1e40af; border: 1px solid #cbd5e1; }
-    .btn-outline:hover { background: #eff6ff; border-color: #93c5fd; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
-    .btn-icon-round {
-      width: 32px; height: 32px; padding: 0; border-radius: 50%;
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe;
-    }
-    .btn-icon-round:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
-
-    /* ===== HERO BANNER PHONG CẢNH THUNG LŨNG BẮC SƠN - LẠNG SƠN ===== */
-    .hero-banner {
-      position: relative;
-      background:
-        linear-gradient(100deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.48) 60%, rgba(13, 148, 136, 0.3) 100%),
-        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/1600px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg') center/cover no-repeat,
-        url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 44px 20px 64px;
-      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
     }
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
     }
-    .hero-text { max-width: 760px; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 6px 15px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
-    .hero-banner h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 800; line-height: 1.25;
-      text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    .btn-primary:hover {
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      transform: translateY(-1px);
     }
-    .hero-banner p {
-      margin: 0 0 20px; font-size: 0.98rem;
-      color: rgba(255, 255, 255, 0.94); max-width: 650px;
+    .btn-teal {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.95); color: #0f172a;
-      padding: 8px 15px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      display: inline-flex; align-items: center; gap: 6px;
+    .btn-teal:hover {
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+    .btn-success:hover {
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+    .btn-accent:hover {
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.38);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: #fff;
+      color: #1e40af;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+    .btn-icon-round {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+    }
+    .btn-icon-round:hover {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
     }
 
     /* ===== LAYOUT CHÍNH ===== */
     .container {
-      max-width: 1180px;
-      margin: -34px auto 36px;
+      max-width: 1120px;
+      margin: 18px auto 32px;
       padding: 0 16px;
       display: grid;
-      gap: 18px;
-      position: relative;
-      z-index: 10;
-    }
-
-    /* ===== 5 THẺ KHÁM PHÁ THỰC TẾ LẠNG SƠN ===== */
-    .cards-5-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
-    .topic-card {
-      border-radius: 18px; padding: 12px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow-md);
-      border: 2px solid rgba(255,255,255,0.85);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .topic-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.18); }
-    .tc-blue   { background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); }
-    .tc-amber  { background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%); }
-    .tc-purple { background: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 100%); }
-    .tc-rose   { background: linear-gradient(180deg, #ffe4e6 0%, #fff1f2 100%); }
-    .tc-green  { background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%); }
-
-    .tc-img-wrap {
-      position: relative; width: 100%; aspect-ratio: 4 / 3;
-      border-radius: 13px; overflow: hidden; margin-bottom: 10px; background: #cbd5e1;
-    }
-    .tc-img-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease;
-    }
-    .topic-card:hover .tc-img-wrap img { transform: scale(1.06); }
-    .tc-badge {
-      position: absolute; top: 8px; left: 8px;
-      background: rgba(255, 255, 255, 0.94); color: #0f172a;
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    .tc-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin: 0 0 5px; }
-    .tc-desc { font-size: 0.78rem; color: #475569; margin: 0 0 12px; line-height: 1.45; flex: 1; }
-    .tc-btn {
-      width: 100%; padding: 8px 10px; border: none; border-radius: 10px;
-      font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: filter 0.2s;
-    }
-    .tc-blue .tc-btn   { background: #bae6fd; color: #0369a1; }
-    .tc-amber .tc-btn  { background: #fde68a; color: #92400e; }
-    .tc-purple .tc-btn { background: #ddd6fe; color: #5b21b6; }
-    .tc-rose .tc-btn   { background: #fecdd3; color: #9f1239; }
-    .tc-green .tc-btn  { background: #bbf7d0; color: #166534; }
-    .tc-btn:hover { filter: brightness(0.95); }
-
-    /* ===== PANEL TRỢ GIẢNG ===== */
     .panel {
-      background: var(--card); border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; }
+
+    /* ===== THANH TRẠNG THÁI & GIỌNG ĐỌC ===== */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+    }
     .badge {
-      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
-      border-radius: 999px; font-weight: 600; font-size: 0.8rem;
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
-    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; }
-    .badge.ai-on { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .badge.ai-on::before { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
-    .audio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+    .badge.ai-on {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    .badge.ai-on::before {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .audio-controls select {
-      padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #f8fafc; color: var(--text); font-weight: 500; cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .audio-controls select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* ===== THANH DEMO NHANH ===== */
+    .demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .demo-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      margin-right: 4px;
+    }
+    .demo-chip {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .demo-chip:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
     }
 
     /* ===== BỘ LỌC TRA CỨU ===== */
-    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: end; }
-    .field label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
     .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 20px; height: 20px; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-size: 0.74rem; font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.74rem;
+      font-weight: 800;
     }
     .field select, .field input {
-      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; background: #fff; color: var(--text); transition: all 0.2s;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      transition: all 0.2s;
     }
-    .field select:focus, .field input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16); }
-    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+    .field select:focus, .field input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
 
     /* ===== KHUNG CHAT & KẾT QUẢ ===== */
     #chatBox {
-      min-height: 360px; max-height: 580px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 14px; padding: 18px;
+      min-height: 380px;
+      max-height: 600px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
       background: #f8fafc;
       background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
       background-size: 18px 18px;
-      border: 1px solid var(--border); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .msg { padding: 16px 18px; border-radius: 14px; max-width: 96%; line-height: 1.6; animation: fadeInUp 0.25s ease-out; }
-    .msg.bot { background: #ffffff; border: 1px solid #e2e8f0; align-self: flex-start; width: 100%; box-shadow: var(--shadow-sm); }
-    .msg.user { background: linear-gradient(135deg, #2563eb, #1e40af); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .msg h3 { margin: 0 0 10px; color: var(--primary-dark); font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    #chatBox::-webkit-scrollbar { width: 8px; }
+    #chatBox::-webkit-scrollbar-track { background: transparent; }
+    #chatBox::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    #chatBox::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg {
+      padding: 16px 18px;
+      border-radius: 14px;
+      max-width: 96%;
+      line-height: 1.6;
+      animation: fadeInUp 0.25s ease-out;
+    }
+    .msg.bot {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      align-self: flex-start;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    .msg.user {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .msg h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== THẺ CÂU LỆNH SONG NGỮ ===== */
     .cmd-list { display: grid; gap: 10px; margin-top: 10px; }
     .cmd-item {
-      border: 1px solid #e2e8f0; border-left: 4px solid #3b82f6; border-radius: 12px;
-      padding: 12px 14px; background: #ffffff;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       transition: all 0.2s;
     }
-    .cmd-item:hover { border-color: #bfdbfe; border-left-color: #1d4ed8; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08); }
-    .cmd-en { font-weight: 700; font-size: 0.96rem; color: #0f172a; }
-    .cmd-ipa { display: inline-block; margin-top: 3px; padding: 2px 8px; border-radius: 6px; background: #ecfdf5; color: #047857; font-size: 0.8rem; font-weight: 500; }
-    .cmd-vi { font-size: 0.9rem; color: #475569; margin-top: 4px; }
+    .cmd-item:hover {
+      border-color: #bfdbfe;
+      border-left-color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+      transform: translateX(2px);
+    }
+    .cmd-en {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+    }
+    .cmd-ipa {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .cmd-vi {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 4px;
+    }
     .cmd-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    /* ===== BẢNG TỪ VỰNG TRỰC QUAN ===== */
-    .color-section { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed #cbd5e1; }
-    .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
-    .color-card {
-      border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #f8fafc;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: all 0.2s;
+    /* ===== BẢNG TỪ VỰNG TRỰC QUAN (MÀU SẮC, NHẠC CỤ, THỂ THAO) ===== */
+    .color-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
     }
-    .color-card:hover { background: #fff; border-color: #93c5fd; transform: translateY(-2px); }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .color-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .color-card:hover {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
     .color-info { display: flex; align-items: center; gap: 10px; }
-    .color-swatch { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(15, 23, 42, 0.15); flex-shrink: 0; }
-    .inst-icon { width: 34px; height: 34px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-    .color-name { font-weight: 700; font-size: 0.9rem; color: #0f172a; }
-    .color-sub { font-size: 0.78rem; color: #475569; }
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+      flex-shrink: 0;
+    }
+    .inst-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .color-name { font-weight: 700; font-size: 0.9rem; color: #0f172a; line-height: 1.25; }
+    .color-sub { font-size: 0.78rem; color: #475569; margin-top: 1px; }
 
-    /* ===== TRẮC NGHIỆM ===== */
-    .quiz-card { margin-top: 14px; border: 1px solid #bfdbfe; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); border-radius: 14px; padding: 16px; }
-    .quiz-q { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed #cbd5e1; }
+    /* ===== TRẮC NGHIỆM TƯƠNG TÁC ===== */
+    .quiz-card {
+      margin-top: 14px;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .quiz-q {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
     .quiz-q:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
-    .quiz-opt { text-align: left; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; cursor: pointer; font-weight: 500; transition: all 0.18s; }
-    .quiz-opt:hover { border-color: #3b82f6; background: #eff6ff; }
-    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
-    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.18s;
+    }
+    .quiz-opt:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .quiz-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
     .quiz-feedback { font-size: 0.85rem; margin-top: 6px; font-weight: 700; }
 
     /* ===== Ô NHẬP YÊU CẦU AI ===== */
     .chat-input-wrap {
-      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px;
-      padding: 6px 6px 6px 14px; display: flex; gap: 8px; align-items: center;
-      box-shadow: var(--shadow-sm);
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 6px 6px 6px 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s;
     }
-    .chat-input-wrap:focus-within { border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
-    .chat-input-wrap input { flex: 1; border: none; outline: none; padding: 8px 4px; font-size: 0.94rem; background: transparent; }
-
-    /* ===== FOOTER PHONG CẢNH LẠNG SƠN ===== */
-    .scenic-footer {
-      background:
-        linear-gradient(90deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.52) 55%, rgba(15, 23, 42, 0.78) 100%),
-        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/1600px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg') center/cover no-repeat,
-        url('https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      color: #fff;
-      padding: 36px 20px;
-      margin-top: 24px;
+    .chat-input-wrap:focus-within {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
     }
-    .footer-inner {
-      max-width: 1180px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    .chat-input-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 4px;
+      font-size: 0.94rem;
+      background: transparent;
     }
-    .footer-brand h3 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; color: #fef08a; }
-    .footer-brand p { margin: 0; font-size: 0.9rem; color: rgba(255,255,255,0.9); }
-    .footer-credit { text-align: right; font-size: 0.86rem; color: rgba(255,255,255,0.95); line-height: 1.6; }
 
     /* ===== MODALS ===== */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
-      display: none; justify-content: center; align-items: center; padding: 16px; z-index: 999;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 16px; max-width: 540px; width: 100%;
-      padding: 22px 24px; max-height: 85vh; overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px 24px;
+      max-height: 85vh;
+      overflow-y: auto;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      animation: fadeInUp 0.2s ease-out;
     }
-    .modal h2 { margin-top: 0; font-size: 1.18rem; color: var(--primary-dark); }
-    .guide-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: #1e3a8a; margin: 10px 0 16px; }
-    .history-item { padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem; }
-    .history-item:hover { background: #eff6ff; border-color: #93c5fd; }
-    .modal-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .modal h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+    }
+    .guide-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      margin: 10px 0 16px;
+    }
+    .history-item {
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      transition: all 0.15s;
+    }
+    .history-item:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) { .cards-5-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
-      .cards-5-grid { grid-template-columns: 1fr; }
-      .footer-credit { text-align: left; }
+      header { padding: 14px 14px; }
+      header h1 { font-size: 1.15rem; }
+      .panel { padding: 14px; }
       .action-row .btn { flex: 1 1 100%; }
     }
+
     @media print {
-      header, .hero-banner, .cards-5-grid, .panel, .chat-input-wrap, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; }
+      header, .panel, .chat-input-wrap, .cmd-actions, .color-speak-btn { display: none !important; }
       body { background: #fff; }
-      #chatBox { max-height: none; border: none; background: #fff; padding: 0; }
+      #chatBox { max-height: none; border: none; background: #fff; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
 <body>
 
-<!-- ===== THANH ĐIỀU HƯỚNG ===== -->
 <header>
   <div class="header-inner">
-    <a href="#" class="brand">
+    <div class="brand">
       <div class="brand-icon">🤖</div>
       <div>
-        <h1>Trợ giảng AI Song ngữ (Lớp 1–9)</h1>
-        <div class="subtitle">Đưa tiếng Anh trở thành ngôn ngữ thứ hai • Tích hợp Văn hóa Lạng Sơn</div>
+        <h1>Trợ giảng AI Song ngữ</h1>
+        <div class="subtitle">Đưa tiếng Anh trở thành ngôn ngữ thứ hai (Lớp 1–9) • Tích hợp Văn hóa Lạng Sơn</div>
       </div>
-    </a>
+    </div>
     <div class="toolbar">
-      <button class="btn btn-nav btn-sm" onclick="openModal('aiModal')">⚙️ Cài đặt AI</button>
-      <button class="btn btn-nav btn-sm" onclick="openHistory()">🕒 Lịch sử</button>
-      <button class="btn btn-nav btn-sm" onclick="exportToWord()">📄 Xuất Word</button>
-      <button class="btn btn-nav btn-sm" onclick="window.print()">🖨️ In</button>
-      <button class="btn btn-nav btn-sm" onclick="clearChat()">🗑️ Xóa</button>
-      <a href="#workspace" class="btn btn-pill-cta btn-sm">Bắt đầu tra cứu ›</a>
+      <button class="btn btn-light btn-sm" onclick="openModal('aiModal')">⚙️ Cài đặt AI</button>
+      <button class="btn btn-light btn-sm" onclick="openHistory()">🕒 Lịch sử</button>
+      <button class="btn btn-light btn-sm" onclick="exportToWord()">📄 Xuất Word</button>
+      <button class="btn btn-light btn-sm" onclick="window.print()">🖨️ In</button>
+      <button class="btn btn-light btn-sm" onclick="clearChat()">🗑️ Xóa</button>
     </div>
   </div>
 </header>
 
-<!-- ===== HERO BANNER PHONG CẢNH THỰC TẾ LẠNG SƠN ===== -->
-<section class="hero-banner">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-badge">✨ Đưa tiếng Anh trở thành ngôn ngữ thứ hai trong trường học</div>
-      <h2>Trợ giảng AI Song ngữ Lớp 1 – Lớp 9</h2>
-      <p>Hỗ trợ giáo viên và học sinh giao tiếp tiếng Anh tự nhiên trong 16 môn học GDPT 2018, gắn liền với vẻ đẹp lịch sử, văn hóa và đặc sản quê hương Lạng Sơn.</p>
-      <div class="hero-pills">
-        <span class="hero-pill">🌱 Học từ thực tiễn quê hương</span>
-        <span class="hero-pill">🗣️ 2 Giọng đọc Nam / Nữ chuẩn</span>
-        <span class="hero-pill">🚀 Phát triển năng lực số</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== NỘI DUNG CHÍNH ===== -->
 <div class="container">
-
-  <!-- 5 THẺ KHÁM PHÁ VỚI ẢNH THỰC TẾ LẠNG SƠN -->
-  <div class="cards-5-grid">
-    <!-- Thẻ 1: Thung lũng Bắc Sơn - Lạng Sơn -->
-    <div class="topic-card tc-blue">
-      <div>
-        <div class="tc-img-wrap">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg/800px-Bac_Son_valley%2C_Lang_Son%2C_Vietnam.jpg"
-            onerror="this.src='https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=600&q=80'"
-            alt="Thung lũng Bắc Sơn Lạng Sơn" loading="lazy">
-          <span class="tc-badge">🏔️ Bắc Sơn – Lạng Sơn</span>
-        </div>
-        <h3 class="tc-title">Quê hương trong em</h3>
-        <p class="tc-desc">Giới thiệu Ải Chi Lăng, Động Tam Thanh, hát Then UNESCO & đặc sản vịt quay, lợn quay bằng tiếng Anh.</p>
-      </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => runDemo('langson'))">Khám phá ngay →</button>
+  <!-- Thanh trạng thái & phát âm -->
+  <div class="panel status-bar">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="modeBadge" class="badge">Tra cứu Offline + Demo AI (0đ)</span>
+      <span id="speakStatus" style="color:var(--primary); font-size:0.83rem; font-weight:600;"></span>
     </div>
-
-    <!-- Thẻ 2: Thành nhà Mạc - Lạng Sơn -->
-    <div class="topic-card tc-amber">
-      <div>
-        <div class="tc-img-wrap">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Thanh_Nha_Mac_Lang_Son.jpg/800px-Thanh_Nha_Mac_Lang_Son.jpg"
-            onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80'"
-            alt="Thành nhà Mạc Lạng Sơn" loading="lazy">
-          <span class="tc-badge">💻 Tin học 5</span>
-        </div>
-        <h3 class="tc-title">Sáng tạo cùng Scratch</h3>
-        <p class="tc-desc">Câu lệnh song ngữ thực hành lập trình kéo-thả, thuật toán và bài tập trắc nghiệm tương tác.</p>
-      </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => runDemo('tin5'))">Khám phá ngay →</button>
-    </div>
-
-    <!-- Thẻ 3: Động Tam Thanh - Lạng Sơn -->
-    <div class="topic-card tc-purple">
-      <div>
-        <div class="tc-img-wrap">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Tam_Thanh_Cave%2C_Lang_Son.jpg/800px-Tam_Thanh_Cave%2C_Lang_Son.jpg"
-            onerror="this.src='https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80'"
-            alt="Động Tam Thanh Lạng Sơn" loading="lazy">
-          <span class="tc-badge">📐 Toán học 6</span>
-        </div>
-        <h3 class="tc-title">Tư duy Toán song ngữ</h3>
-        <p class="tc-desc">Làm chủ thuật ngữ phân số, tử số, mẫu số, chu vi, diện tích qua tình huống thực tế.</p>
-      </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => runDemo('toan6'))">Khám phá ngay →</button>
-    </div>
-
-    <!-- Thẻ 4: Đỉnh Mẫu Sơn - Lạng Sơn -->
-    <div class="topic-card tc-rose">
-      <div>
-        <div class="tc-img-wrap">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Mau_Son_Lang_Son.jpg/800px-Mau_Son_Lang_Son.jpg"
-            onerror="this.src='https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80'"
-            alt="Đỉnh Mẫu Sơn Lạng Sơn" loading="lazy">
-          <span class="tc-badge">🎵 Nghệ thuật</span>
-        </div>
-        <h3 class="tc-title">Âm nhạc & Mỹ thuật</h3>
-        <p class="tc-desc">Khám phá đàn Tính Tày – Nùng, 10 nhạc cụ & 12 sắc màu quê hương kèm âm thanh chuẩn.</p>
-      </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => { document.getElementById('subjectSelect').value='amnhac'; lookupSubject(); })">Khám phá ngay →</button>
-    </div>
-
-    <!-- Thẻ 5: Hoa hồi / Nông sản Lạng Sơn & Lớp 1-2 -->
-    <div class="topic-card tc-green">
-      <div>
-        <div class="tc-img-wrap">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Illicium_verum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-074.jpg/800px-Illicium_verum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-074.jpg"
-            onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80'"
-            alt="Hoa hồi Xứ Lạng" loading="lazy">
-          <span class="tc-badge">🌱 Lớp 1–2 (30 câu)</span>
-        </div>
-        <h3 class="tc-title">Chào hỏi & Xin phép</h3>
-        <p class="tc-desc">Bộ 30 câu chào hỏi đầu giờ, xin phép & câu lệnh lớp học tốc độ chậm 0.75x cho lớp 1, 2.</p>
-      </div>
-      <button class="tc-btn" onclick="jumpAndRun(() => { document.getElementById('gradeSelect').value='1'; document.getElementById('activitySelect').value='1'; document.getElementById('speechRate').value='0.75'; lookupActivity(); })">Khám phá ngay →</button>
+    <div class="audio-controls">
+      <label for="voiceGender" style="font-size:0.82rem; font-weight:700; color:#475569;">🗣️ Giọng đọc:</label>
+      <select id="voiceGender">
+        <option value="female" selected>👩 Giọng Nữ (English)</option>
+        <option value="male">👨 Giọng Nam (English)</option>
+      </select>
+      <button class="btn btn-outline btn-sm" onclick="speakText('Hello class! Welcome to our lesson today.')">🔊 Nghe thử</button>
+      <label for="speechRate" style="font-size:0.82rem; font-weight:700; color:#475569;">Tốc độ:</label>
+      <select id="speechRate">
+        <option value="0.75">0.75x (Chậm – Tiểu học)</option>
+        <option value="0.9">0.9x (Vừa phải)</option>
+        <option value="1.0" selected>1.0x (Chuẩn – THCS)</option>
+      </select>
+      <button class="btn btn-outline btn-sm" onclick="stopSpeaking()">⏹️ Dừng</button>
     </div>
   </div>
 
-  <!-- KHU VỰC LÀM VIỆC CHÍNH -->
-  <div id="workspace" style="scroll-margin-top: 84px; display: grid; gap: 14px;">
+  <!-- Thanh Demo nhanh -->
+  <div class="panel demo-bar">
+    <span class="demo-label">✨ Kịch bản AI mẫu:</span>
+    <button class="demo-chip" onclick="runDemo('tin5')">💻 Tin học 5 – Scratch</button>
+    <button class="demo-chip" onclick="runDemo('toan6')">📐 Toán 6 – Phân số</button>
+    <button class="demo-chip" onclick="runDemo('daoduc1')">🌱 Đạo đức 1 – Chào hỏi</button>
+    <button class="demo-chip" onclick="runDemo('langson')">🏔️ Văn hóa Lạng Sơn</button>
+  </div>
 
-    <!-- Thanh trạng thái & phát âm -->
-    <div class="panel status-bar">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span id="modeBadge" class="badge">Tra cứu Offline + Demo AI (0đ)</span>
-        <span id="speakStatus" style="color:var(--primary); font-size:0.83rem; font-weight:600;"></span>
-      </div>
-      <div class="audio-controls">
-        <label for="voiceGender" style="font-size:0.82rem; font-weight:700; color:#475569;">🗣️ Giọng đọc:</label>
-        <select id="voiceGender">
-          <option value="female" selected>👩 Giọng Nữ (English)</option>
-          <option value="male">👨 Giọng Nam (English)</option>
+  <!-- Bộ lọc tra cứu Offline -->
+  <div class="panel">
+    <div class="controls-grid">
+      <div class="field">
+        <label for="gradeSelect"><span class="step-num">1</span> Khối lớp (Lớp 1 – Lớp 9)</label>
+        <select id="gradeSelect">
+          <option value="1">Lớp 1 (Tiểu học – Câu ngắn, đơn giản)</option>
+          <option value="2">Lớp 2 (Tiểu học – Câu ngắn, đơn giản)</option>
+          <option value="3">Lớp 3 (Tiểu học chuẩn)</option>
+          <option value="4">Lớp 4 (Tiểu học chuẩn)</option>
+          <option value="5" selected>Lớp 5 (Tiểu học chuẩn)</option>
+          <option value="6">Lớp 6 (THCS học thuật)</option>
+          <option value="7">Lớp 7 (THCS học thuật)</option>
+          <option value="8">Lớp 8 (THCS học thuật)</option>
+          <option value="9">Lớp 9 (THCS học thuật)</option>
         </select>
-        <button class="btn btn-outline btn-sm" onclick="speakText('Hello class! Welcome to our lesson today.')">🔊 Nghe thử</button>
-        <label for="speechRate" style="font-size:0.82rem; font-weight:700; color:#475569;">Tốc độ:</label>
-        <select id="speechRate">
-          <option value="0.75">0.75x (Chậm – Tiểu học)</option>
-          <option value="0.9">0.9x (Vừa phải)</option>
-          <option value="1.0" selected>1.0x (Chuẩn – THCS)</option>
+      </div>
+      <div class="field">
+        <label for="activitySelect"><span class="step-num">2</span> 10 Nhóm hoạt động sư phạm</label>
+        <select id="activitySelect">
+          <option value="">-- Chọn nhóm hoạt động --</option>
+          <option value="1">1. Chào hỏi đơn giản, Ổn định lớp & Khởi động</option>
+          <option value="2">2. Kiểm tra bài cũ</option>
+          <option value="3">3. Giới thiệu bài mới</option>
+          <option value="4">4. Giao nhiệm vụ & Thảo luận nhóm</option>
+          <option value="5">5. Thực hành & Luyện tập</option>
+          <option value="6">6. Khen ngợi & Động viên</option>
+          <option value="7">7. Quản lý kỷ luật lớp học</option>
+          <option value="8">8. Chuyển tiếp hoạt động</option>
+          <option value="9">9. Củng cố & Trò chơi</option>
+          <option value="10">10. Tổng kết & Dặn dò</option>
         </select>
-        <button class="btn btn-outline btn-sm" onclick="stopSpeaking()">⏹️ Dừng</button>
+      </div>
+      <div class="field">
+        <label for="subjectSelect"><span class="step-num">3</span> Môn học & Giáo dục địa phương</label>
+        <select id="subjectSelect">
+          <option value="">-- Chọn môn học --</option>
+          <option value="tinhoc">Tin học</option>
+          <option value="toan">Toán học</option>
+          <option value="tiengviet">Tiếng Việt (Tiểu học)</option>
+          <option value="nguvan">Ngữ văn (THCS)</option>
+          <option value="tnxh">Tự nhiên & Xã hội (Lớp 1–3)</option>
+          <option value="khoahoc">Khoa học (Lớp 4–5)</option>
+          <option value="khtn">Khoa học tự nhiên (THCS)</option>
+          <option value="lsdl">Lịch sử & Địa lý</option>
+          <option value="daoduc">Đạo đức (Tiểu học)</option>
+          <option value="gdcd">Giáo dục công dân (THCS)</option>
+          <option value="congnghe">Công nghệ</option>
+          <option value="amnhac">🎵 Âm nhạc (Tiểu học 1–5 & THCS 6–9 + 10 Nhạc cụ)</option>
+          <option value="mythuat">🎨 Mỹ thuật (Tiểu học 1–5 & THCS 6–9 + 12 Màu)</option>
+          <option value="thechat">🏃 Giáo dục thể chất (+ 10 Thể thao & Động tác)</option>
+          <option value="hdtn">Hoạt động trải nghiệm / Hướng nghiệp</option>
+          <option value="langson">🏔️ Giáo dục địa phương Lạng Sơn</option>
+        </select>
       </div>
     </div>
-
-    <!-- Bộ lọc tra cứu Offline -->
-    <div class="panel">
-      <div class="controls-grid">
-        <div class="field">
-          <label for="gradeSelect"><span class="step-num">1</span> Khối lớp (Lớp 1 – Lớp 9)</label>
-          <select id="gradeSelect">
-            <option value="1">Lớp 1 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
-            <option value="2">Lớp 2 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
-            <option value="3">Lớp 3 (Tiểu học chuẩn)</option>
-            <option value="4">Lớp 4 (Tiểu học chuẩn)</option>
-            <option value="5" selected>Lớp 5 (Tiểu học chuẩn)</option>
-            <option value="6">Lớp 6 (THCS học thuật)</option>
-            <option value="7">Lớp 7 (THCS học thuật)</option>
-            <option value="8">Lớp 8 (THCS học thuật)</option>
-            <option value="9">Lớp 9 (THCS học thuật)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="activitySelect"><span class="step-num">2</span> 10 Nhóm hoạt động sư phạm</label>
-          <select id="activitySelect">
-            <option value="">-- Chọn nhóm hoạt động --</option>
-            <option value="1">1. Chào hỏi đầu giờ, Xin phép & Câu lệnh thường dùng</option>
-            <option value="2">2. Kiểm tra bài cũ</option>
-            <option value="3">3. Giới thiệu bài mới</option>
-            <option value="4">4. Giao nhiệm vụ & Thảo luận nhóm</option>
-            <option value="5">5. Thực hành & Luyện tập</option>
-            <option value="6">6. Khen ngợi & Động viên</option>
-            <option value="7">7. Quản lý kỷ luật lớp học</option>
-            <option value="8">8. Chuyển tiếp hoạt động</option>
-            <option value="9">9. Củng cố & Trò chơi</option>
-            <option value="10">10. Tổng kết & Dặn dò</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="subjectSelect"><span class="step-num">3</span> Môn học & Giáo dục địa phương</label>
-          <select id="subjectSelect">
-            <option value="">-- Chọn môn học --</option>
-            <option value="tinhoc">Tin học</option>
-            <option value="toan">Toán học</option>
-            <option value="tiengviet">Tiếng Việt (Tiểu học)</option>
-            <option value="nguvan">Ngữ văn (THCS)</option>
-            <option value="tnxh">Tự nhiên & Xã hội (Lớp 1–3)</option>
-            <option value="khoahoc">Khoa học (Lớp 4–5)</option>
-            <option value="khtn">Khoa học tự nhiên (THCS)</option>
-            <option value="lsdl">Lịch sử & Địa lý</option>
-            <option value="daoduc">Đạo đức (Tiểu học)</option>
-            <option value="gdcd">Giáo dục công dân (THCS)</option>
-            <option value="congnghe">Công nghệ</option>
-            <option value="amnhac">🎵 Âm nhạc (Tiểu học 1–5 & THCS 6–9 + 10 Nhạc cụ)</option>
-            <option value="mythuat">🎨 Mỹ thuật (Tiểu học 1–5 & THCS 6–9 + 12 Màu)</option>
-            <option value="thechat">🏃 Giáo dục thể chất (+ 10 Thể thao & Động tác)</option>
-            <option value="hdtn">Hoạt động trải nghiệm / Hướng nghiệp</option>
-            <option value="langson">🏔️ Giáo dục địa phương Lạng Sơn</option>
-          </select>
-        </div>
-      </div>
-      <div class="action-row">
-        <button class="btn btn-primary" onclick="lookupActivity()">🔍 Tra cứu Hoạt động sư phạm</button>
-        <button class="btn btn-teal" onclick="lookupSubject()">📚 Tra cứu Môn học</button>
-        <button class="btn btn-success" onclick="generateQuickQuiz()">📝 Tạo Trắc nghiệm tương tác (3 câu)</button>
-      </div>
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="lookupActivity()">🔍 Tra cứu Hoạt động sư phạm</button>
+      <button class="btn btn-teal" onclick="lookupSubject()">📚 Tra cứu Môn học</button>
+      <button class="btn btn-success" onclick="generateQuickQuiz()">📝 Tạo Trắc nghiệm tương tác (3 câu)</button>
     </div>
+  </div>
 
-    <!-- Khung hiển thị nội dung -->
-    <div id="chatBox"></div>
+  <!-- Khung hiển thị nội dung -->
+  <div id="chatBox"></div>
 
-    <!-- Ô nhập yêu cầu AI -->
-    <div class="chat-input-wrap">
-      <input type="text" id="userInput" placeholder="Nhập yêu cầu riêng cho AI (VD: Soạn 5 câu lệnh dạy Mỹ thuật 4 hoặc Âm nhạc 7)..." onkeydown="if(event.key==='Enter') sendPrompt()" />
-      <button class="btn btn-accent" onclick="sendPrompt()">Gửi yêu cầu ➤</button>
-    </div>
+  <!-- Ô nhập yêu cầu AI -->
+  <div class="chat-input-wrap">
+    <input type="text" id="userInput" placeholder="Nhập yêu cầu riêng cho AI (VD: Soạn 5 câu lệnh dạy Mỹ thuật 4 hoặc Âm nhạc 7)..." onkeydown="if(event.key==='Enter') sendPrompt()" />
+    <button class="btn btn-accent" onclick="sendPrompt()">Gửi yêu cầu ➤</button>
   </div>
 </div>
-
-<!-- ===== CHÂN TRANG PHONG CẢNH LẠNG SƠN ===== -->
-<footer class="scenic-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <h3>Trợ giảng AI Song ngữ</h3>
-      <p>Đưa tiếng Anh trở thành ngôn ngữ thứ hai • Tích hợp Văn hóa Lạng Sơn</p>
-    </div>
-    <div class="footer-credit">
-      <strong>GV: Nông Bích Huệ</strong><br/>
-      Trường Tiểu học Trung học cơ sở Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
-    </div>
-  </div>
-</footer>
 
 <!-- Modal Cài đặt AI -->
 <div class="modal-backdrop" id="aiModal">
@@ -658,11 +822,6 @@
 </div>
 
 <script>
-  function jumpAndRun(fn) {
-    fn();
-    document.getElementById("chatBox").scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
   // ====== BẢNG 12 MÀU SẮC CƠ BẢN (MỸ THUẬT) ======
   const ART_COLORS = [
     { en: "Red", ipa: "/red/", vi: "Đỏ", hex: "#e53935" },
@@ -707,57 +866,24 @@
     { en: "Stretching", ipa: "/ˈstretʃ.ɪŋ/", vi: "Giãn cơ / Khởi động", icon: "🤸" }
   ];
 
-  // ====== 10 NHÓM HOẠT ĐỘNG SƯ PHẠM (LỚP 1-2 GỒM 30 CÂU CHÀO HỎI, XIN PHÉP & CÂU LỆNH THƯỜNG DÙNG) ======
+  // ====== 10 NHÓM HOẠT ĐỘNG SƯ PHẠM ======
   const ACTIVITIES = {
     "1": {
-      title: "1. Chào hỏi đầu giờ, Xin phép & Câu lệnh thường dùng",
+      title: "1. Chào hỏi đơn giản, Ổn định lớp & Khởi động",
       g12: [
-        // --- 1. Chào hỏi đầu giờ (GV - HS) ---
         { en: "Hello, class!", ipa: "/həˈloʊ klæs/", vi: "Chào cả lớp!" },
-        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "GV: Chào buổi sáng cả lớp!" },
-        { en: "Good morning, teacher!", ipa: "/ɡʊd ˈmɔːr.nɪŋ ˈtiː.tʃər/", vi: "HS: Chúng em chào thầy/cô ạ!" },
-        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "GV: Chào buổi chiều cả lớp!" },
-        { en: "How are you today?", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "GV: Hôm nay các em thế nào?" },
-        { en: "I'm fine, thank you.", ipa: "/aɪm faɪn θæŋk juː/", vi: "HS: Em khỏe ạ, cảm ơn thầy/cô." },
-        { en: "How are you?", ipa: "/haʊ ɑːr juː/", vi: "GV: Em có khỏe không?" },
-        { en: "I'm very well, thank you.", ipa: "/aɪm ˈver.i wel θæŋk juː/", vi: "HS: Em rất khỏe ạ, cảm ơn thầy/cô." },
-        { en: "Are you ready?", ipa: "/ɑːr juː ˈred.i/", vi: "GV: Các em sẵn sàng chưa?" },
-        { en: "Yes, we are!", ipa: "/jes wiː ɑːr/", vi: "HS: Rồi ạ!" },
-
-        // --- 2. Học sinh xin phép – Giáo viên trả lời ---
-        { en: "May I go out, please?", ipa: "/meɪ aɪ ɡoʊ aʊt pliːz/", vi: "HS: Em xin phép ra ngoài ạ." },
-        { en: "Yes, you may.", ipa: "/jes juː meɪ/", vi: "GV: Được, em đi đi." },
-        { en: "May I go to the toilet?", ipa: "/meɪ aɪ ɡoʊ tuː ðə ˈtɔɪ.lət/", vi: "HS: Em xin phép đi vệ sinh ạ." },
-        { en: "May I come in?", ipa: "/meɪ aɪ kʌm ɪn/", vi: "HS: Em xin phép vào lớp ạ." },
-        { en: "Yes, come in.", ipa: "/jes kʌm ɪn/", vi: "GV: Được, em vào đi." },
-        { en: "May I drink some water?", ipa: "/meɪ aɪ drɪŋk sʌm ˈwɔː.tər/", vi: "HS: Em xin phép uống nước ạ." },
-        { en: "May I borrow a pencil?", ipa: "/meɪ aɪ ˈbɒr.oʊ ə ˈpen.səl/", vi: "HS: Em xin mượn bút chì ạ." },
-        { en: "Of course.", ipa: "/əv kɔːrs/", vi: "GV: Tất nhiên rồi." },
-
-        // --- 3. Những câu giáo viên thường dùng ---
-        { en: "Stand up, please!", ipa: "/stænd ʌp pliːz/", vi: "Các em đứng lên!" },
-        { en: "Sit down, please!", ipa: "/sɪt daʊn pliːz/", vi: "Các em ngồi xuống!" },
-        { en: "Be quiet, please!", ipa: "/biː ˈkwaɪ.ət pliːz/", vi: "Các em trật tự nào!" },
-        { en: "Listen carefully!", ipa: "/ˈlɪs.ən ˈker.fəl.i/", vi: "Hãy lắng nghe nhé!" },
-        { en: "Look at the board!", ipa: "/lʊk æt ðə bɔːrd/", vi: "Nhìn lên bảng!" },
-        { en: "Repeat after me!", ipa: "/rɪˈpiːt ˈæf.tər miː/", vi: "Nhắc lại theo thầy/cô!" },
-        { en: "Sing together!", ipa: "/sɪŋ təˈɡeð.ər/", vi: "Cùng hát nào!" },
-        { en: "Clap your hands!", ipa: "/klæp jɔːr hændz/", vi: "Vỗ tay nào!" },
-        { en: "Let's start!", ipa: "/lets stɑːrt/", vi: "Chúng ta bắt đầu nhé!" },
-        { en: "Very good!", ipa: "/ˈver.i ɡʊd/", vi: "Rất tốt!" },
-        { en: "Excellent!", ipa: "/ˈek.səl.ənt/", vi: "Xuất sắc!" },
-        { en: "Try again!", ipa: "/traɪ əˈɡen/", vi: "Thử lại nhé!" }
+        { en: "Good morning! / Good afternoon!", ipa: "/ɡʊd ˈmɔːr.nɪŋ! / ɡʊd ˌæf.tərˈnuːn/", vi: "Chào buổi sáng! / Chào buổi chiều!" },
+        { en: "How are you today?", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "Hôm nay cả lớp có khỏe không?" },
+        { en: "Sit down, please. Let's sing a song!", ipa: "/sɪt daʊn pliːz. lets sɪŋ ə sɔːŋ/", vi: "Mời cả lớp ngồi xuống. Chúng ta cùng hát một bài nhé!" }
       ],
       g35: [
-        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "Chào buổi sáng cả lớp!" },
-        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "Chào buổi chiều cả lớp!" },
+        { en: "Good morning, class! / Good afternoon, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "Chào buổi sáng cả lớp! / Chào buổi chiều cả lớp!" },
         { en: "How are you today? Nice to see you!", ipa: "/haʊ ɑːr juː təˈdeɪ? naɪs tuː siː juː/", vi: "Hôm nay các em thế nào? Rất vui được gặp các em!" },
         { en: "Are you ready for the lesson? Let's warm up!", ipa: "/ɑːr juː ˈred.i fɔːr ðə ˈles.ən/", vi: "Cả lớp đã sẵn sàng cho bài học chưa? Cùng khởi động nhé!" },
         { en: "Please put your books and notebooks on the desk.", ipa: "/pliːz pʊt jɔːr bʊks ænd ˈnoʊt.bʊks ɒn ðə desk/", vi: "Các em hãy để sách giáo khoa và vở lên bàn." }
       ],
       g69: [
-        { en: "Good morning, everyone!", ipa: "/ɡʊd ˈmɔːr.nɪŋ ˈev.ri.wʌn/", vi: "Chào buổi sáng tất cả các em!" },
-        { en: "Good afternoon, everyone!", ipa: "/ɡʊd ˌæf.tərˈnuːn ˈev.ri.wʌn/", vi: "Chào buổi chiều tất cả các em!" },
+        { en: "Hello, class! Good morning / Good afternoon, everyone.", ipa: "/həˈloʊ klæs! ɡʊd ˈmɔːr.nɪŋ ˈev.ri.wʌn/", vi: "Chào cả lớp! Chào buổi sáng / buổi chiều tất cả các em." },
         { en: "How is everyone doing today? Let's settle down and get started.", ipa: "/haʊ ɪz ˈev.ri.wʌn ˈduː.ɪŋ təˈdeɪ/", vi: "Hôm nay các em thế nào? Chúng ta ổn định trật tự và bắt đầu tiết học nhé." },
         { en: "Before we begin, let's brainstorm what we know about this topic.", ipa: "/bɪˈfɔːr wiː bɪˈɡɪn lets ˈbreɪn.stɔːrm/", vi: "Trước khi bắt đầu, hãy cùng động não xem chúng ta biết gì về chủ đề này." },
         { en: "Is anyone absent today, class monitor?", ipa: "/ɪz ˈen.i.wʌn ˈæb.sənt təˈdeɪ klæs ˈmɒn.ɪ.tər/", vi: "Lớp trưởng ơi, hôm nay lớp mình có bạn nào vắng không?" }
@@ -898,7 +1024,7 @@
     }
   };
 
-  // ====== DỮ LIỆU 16 MÔN HỌC ======
+  // ====== DỮ LIỆU TÁCH RIÊNG 16 MÔN ======
   const SUBJECTS = {
     tinhoc: {
       title: "Môn Tin học (Informatics)",
@@ -1169,7 +1295,9 @@
   // ====== XỬ LÝ 2 GIỌNG ĐỌC NAM / NỮ TIẾNG ANH ======
   let availableVoices = [];
   function loadVoices() {
-    if ('speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices();
+    if ('speechSynthesis' in window) {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
   }
   loadVoices();
   if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -1180,25 +1308,35 @@
     if (!availableVoices.length) loadVoices();
     const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
     if (!enVoices.length) return null;
+
     const femaleKeys = ["female", "zira", "samantha", "jenny", "aria", "victoria", "karen", "tessa", "susan", "hazel", "google us english", "google uk english female"];
     const maleKeys = ["male", "david", "mark", "guy", "alex", "daniel", "george", "richard", "james", "google uk english male"];
     const targetKeys = gender === "male" ? maleKeys : femaleKeys;
+
     const matched = enVoices.find(v => targetKeys.some(k => v.name.toLowerCase().includes(k)));
-    return matched ? { voice: matched, exact: true } : { voice: enVoices[0], exact: false };
+    if (matched) return { voice: matched, exact: true };
+    return { voice: enVoices[0], exact: false };
   }
 
   function speakText(text) {
-    if (!('speechSynthesis' in window)) { alert("Trình duyệt của bạn chưa hỗ trợ đọc văn bản."); return; }
+    if (!('speechSynthesis' in window)) {
+      alert("Trình duyệt của bạn chưa hỗ trợ đọc văn bản.");
+      return;
+    }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "en-US";
     utter.rate = parseFloat(document.getElementById("speechRate").value || "1.0");
+
     const gender = document.getElementById("voiceGender").value;
     const picked = pickEnglishVoice(gender);
     if (picked && picked.voice) {
       utter.voice = picked.voice;
-      if (!picked.exact) utter.pitch = gender === "male" ? 0.82 : 1.18;
+      if (!picked.exact) {
+        utter.pitch = gender === "male" ? 0.82 : 1.18;
+      }
     }
+
     const status = document.getElementById("speakStatus");
     const genderText = gender === "male" ? "Giọng Nam" : "Giọng Nữ";
     utter.onstart = () => status.textContent = `🔊 Đang phát (${genderText})...`;
@@ -1212,9 +1350,14 @@
     document.getElementById("speakStatus").textContent = "";
   }
 
-  // ====== TIỆN ÍCH ======
+  // ====== TIỆN ÍCH CƠ BẢN ======
   function escapeHtml(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function copyText(btn, text) {
@@ -1226,12 +1369,12 @@
   }
 
   function buildCommandsHtml(items) {
-    return `<div class="cmd-list">` + items.map((it, idx) => {
+    return `<div class="cmd-list">` + items.map(it => {
       const copyPayload = `${it.en} (${it.vi})`;
       return `
         <div class="cmd-item">
           <div>
-            <div class="cmd-en">${idx + 1}. ${escapeHtml(it.en)}</div>
+            <div class="cmd-en">${escapeHtml(it.en)}</div>
             ${it.ipa ? `<div class="cmd-ipa">${escapeHtml(it.ipa)}</div>` : ""}
             <div class="cmd-vi">→ ${escapeHtml(it.vi)}</div>
           </div>
@@ -1257,7 +1400,12 @@
         <button class="btn btn-icon-round color-speak-btn" title="Nghe phát âm" data-text="${escapeHtml(c.en)}" onclick="speakText(this.dataset.text)">🔊</button>
       </div>
     `).join("");
-    return `<div class="color-section"><h3 style="margin-bottom:6px;">🎨 Bảng 12 màu sắc cơ bản song ngữ (Bấm 🔊 để nghe)</h3><div class="color-grid">${cards}</div></div>`;
+    return `
+      <div class="color-section">
+        <h3 style="margin-bottom:6px;">🎨 Bảng 12 màu sắc cơ bản song ngữ (Bấm 🔊 để nghe)</h3>
+        <div class="color-grid">${cards}</div>
+      </div>
+    `;
   }
 
   function buildInstrumentsHtml() {
@@ -1273,7 +1421,12 @@
         <button class="btn btn-icon-round color-speak-btn" title="Nghe phát âm" data-text="${escapeHtml(ins.en)}" onclick="speakText(this.dataset.text)">🔊</button>
       </div>
     `).join("");
-    return `<div class="color-section"><h3 style="margin-bottom:6px;">🎵 Bảng từ vựng 10 nhạc cụ song ngữ (Bấm 🔊 để nghe)</h3><div class="color-grid">${cards}</div></div>`;
+    return `
+      <div class="color-section">
+        <h3 style="margin-bottom:6px;">🎵 Bảng từ vựng 10 nhạc cụ song ngữ (Bấm 🔊 để nghe)</h3>
+        <div class="color-grid">${cards}</div>
+      </div>
+    `;
   }
 
   function buildSportsHtml() {
@@ -1289,7 +1442,12 @@
         <button class="btn btn-icon-round color-speak-btn" title="Nghe phát âm" data-text="${escapeHtml(sp.en)}" onclick="speakText(this.dataset.text)">🔊</button>
       </div>
     `).join("");
-    return `<div class="color-section"><h3 style="margin-bottom:6px;">🏃 Bảng từ vựng 10 môn thể thao & động tác cơ bản (Bấm 🔊 để nghe)</h3><div class="color-grid">${cards}</div></div>`;
+    return `
+      <div class="color-section">
+        <h3 style="margin-bottom:6px;">🏃 Bảng từ vựng 10 môn thể thao & động tác cơ bản (Bấm 🔊 để nghe)</h3>
+        <div class="color-grid">${cards}</div>
+      </div>
+    `;
   }
 
   function buildQuizHtml(quizList, title = "📝 Trắc nghiệm tương tác nhanh") {
@@ -1298,17 +1456,31 @@
       const optsHtml = q.opts.map((opt, oIdx) => `
         <button class="quiz-opt" onclick="checkQuiz(this, '${uid}_${idx}', ${oIdx === q.ans})">${escapeHtml(opt)}</button>
       `).join("");
-      return `<div class="quiz-q" id="${uid}_${idx}"><div><strong>Câu ${idx + 1}:</strong> ${escapeHtml(q.q)}</div><div class="quiz-opts">${optsHtml}</div><div class="quiz-feedback"></div></div>`;
+      return `
+        <div class="quiz-q" id="${uid}_${idx}">
+          <div><strong>Câu ${idx + 1}:</strong> ${escapeHtml(q.q)}</div>
+          <div class="quiz-opts">${optsHtml}</div>
+          <div class="quiz-feedback"></div>
+        </div>
+      `;
     }).join("");
     return `<div class="quiz-card"><strong style="color:#1e3a8a; font-size:0.95rem;">${escapeHtml(title)}</strong><div style="margin-top:10px;">${questionsHtml}</div></div>`;
   }
 
   function checkQuiz(btn, qId, isCorrect) {
     const box = document.getElementById(qId);
-    box.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+    const allBtns = box.querySelectorAll(".quiz-opt");
+    allBtns.forEach(b => b.classList.remove("correct", "wrong"));
     const fb = box.querySelector(".quiz-feedback");
-    if (isCorrect) { btn.classList.add("correct"); fb.style.color = "#15803d"; fb.textContent = "✅ Chính xác! Tuyệt vời!"; }
-    else { btn.classList.add("wrong"); fb.style.color = "#dc2626"; fb.textContent = "❌ Chưa đúng, thử chọn lại nhé!"; }
+    if (isCorrect) {
+      btn.classList.add("correct");
+      fb.style.color = "#15803d";
+      fb.textContent = "✅ Chính xác! Tuyệt vời!";
+    } else {
+      btn.classList.add("wrong");
+      fb.style.color = "#dc2626";
+      fb.textContent = "❌ Chưa đúng, thử chọn lại nhé!";
+    }
   }
 
   function appendMsg(role, html) {
@@ -1326,11 +1498,17 @@
     localStorage.setItem("hs_history", JSON.stringify(list.slice(0, 20)));
   }
 
+  // ====== TRA CỨU TÁCH RIÊNG: HOẠT ĐỘNG SƯ PHẠM & MÔN HỌC ======
   function runDemo(key) {
     const d = DEMOS[key];
     if (!d) return;
     if (key === "daoduc1") document.getElementById("speechRate").value = "0.75";
-    const html = `<h3>${escapeHtml(d.title)}</h3><p style="margin:4px 0 8px; color:var(--muted); font-size:0.88rem;">${escapeHtml(d.intro)}</p>${buildCommandsHtml(d.items)}${buildQuizHtml(d.quiz, "🎯 Trắc nghiệm củng cố (Bấm chọn trực tiếp)")}`;
+    const html = `
+      <h3>${escapeHtml(d.title)}</h3>
+      <p style="margin:4px 0 8px; color:var(--muted); font-size:0.88rem;">${escapeHtml(d.intro)}</p>
+      ${buildCommandsHtml(d.items)}
+      ${buildQuizHtml(d.quiz, "🎯 Trắc nghiệm củng cố (Bấm chọn trực tiếp)")}
+    `;
     appendMsg("bot", html);
     saveHistory(d.title, { type: "demo", key });
   }
@@ -1338,17 +1516,24 @@
   function lookupActivity() {
     const gradeNum = parseInt(document.getElementById("gradeSelect").value, 10);
     const actKey = document.getElementById("activitySelect").value;
-    if (!actKey || !ACTIVITIES[actKey]) { alert("Thầy/cô vui lòng chọn 1 Nhóm hoạt động sư phạm ở mục 2."); return; }
+    if (!actKey || !ACTIVITIES[actKey]) {
+      alert("Thầy/cô vui lòng chọn 1 Nhóm hoạt động sư phạm ở mục 2.");
+      return;
+    }
     const levelKey = gradeNum <= 2 ? "g12" : gradeNum <= 5 ? "g35" : "g69";
     const act = ACTIVITIES[actKey];
-    appendMsg("bot", `<h3>${escapeHtml(act.title)} (Lớp ${gradeNum})</h3>` + buildCommandsHtml(act[levelKey]));
+    const html = `<h3>${escapeHtml(act.title)} (Lớp ${gradeNum})</h3>` + buildCommandsHtml(act[levelKey]);
+    appendMsg("bot", html);
     saveHistory(`Hoạt động (Lớp ${gradeNum}): ${act.title}`, { type: "activity", grade: String(gradeNum), actKey });
   }
 
   function lookupSubject() {
     const gradeNum = parseInt(document.getElementById("gradeSelect").value, 10);
     const subKey = document.getElementById("subjectSelect").value;
-    if (!subKey || !SUBJECTS[subKey]) { alert("Thầy/cô vui lòng chọn 1 Môn học ở mục 3."); return; }
+    if (!subKey || !SUBJECTS[subKey]) {
+      alert("Thầy/cô vui lòng chọn 1 Môn học ở mục 3.");
+      return;
+    }
     const sub = SUBJECTS[subKey];
     let items = sub.items;
     let stageLabel = `Lớp ${gradeNum}`;
@@ -1358,9 +1543,13 @@
       stageLabel = isPrimary ? `Lớp ${gradeNum} – Cấp Tiểu học (1–5)` : `Lớp ${gradeNum} – Cấp THCS (6–9)`;
     }
     let html = `<h3>${escapeHtml(sub.title)} (${stageLabel})</h3>` + buildCommandsHtml(items);
-    if (subKey === "mythuat") html += buildColorsHtml();
-    else if (subKey === "amnhac") html += buildInstrumentsHtml();
-    else if (subKey === "thechat") html += buildSportsHtml();
+    if (subKey === "mythuat") {
+      html += buildColorsHtml();
+    } else if (subKey === "amnhac") {
+      html += buildInstrumentsHtml();
+    } else if (subKey === "thechat") {
+      html += buildSportsHtml();
+    }
     appendMsg("bot", html);
     saveHistory(`Môn học (Lớp ${gradeNum}): ${sub.title}`, { type: "subject", grade: String(gradeNum), subKey });
   }
@@ -1368,7 +1557,8 @@
   function generateQuickQuiz() {
     const subKey = document.getElementById("subjectSelect").value || "langson";
     const sub = SUBJECTS[subKey];
-    appendMsg("bot", `<h3>${escapeHtml(sub.title)}</h3>` + buildQuizHtml(sub.quiz, "📝 Bộ 3 câu trắc nghiệm song ngữ tương tác"));
+    const html = `<h3>${escapeHtml(sub.title)}</h3>` + buildQuizHtml(sub.quiz, "📝 Bộ 3 câu trắc nghiệm song ngữ tương tác");
+    appendMsg("bot", html);
     saveHistory(`Trắc nghiệm: ${sub.title}`, { type: "quiz", subKey });
   }
 
@@ -1377,8 +1567,13 @@
     const key = localStorage.getItem("hs_gemini_key");
     const model = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
     const badge = document.getElementById("modeBadge");
-    if (key) { badge.textContent = `AI Gemini Trực tuyến (${model})`; badge.classList.add("ai-on"); }
-    else { badge.textContent = "Tra cứu Offline + Demo AI (0đ)"; badge.classList.remove("ai-on"); }
+    if (key) {
+      badge.textContent = `AI Gemini Trực tuyến (${model})`;
+      badge.classList.add("ai-on");
+    } else {
+      badge.textContent = "Tra cứu Offline + Demo AI (0đ)";
+      badge.classList.remove("ai-on");
+    }
   }
 
   async function sendPrompt() {
@@ -1392,7 +1587,11 @@
     const model = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
 
     if (!apiKey) {
-      appendMsg("bot", `<h3>💡 Đang ở chế độ Offline (Chưa nhập Gemini API Key)</h3><p style="margin:6px 0;">Thầy/cô có thể dùng 2 nút <strong>🔍 Tra cứu Hoạt động sư phạm</strong> và <strong>📚 Tra cứu Môn học</strong> ở phía trên ngay lập tức.</p><p style="margin:6px 0 0;">Để AI soạn kịch bản theo yêu cầu riêng, hãy bấm <strong>⚙️ Cài đặt AI</strong> ở góc trên để dán mã Gemini API miễn phí.</p>`);
+      appendMsg("bot", `
+        <h3>💡 Đang ở chế độ Offline (Chưa nhập Gemini API Key)</h3>
+        <p style="margin:6px 0;">Thầy/cô có thể dùng 2 nút <strong>🔍 Tra cứu Hoạt động sư phạm</strong> và <strong>📚 Tra cứu Môn học</strong> ở phía trên ngay lập tức.</p>
+        <p style="margin:6px 0 0;">Để AI soạn kịch bản theo yêu cầu riêng, hãy bấm <strong>⚙️ Cài đặt AI</strong> ở góc trên để dán mã Gemini API miễn phí.</p>
+      `);
       return;
     }
 
@@ -1410,12 +1609,19 @@ Hãy trả lời ngắn gọn, dễ dùng ngay trên lớp, KHÔNG nêu số tra
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: systemInstruction + "\n\nYêu cầu của giáo viên: " + text }] }] })
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: systemInstruction + "\n\nYêu cầu của giáo viên: " + text }] }]
+        })
       });
       const data = await res.json();
       const loadingEl = document.getElementById("loadingAi");
       if (loadingEl) loadingEl.parentElement.remove();
-      if (data.error) { appendMsg("bot", `<h3>⚠️ Lỗi kết nối AI</h3><p>${escapeHtml(data.error.message)}</p>`); return; }
+
+      if (data.error) {
+        appendMsg("bot", `<h3>⚠️ Lỗi kết nối AI</h3><p>${escapeHtml(data.error.message)}</p>`);
+        return;
+      }
+
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ AI.";
       const formatted = escapeHtml(reply).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");
       appendMsg("bot", `<h3>🤖 Kịch bản từ Trợ giảng AI Song ngữ</h3><div>${formatted}</div>`);
@@ -1430,7 +1636,18 @@ Hãy trả lời ngắn gọn, dễ dùng ngay trên lớp, KHÔNG nêu số tra
   // ====== XUẤT WORD (.DOC) ======
   function exportToWord() {
     const content = document.getElementById("chatBox").innerHTML;
-    const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Tro giang AI Song ngu</title><style>body{font-family:'Times New Roman',serif;font-size:13pt;}.cmd-actions,.color-speak-btn{display:none;}.quiz-opt{display:block;border:none;background:none;text-align:left;margin:3px 0;font-family:'Times New Roman',serif;font-size:12pt;}</style></head><body><h2>KỊCH BẢN DẠY HỌC – TRỢ GIẢNG AI SONG NGỮ</h2>${content}</body></html>`;
+    const htmlDoc = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Tro giang AI Song ngu</title>
+      <style>
+        body{font-family:'Times New Roman',serif;font-size:13pt;}
+        .cmd-actions,.color-speak-btn{display:none;}
+        .quiz-opt{display:block; border:none; background:none; text-align:left; margin:3px 0; font-family:'Times New Roman',serif; font-size:12pt;}
+      </style>
+      </head><body>
+      <h2>KỊCH BẢN DẠY HỌC – TRỢ GIẢNG AI SONG NGỮ</h2>
+      ${content}
+      </body></html>`;
     const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1459,13 +1676,25 @@ Hãy trả lời ngắn gọn, dễ dùng ngay trên lớp, KHÔNG nêu số tra
     closeModal("aiModal");
     alert("Đã lưu cấu hình AI thành công!");
   }
-  function disableAI() { localStorage.removeItem("hs_gemini_key"); updateModeBadge(); closeModal("aiModal"); }
+  function disableAI() {
+    localStorage.removeItem("hs_gemini_key");
+    updateModeBadge();
+    closeModal("aiModal");
+  }
 
   function openHistory() {
     const list = JSON.parse(localStorage.getItem("hs_history") || "[]");
     const box = document.getElementById("historyList");
-    if (!list.length) box.innerHTML = "<p style='color:var(--muted)'>Chưa có lịch sử tra cứu nào.</p>";
-    else box.innerHTML = list.map((it, idx) => `<div class="history-item" onclick="replayHistory(${idx})"><span>${escapeHtml(it.label)}</span><span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(it.time)}</span></div>`).join("");
+    if (!list.length) {
+      box.innerHTML = "<p style='color:var(--muted)'>Chưa có lịch sử tra cứu nào.</p>";
+    } else {
+      box.innerHTML = list.map((it, idx) => `
+        <div class="history-item" onclick="replayHistory(${idx})">
+          <span>${escapeHtml(it.label)}</span>
+          <span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(it.time)}</span>
+        </div>
+      `).join("");
+    }
     openModal("historyModal");
   }
 
@@ -1476,27 +1705,46 @@ Hãy trả lời ngắn gọn, dễ dùng ngay trên lớp, KHÔNG nêu số tra
     if (!item || !item.actionData) return;
     const d = item.actionData;
     if (d.type === "demo") runDemo(d.key);
-    else if (d.type === "quiz") { document.getElementById("subjectSelect").value = d.subKey; generateQuickQuiz(); }
-    else if (d.type === "activity") { document.getElementById("gradeSelect").value = d.grade; document.getElementById("activitySelect").value = d.actKey; lookupActivity(); }
-    else if (d.type === "subject") { document.getElementById("gradeSelect").value = d.grade; document.getElementById("subjectSelect").value = d.subKey; lookupSubject(); }
-    else if (d.type === "prompt") { document.getElementById("userInput").value = d.text; sendPrompt(); }
+    else if (d.type === "quiz") {
+      document.getElementById("subjectSelect").value = d.subKey;
+      generateQuickQuiz();
+    } else if (d.type === "activity") {
+      document.getElementById("gradeSelect").value = d.grade;
+      document.getElementById("activitySelect").value = d.actKey;
+      lookupActivity();
+    } else if (d.type === "subject") {
+      document.getElementById("gradeSelect").value = d.grade;
+      document.getElementById("subjectSelect").value = d.subKey;
+      lookupSubject();
+    } else if (d.type === "prompt") {
+      document.getElementById("userInput").value = d.text;
+      sendPrompt();
+    }
   }
 
-  function clearHistory() { localStorage.removeItem("hs_history"); openHistory(); }
-  function clearChat() { document.getElementById("chatBox").innerHTML = ""; showWelcome(); }
+  function clearHistory() {
+    localStorage.removeItem("hs_history");
+    openHistory();
+  }
+
+  function clearChat() {
+    document.getElementById("chatBox").innerHTML = "";
+    showWelcome();
+  }
 
   function showWelcome() {
     appendMsg("bot", `
       <h3>👋 Xin chào thầy/cô!</h3>
       <p style="margin:4px 0 8px;"><strong>Trợ giảng AI Song ngữ</strong> hỗ trợ giáo viên các môn <strong>Lớp 1 – Lớp 9</strong> đưa tiếng Anh vào lớp học tự nhiên, dễ áp dụng:</p>
       <ul style="margin:6px 0; padding-left:20px; color:#334155;">
-        <li><strong>Lớp 1 & 2 (Mới):</strong> Đã cập nhật đủ <strong>30 câu chào hỏi đầu giờ, xin phép & câu lệnh lớp học</strong> (bấm thẻ <em>Chào hỏi & Xin phép</em> hoặc chọn Lớp 1/2 → Nhóm 1).</li>
         <li><strong>2 Giọng đọc Nam / Nữ:</strong> Chọn giọng ở thanh phía trên và bấm <em>🔊 Nghe thử</em>.</li>
-        <li><strong>Tra cứu tách biệt:</strong> Chọn Khối lớp (1–9) rồi bấm riêng <em>🔍 Tra cứu Hoạt động sư phạm</em> hoặc <em>📚 Tra cứu Môn học</em>.</li>
+        <li><strong>Tra cứu tách biệt:</strong> Chọn Khối lớp (1–9) rồi bấm riêng <em>🔍 Tra cứu Hoạt động sư phạm</em> hoặc <em>📚 Tra cứu Môn học</em> (Âm nhạc có <strong>10 nhạc cụ</strong>, Mỹ thuật có <strong>12 màu sắc</strong>, GDTC có <strong>10 thể thao & động tác</strong>).</li>
+        <li><strong>Xuất Kế hoạch bài dạy:</strong> Bấm <strong>📄 Xuất Word</strong> ở góc trên để tải kịch bản về máy.</li>
       </ul>
     `);
   }
 
+  // Khởi tạo
   updateModeBadge();
   showWelcome();
 </script>

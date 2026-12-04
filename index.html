@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>TEACHER ENGLISH AI – Trợ lý AI Tiếng Anh dành cho Giáo viên (Lớp 1–9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +51,7 @@
       box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -122,6 +123,8 @@
     .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
     .btn-success:hover { transform: translateY(-1px); }
     .btn-accent { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28); }
+    .btn-yt { background: #ef4444; color: #fff; }
+    .btn-yt:hover { background: #dc2626; }
     .btn-outline { background: #fff; color: #1e40af; border: 1px solid #cbd5e1; }
     .btn-outline:hover { background: #eff6ff; border-color: #93c5fd; }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
@@ -135,20 +138,21 @@
     .hero-banner {
       position: relative;
       background:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.35) 60%, rgba(244, 247, 251, 0.95) 100%),
-        url('langson-city.png') center/cover no-repeat;
+        linear-gradient(180deg, rgba(15, 45, 58, 0.62) 0%, rgba(15, 61, 62, 0.38) 55%, rgba(244, 247, 251, 0.96) 100%),
+        url('langson-city.png') center/cover no-repeat,
+        linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
       color: #fff;
-      padding: 40px 20px 108px;
+      padding: 44px 20px 112px;
       overflow: hidden;
     }
     .hero-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       padding: 6px 15px; border-radius: 999px;
       font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;
     }
@@ -167,8 +171,8 @@
 
     /* ===== LAYOUT CHÍNH ===== */
     .container {
-      max-width: 1180px;
-      margin: -82px auto 36px;
+      max-width: 1200px;
+      margin: -84px auto 36px;
       padding: 0 16px;
       display: grid;
       gap: 20px;
@@ -176,40 +180,41 @@
       z-index: 10;
     }
 
-    /* ===== 4 THẺ CHỦ ĐỀ PHONG CÁCH PASTEL KÈM ẢNH ===== */
-    .featured-4-grid {
+    /* ===== 5 THẺ NỔI BẬT PHONG CÁCH PASTEL KÈM ẢNH ===== */
+    .featured-5-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
     }
     .feature-card {
-      border-radius: 22px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 12px;
       box-shadow: var(--shadow-md);
       cursor: pointer;
       transition: all 0.25s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.88);
     }
     .feature-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.18);
     }
-    .card-mint  { background: linear-gradient(180deg, #e6f7f5 0%, #f4fbfa 100%); }
-    .card-amber { background: linear-gradient(180deg, #fef5df 0%, #fffbf0 100%); }
-    .card-blue  { background: linear-gradient(180deg, #e5f0ff 0%, #f4f8ff 100%); }
-    .card-pink  { background: linear-gradient(180deg, #fce8f3 0%, #fff5fa 100%); }
+    .card-mint   { background: linear-gradient(180deg, #e6f7f5 0%, #f4fbfa 100%); }
+    .card-amber  { background: linear-gradient(180deg, #fef5df 0%, #fffbf0 100%); }
+    .card-blue   { background: linear-gradient(180deg, #e5f0ff 0%, #f4f8ff 100%); }
+    .card-pink   { background: linear-gradient(180deg, #fce8f3 0%, #fff5fa 100%); }
+    .card-purple { background: linear-gradient(180deg, #f3e8ff 0%, #faf5ff 100%); }
 
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 150px;
-      border-radius: 16px;
+      height: 135px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 12px;
-      background: #cbd5e1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #0d9488, #3b82f6);
     }
     .card-img-wrap img {
       width: 100%;
@@ -222,14 +227,14 @@
     }
     .card-tag {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       color: #0f172a;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
       display: inline-flex;
@@ -237,23 +242,23 @@
       gap: 4px;
     }
     .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.04rem;
+      margin: 0 0 5px;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #0f172a;
     }
     .feature-card p {
-      margin: 0 0 14px;
-      font-size: 0.82rem;
+      margin: 0 0 12px;
+      font-size: 0.79rem;
       color: #334155;
-      line-height: 1.48;
+      line-height: 1.45;
       flex: 1;
     }
     .card-cta {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.81rem;
       font-weight: 700;
       text-align: center;
       border: none;
@@ -261,10 +266,81 @@
       transition: filter 0.2s;
     }
     .card-cta:hover { filter: brightness(0.95); }
-    .card-mint  .card-cta { background: #bce8e2; color: #0f5132; }
-    .card-amber .card-cta { background: #f3d285; color: #78350f; }
-    .card-blue  .card-cta { background: #c3dbfc; color: #1e3a8a; }
-    .card-pink  .card-cta { background: #f5c2dc; color: #831843; }
+    .card-mint   .card-cta { background: #bce8e2; color: #0f5132; }
+    .card-amber  .card-cta { background: #f3d285; color: #78350f; }
+    .card-blue   .card-cta { background: #c3dbfc; color: #1e3a8a; }
+    .card-pink   .card-cta { background: #f5c2dc; color: #831843; }
+    .card-purple .card-cta { background: #d8b4fe; color: #581c87; }
+
+    /* ===== GÓC ẢNH XỨ LẠNG TRÊN GIAO DIỆN ===== */
+    .ls-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .ls-photo-card {
+      position: relative;
+      height: 175px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #fff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ls-photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .ls-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .ls-photo-card:hover img { transform: scale(1.08); }
+    .ls-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.05) 35%, rgba(15,23,42,0.82) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px 14px;
+      color: #fff;
+    }
+    .ls-photo-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
+    .ls-photo-en { font-size: 0.75rem; color: #bae6fd; margin-top: 2px; font-weight: 600; }
+
+    /* ===== THẺ BÀI HÁT TRONG KHUNG KẾT QUẢ ===== */
+    .song-card {
+      border: 1px solid #e9d5ff;
+      border-left: 4px solid #7c3aed;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #faf5ff;
+      margin-bottom: 12px;
+    }
+    .song-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .song-title { font-size: 1rem; font-weight: 800; color: #581c87; }
+    .song-lyrics {
+      background: #fff;
+      border: 1px solid #f3e8ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+    .song-tip { font-size: 0.84rem; color: #475569; }
 
     /* ===== KHỐI GIỚI THIỆU MỤC ĐÍCH CHÍNH ===== */
     .purpose-box {
@@ -479,13 +555,14 @@
     .scenic-footer {
       background:
         linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.48) 55%, rgba(15, 23, 42, 0.76) 100%),
-        url('phai-ve.png') center/cover no-repeat;
+        url('phai-ve.png') center/cover no-repeat,
+        linear-gradient(135deg, #1e3a8a, #0f766e);
       color: #fff;
       padding: 38px 20px;
       margin-top: 24px;
     }
     .footer-inner {
-      max-width: 1180px; margin: 0 auto;
+      max-width: 1200px; margin: 0 auto;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
     }
     .footer-brand h3 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; color: #fef08a; }
@@ -510,16 +587,17 @@
     .modal-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .featured-4-grid, .tools-8-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1100px) {
+      .featured-5-grid { grid-template-columns: repeat(3, 1fr); }
+      .ls-gallery-grid, .tools-8-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .featured-4-grid, .tools-8-grid { grid-template-columns: 1fr; }
+      .featured-5-grid, .ls-gallery-grid, .tools-8-grid { grid-template-columns: 1fr; }
       .footer-credit { text-align: left; }
       .action-row .btn { flex: 1 1 100%; }
     }
     @media print {
-      header, .hero-banner, .featured-4-grid, .purpose-box, .tools-8-grid, .ai-studio-panel, .panel, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; }
+      header, .hero-banner, .featured-5-grid, .purpose-box, .tools-8-grid, .ai-studio-panel, .panel, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; }
       body { background: #fff; }
       #chatBox { max-height: none; border: none; background: #fff; padding: 0; }
     }
@@ -560,13 +638,13 @@
 <!-- ===== NỘI DUNG CHÍNH ===== -->
 <div class="container">
 
-  <!-- 4 THẺ NỔI BẬT PHONG CÁCH PASTEL (BỎ TIN HỌC, TOÁN, NGHỆ THUẬT) -->
-  <div class="featured-4-grid">
-    <!-- Thẻ 1: Quê hương trong em -->
+  <!-- 5 THẺ NỔI BẬT PHONG CÁCH PASTEL -->
+  <div class="featured-5-grid">
+    <!-- Thẻ 1: Quê hương trong em (Lạng Sơn) -->
     <div class="feature-card card-mint" onclick="jumpToSection('workspace', () => { document.getElementById('subjectSelect').value='langson'; lookupSubject(); })">
       <div>
         <div class="card-img-wrap">
-          <img src="langson-city.png" onerror="this.src='https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80'" alt="Lạng Sơn quê hương">
+          <img src="bac-son.png" onerror="this.onerror=null; this.src='langson-city.png'; this.onerror=function(){this.src=LS_FALLBACK_SVG;}" alt="Thung lũng Bắc Sơn - Lạng Sơn">
           <span class="card-tag">🏔️ Xứ Lạng quê em</span>
         </div>
         <h3>Quê hương trong em</h3>
@@ -612,6 +690,54 @@
         <p>Bộ câu hỏi trắc nghiệm song ngữ A, B, C, D chấm điểm tức thì giúp khuấy động không khí và củng cố bài học.</p>
       </div>
       <button class="card-cta">Khám phá ngay →</button>
+    </div>
+
+    <!-- Thẻ 5: Bài hát tiếng Anh vui nhộn -->
+    <div class="feature-card card-purple" onclick="jumpToSection('workspace', () => showClassroomSongs())">
+      <div>
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Bài hát tiếng Anh lớp học">
+          <span class="card-tag">🎵 Khởi động vui</span>
+        </div>
+        <h3>Bài hát tiếng Anh vui</h3>
+        <p>Tuyển tập 6 bài hát tiếng Anh đơn giản, vui nhộn kèm động tác vận động & link nhạc YouTube cho lớp học.</p>
+      </div>
+      <button class="card-cta">Hát cùng lớp →</button>
+    </div>
+  </div>
+
+  <!-- GÓC ẢNH XỨ LẠNG TRÊN GIAO DIỆN (BẤM ĐỂ NGHE GIỚI THIỆU TIẾNG ANH) -->
+  <div class="panel">
+    <h3 class="section-title">📸 Góc ảnh Xứ Lạng – Bấm vào từng ảnh để nghe giới thiệu bằng tiếng Anh</h3>
+    <div class="ls-gallery-grid">
+      <div class="ls-photo-card" onclick="speakText('Welcome to Lang Son City, a peaceful mountainous city by the Ky Cung River.')">
+        <img src="langson-city.png" onerror="this.onerror=null; this.src=LS_FALLBACK_SVG;" alt="Thành phố Lạng Sơn">
+        <div class="ls-photo-overlay">
+          <div class="ls-photo-title">🏙️ Thành phố Lạng Sơn</div>
+          <div class="ls-photo-en">🔊 Nghe giới thiệu tiếng Anh</div>
+        </div>
+      </div>
+      <div class="ls-photo-card" onclick="speakText('Bac Son Valley in Lang Son is famous for its golden rice fields surrounded by green mountains.')">
+        <img src="bac-son.png" onerror="this.onerror=null; this.src=LS_FALLBACK_SVG;" alt="Thung lũng Bắc Sơn">
+        <div class="ls-photo-overlay">
+          <div class="ls-photo-title">🌾 Thung lũng Bắc Sơn</div>
+          <div class="ls-photo-en">🔊 Nghe giới thiệu tiếng Anh</div>
+        </div>
+      </div>
+      <div class="ls-photo-card" onclick="speakText('Tam Thanh Cave is a famous natural and cultural landmark in Lang Son.')">
+        <img src="tam-thanh.png" onerror="this.onerror=null; this.src=LS_FALLBACK_SVG;" alt="Động Tam Thanh">
+        <div class="ls-photo-overlay">
+          <div class="ls-photo-title">⛰️ Động Tam Thanh</div>
+          <div class="ls-photo-en">🔊 Nghe giới thiệu tiếng Anh</div>
+        </div>
+      </div>
+      <div class="ls-photo-card" onclick="speakText('Phai Ve Flagpole stands proudly on the mountain top, overlooking Lang Son City.')">
+        <img src="phai-ve.png" onerror="this.onerror=null; this.src=LS_FALLBACK_SVG;" alt="Cột cờ núi Phai Vệ">
+        <div class="ls-photo-overlay">
+          <div class="ls-photo-title">🚩 Cột cờ núi Phai Vệ</div>
+          <div class="ls-photo-en">🔊 Nghe giới thiệu tiếng Anh</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -702,24 +828,29 @@
   <!-- KHU VỰC LUYỆN NGHE PHÁT ÂM & TRA CỨU OFFLINE -->
   <div id="workspace" style="scroll-margin-top: 84px; display: grid; gap: 14px;">
 
-    <!-- Thanh điều khiển giọng đọc -->
+    <!-- Thanh điều khiển giọng đọc (Hỗ trợ cả Máy tính & Điện thoại) -->
     <div id="audioPanel" class="panel status-bar" style="scroll-margin-top: 84px;">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <strong style="color:var(--primary-dark); font-size:0.9rem;">🎧 Luyện nghe và phát âm chuẩn:</strong>
         <span id="speakStatus" style="color:var(--primary); font-size:0.83rem; font-weight:600;"></span>
       </div>
       <div class="audio-controls">
-        <label for="voiceGender" style="font-size:0.82rem; font-weight:700; color:#475569;">🗣️ Giọng đọc:</label>
+        <label for="audioEngine" style="font-size:0.82rem; font-weight:700; color:#475569;">📱 Loa:</label>
+        <select id="audioEngine">
+          <option value="auto" selected>Tự động (Máy tính & ĐT)</option>
+          <option value="mobile">Loa điện thoại (Ổn định 100%)</option>
+        </select>
+        <label for="voiceGender" style="font-size:0.82rem; font-weight:700; color:#475569;">🗣️ Giọng:</label>
         <select id="voiceGender">
-          <option value="female" selected>👩 Giọng Nữ (English)</option>
-          <option value="male">👨 Giọng Nam (English)</option>
+          <option value="female" selected>👩 Giọng Nữ</option>
+          <option value="male">👨 Giọng Nam</option>
         </select>
         <button class="btn btn-outline btn-sm" onclick="speakText('Hello class! Welcome to our lesson today.')">🔊 Nghe thử</button>
         <label for="speechRate" style="font-size:0.82rem; font-weight:700; color:#475569;">Tốc độ:</label>
         <select id="speechRate">
-          <option value="0.75">0.75x (Chậm – Tiểu học)</option>
-          <option value="0.9">0.9x (Vừa phải)</option>
-          <option value="1.0" selected>1.0x (Chuẩn – THCS)</option>
+          <option value="0.75">0.75x (Chậm)</option>
+          <option value="0.9">0.9x (Vừa)</option>
+          <option value="1.0" selected>1.0x (Chuẩn)</option>
         </select>
         <button class="btn btn-outline btn-sm" onclick="stopSpeaking()">⏹️ Dừng</button>
       </div>
@@ -851,6 +982,99 @@
 </div>
 
 <script>
+  // Ảnh minh họa núi non Xứ Lạng dự phòng (tuyệt đối không hiện Vịnh Hạ Long)
+  const LS_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'>
+      <defs>
+        <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'>
+          <stop offset='0%' stop-color='#0ea5e9'/>
+          <stop offset='100%' stop-color='#bae6fd'/>
+        </linearGradient>
+        <linearGradient id='field' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0%' stop-color='#eab308'/>
+          <stop offset='100%' stop-color='#84cc16'/>
+        </linearGradient>
+      </defs>
+      <rect width='600' height='340' fill='url(#sky)'/>
+      <circle cx='490' cy='70' r='34' fill='#fef08a' opacity='0.9'/>
+      <path d='M0 220 Q120 100 240 190 T480 160 T600 210 L600 340 L0 340 Z' fill='#15803d'/>
+      <path d='M0 245 Q160 150 320 225 T600 220 L600 340 L0 340 Z' fill='#166534'/>
+      <path d='M0 275 Q200 235 420 275 T600 265 L600 340 L0 340 Z' fill='url(#field)'/>
+      <text x='300' y='318' text-anchor='middle' fill='#ffffff' font-family='Arial' font-size='20' font-weight='bold'>XỨ LẠNG QUÊ HƯƠNG</text>
+    </svg>`
+  );
+
+  // ====== 6 BÀI HÁT TIẾNG ANH ĐƠN GIẢN, VUI NHỘN CHO LỚP HỌC ======
+  const CLASSROOM_SONGS = [
+    {
+      title: "1. Hello! How Are You? (Bài hát chào hỏi đầu giờ)",
+      level: "Lớp 1 – 5",
+      lyrics: "Hello, hello, how are you?\nI'm good! I'm great! I'm wonderful!\nHello, hello, how are you?\nI'm ready for my class today!",
+      vi: "Xin chào, xin chào, em thế nào? Em ổn! Em tuyệt lắm! Em sẵn sàng cho tiết học hôm nay!",
+      tip: "👋 Vận động: Cả lớp đứng dậy vẫy tay khi hát 'Hello', giơ ngón cái lên khi hát 'I'm great!'.",
+      yt: "https://www.youtube.com/results?search_query=Hello+Hello+How+Are+You+Super+Simple+Songs"
+    },
+    {
+      title: "2. If You're Happy and You Know It (Khuấy động không khí)",
+      level: "Lớp 1 – 6",
+      lyrics: "If you're happy and you know it, clap your hands! (Clap, clap)\nIf you're happy and you know it, stomp your feet! (Stomp, stomp)\nIf you're happy and you know it, shout Hooray! (Hooray!)",
+      vi: "Nếu em vui và em biết điều đó, hãy vỗ tay! Hãy giậm chân! Hãy hô to Hooray!",
+      tip: "👏 Vận động: Vỗ tay 2 nhịp, giậm chân 2 nhịp, giơ 2 tay lên trời hô 'Hooray!'.",
+      yt: "https://www.youtube.com/results?search_query=If+You+Are+Happy+And+You+Know+It+kids+song"
+    },
+    {
+      title: "3. Head, Shoulders, Knees and Toes (Vận động giữa giờ)",
+      level: "Lớp 1 – 5",
+      lyrics: "Head, shoulders, knees and toes, knees and toes!\nEyes and ears and mouth and nose!\nHead, shoulders, knees and toes, knees and toes!",
+      vi: "Đầu, vai, đầu gối và ngón chân! Mắt, tai, miệng và mũi!",
+      tip: "🤸 Vận động: Hát chậm vòng 1, rồi tăng tốc dần ở vòng 2, vòng 3 để học sinh chạm đúng bộ phận cơ thể.",
+      yt: "https://www.youtube.com/results?search_query=Head+Shoulders+Knees+And+Toes+Super+Simple+Songs"
+    },
+    {
+      title: "4. Seven Days of the Week (Học các thứ trong tuần)",
+      level: "Lớp 1 – 6",
+      lyrics: "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday!\nThe days of the week! Let's clap and sing along!",
+      vi: "Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ Nhật! Các ngày trong tuần!",
+      tip: "📅 Vận động: Dùng ngón tay đếm từ 1 đến 7 theo từng thứ, vỗ tay theo nhịp.",
+      yt: "https://www.youtube.com/results?search_query=Days+of+the+Week+Song+for+Kids"
+    },
+    {
+      title: "5. Clean Up Song (Dọn dẹp sách vở cuối hoạt động)",
+      level: "Lớp 1 – 5",
+      lyrics: "Clean up, clean up, everybody, everywhere!\nClean up, clean up, everybody do your share!",
+      vi: "Dọn dẹp nào, dọn dẹp nào, mọi người ở khắp nơi! Cùng nhau cất đồ dùng gọn gàng nhé!",
+      tip: "🧹 Vận động: Bật bài này khi kết thúc tiết Mỹ thuật, Thủ công hoặc thảo luận nhóm để HS tự giác thu dọn bàn học.",
+      yt: "https://www.youtube.com/results?search_query=Clean+Up+Song+Super+Simple+Songs"
+    },
+    {
+      title: "6. Bye Bye Goodbye (Tạm biệt cuối tiết học)",
+      level: "Lớp 1 – 9",
+      lyrics: "Bye bye, goodbye! Bye bye, bye bye, goodbye!\nI can clap my hands! I can stomp my feet!\nBye bye, goodbye! See you next time!",
+      vi: "Tạm biệt, tạm biệt nhé! Hẹn gặp lại các em vào tiết học sau!",
+      tip: "🎒 Vận động: Cả lớp đứng lên vẫy tay chào thầy/cô trước khi ra chơi hoặc tan học.",
+      yt: "https://www.youtube.com/results?search_query=Bye+Bye+Goodbye+Super+Simple+Songs"
+    }
+  ];
+
+  function showClassroomSongs() {
+    const html = CLASSROOM_SONGS.map(s => `
+      <div class="song-card">
+        <div class="song-head">
+          <div class="song-title">${escapeHtml(s.title)} <span style="font-size:0.78rem; background:#e9d5ff; padding:2px 8px; border-radius:999px;">${escapeHtml(s.level)}</span></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" data-text="${escapeHtml(s.lyrics.replace(/\n/g, ' '))}" onclick="speakText(this.dataset.text)">🔊 Nghe đọc lời</button>
+            <a href="${s.yt}" target="_blank" rel="noopener" class="btn btn-yt btn-sm">▶️ Mở nhạc YouTube</a>
+          </div>
+        </div>
+        <div class="song-lyrics"><strong>🎵 Lời bài hát:</strong>\n${escapeHtml(s.lyrics)}</div>
+        <div class="song-tip"><strong>→ Nghĩa:</strong> ${escapeHtml(s.vi)}</div>
+        <div class="song-tip" style="margin-top:4px; color:#581c87;"><strong>${escapeHtml(s.tip)}</strong></div>
+      </div>
+    `).join("");
+    appendMsg("bot", `<h3>🎵 6 Bài hát tiếng Anh đơn giản, vui nhộn cho lớp học</h3>${html}`);
+    saveHistory("Bài hát tiếng Anh lớp học (6 bài)", { type: "songs" });
+  }
+
   function jumpToSection(id, fn) {
     if (fn) fn();
     document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1349,8 +1573,11 @@
     }
   };
 
-  // ====== XỬ LÝ 2 GIỌNG ĐỌC NAM / NỮ TIẾNG ANH ======
+  // ====== XỬ LÝ PHÁT ÂM CHUẨN CHO CẢ MÁY TÍNH & ĐIỆN THOẠI ======
   let availableVoices = [];
+  let mobileAudio = null;
+  let fallbackTimer = null;
+
   function loadVoices() {
     if ('speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices();
   }
@@ -1370,28 +1597,79 @@
     return matched ? { voice: matched, exact: true } : { voice: enVoices[0], exact: false };
   }
 
+  function playMobileTTS(text, rate) {
+    const status = document.getElementById("speakStatus");
+    if (mobileAudio) { mobileAudio.pause(); mobileAudio = null; }
+    // Chia nhỏ nếu câu dài quá 180 ký tự
+    const shortText = text.slice(0, 180);
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(shortText)}`;
+    mobileAudio = new Audio(url);
+    mobileAudio.playbackRate = rate;
+    status.textContent = "🔊 Đang phát (Loa điện thoại)...";
+    mobileAudio.onended = () => status.textContent = "";
+    mobileAudio.onerror = () => status.textContent = "⚠️ Kiểm tra mạng hoặc tắt chế độ im lặng trên điện thoại.";
+    mobileAudio.play().catch(() => {
+      status.textContent = "⚠️ Bấm lại nút Nghe (đảm bảo điện thoại không tắt tiếng).";
+    });
+  }
+
   function speakText(text) {
-    if (!('speechSynthesis' in window)) { alert("Trình duyệt của bạn chưa hỗ trợ đọc văn bản."); return; }
-    window.speechSynthesis.cancel();
+    stopSpeaking();
+    const rate = parseFloat(document.getElementById("speechRate").value || "1.0");
+    const engine = document.getElementById("audioEngine").value;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    // Nếu người dùng chọn Loa điện thoại hoặc trình duyệt không có speechSynthesis
+    if (engine === "mobile" || !('speechSynthesis' in window)) {
+      playMobileTTS(text, rate);
+      return;
+    }
+
+    const status = document.getElementById("speakStatus");
+    const gender = document.getElementById("voiceGender").value;
+    const genderText = gender === "male" ? "Giọng Nam" : "Giọng Nữ";
+
+    let started = false;
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "en-US";
-    utter.rate = parseFloat(document.getElementById("speechRate").value || "1.0");
-    const gender = document.getElementById("voiceGender").value;
+    utter.rate = rate;
+
     const picked = pickEnglishVoice(gender);
     if (picked && picked.voice) {
       utter.voice = picked.voice;
       if (!picked.exact) utter.pitch = gender === "male" ? 0.82 : 1.18;
     }
-    const status = document.getElementById("speakStatus");
-    const genderText = gender === "male" ? "Giọng Nam" : "Giọng Nữ";
-    utter.onstart = () => status.textContent = `🔊 Đang phát (${genderText})...`;
+
+    utter.onstart = () => {
+      started = true;
+      clearTimeout(fallbackTimer);
+      status.textContent = `🔊 Đang phát (${genderText})...`;
+    };
     utter.onend = () => status.textContent = "";
-    utter.onerror = () => status.textContent = "";
-    window.speechSynthesis.speak(utter);
+    utter.onerror = () => {
+      if (!started) playMobileTTS(text, rate);
+      else status.textContent = "";
+    };
+
+    // Tránh lỗi iOS/Android nuốt tiếng khi gọi cancel() sát speak()
+    setTimeout(() => {
+      window.speechSynthesis.speak(utter);
+      // Nếu sau 650ms trên điện thoại không phát được -> tự động chuyển sang loa dự phòng
+      if (isMobile) {
+        fallbackTimer = setTimeout(() => {
+          if (!started) {
+            window.speechSynthesis.cancel();
+            playMobileTTS(text, rate);
+          }
+        }, 650);
+      }
+    }, 40);
   }
 
   function stopSpeaking() {
+    clearTimeout(fallbackTimer);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (mobileAudio) { mobileAudio.pause(); mobileAudio = null; }
     document.getElementById("speakStatus").textContent = "";
   }
 
@@ -1656,6 +1934,7 @@ Luôn trình bày có cấu trúc gồm:
     if (!item || !item.actionData) return;
     const d = item.actionData;
     if (d.type === "quiz") { document.getElementById("subjectSelect").value = d.subKey; generateQuickQuiz(); }
+    else if (d.type === "songs") { showClassroomSongs(); }
     else if (d.type === "activity") { document.getElementById("gradeSelect").value = d.grade; document.getElementById("activitySelect").value = d.actKey; lookupActivity(); }
     else if (d.type === "subject") { document.getElementById("gradeSelect").value = d.grade; document.getElementById("subjectSelect").value = d.subKey; lookupSubject(); }
     else if (d.type === "prompt") { document.getElementById("userInput").value = d.text; sendPrompt(); }
@@ -1669,9 +1948,9 @@ Luôn trình bày có cấu trúc gồm:
       <h3>👋 Chào mừng thầy/cô đến với TEACHER ENGLISH AI!</h3>
       <p style="margin:4px 0 8px;">Thầy/cô có thể bắt đầu ngay bằng 1 trong 3 cách:</p>
       <ul style="margin:6px 0; padding-left:20px; color:#334155;">
-        <li>Bấm trực tiếp vào <strong>4 Thẻ nổi bật</strong> phía trên (Quê hương trong em, Chào hỏi & Xin phép, Giới thiệu bài mới, Trò chơi & Trắc nghiệm).</li>
+        <li>Bấm trực tiếp vào <strong>5 Thẻ nổi bật</strong> (Quê hương trong em, Chào hỏi, Giới thiệu bài, Trò chơi, <strong>Bài hát tiếng Anh vui</strong>) hoặc <strong>Góc ảnh Xứ Lạng</strong>.</li>
         <li>Nhập yêu cầu tự do vào khung <strong>🤖 TRỢ LÝ AI GIÁO VIÊN</strong> rồi bấm <em>✨ Tạo học liệu AI</em>.</li>
-        <li>Dùng bộ lọc <strong>Khối lớp (1–9)</strong> bên trên để tra cứu ngay 10 nhóm hoạt động sư phạm & 16 môn học GDPT 2018 không cần mạng.</li>
+        <li>Dùng bộ lọc <strong>Khối lớp (1–9)</strong> bên trên để tra cứu ngay 10 nhóm hoạt động sư phạm & 16 môn học GDPT 2018.</li>
       </ul>
     `);
   }

@@ -223,7 +223,7 @@
 <section class="hero-banner">
   <div class="hero-inner">
     <div class="hero-badge">✨ Đưa tiếng Anh trở thành ngôn ngữ thứ hai trong trường học</div>
-    <h2>TEACHER ENGLISH AI</h2>
+    <h2>TEACHER'S ENGLISH AI</h2>
     <p>Trợ lý tiếng Anh thông minh dành cho giáo viên từ lớp 1 đến lớp 9 • Tích hợp 16 môn học GDPT 2018 & Văn hóa Lạng Sơn.</p>
   </div>
 </section>
@@ -350,7 +350,7 @@
   <div id="aiStudio" class="ai-studio-panel" style="scroll-margin-top: 84px;">
     <div class="ai-studio-header">
       <h3>🤖 TRỢ LÝ AI GIÁO VIÊN (Tạo học liệu AI theo yêu cầu riêng)</h3>
-      <span id="modeBadge" class="badge">Tra cứu Offline + Demo AI (0đ)</span>
+      <span id="modeBadge" class="badge">Tra cứu miễn phí (0đ)</span>
     </div>
     <button class="ai-sample-btn" onclick="fillSamplePrompt()">💡 <strong>Gợi ý mẫu (Bấm để điền nhanh):</strong> "Hãy tạo 10 câu lệnh tiếng Anh đơn giản dùng trong tiết Tin học lớp 5, có phiên âm, nghĩa tiếng Việt và giọng đọc mẫu."</button>
     <div class="ai-input-row">
@@ -456,7 +456,7 @@
 <footer class="scenic-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <h3>TEACHER ENGLISH AI</h3>
+      <h3>TEACHER'S ENGLISH AI</h3>
       <p>Trợ lý tiếng Anh thông minh dành cho giáo viên từ lớp 1 đến lớp 9 • Tích hợp Văn hóa Lạng Sơn</p>
     </div>
     <div class="footer-credit">
@@ -470,9 +470,9 @@
   <div class="modal">
     <h2>⚙️ Kết nối Trợ lý AI thực sự (Google Gemini API)</h2>
     <div class="guide-box">
-      1. Truy cập <strong>aistudio.google.com</strong> và đăng nhập bằng Gmail.<br/>
-      2. Bấm <strong>Get API key → Create API key</strong> rồi sao chép mã.<br/>
-      3. Dán vào ô bên dưới (chỉ lưu trên trình duyệt của thầy/cô).
+1. Truy cập <strong>aistudio.google.com</strong> và đăng nhập bằng Gmail.<br/>
+2. Bấm <strong>Get API key → Create API key</strong> rồi sao chép mã.<br/>
+3. Dán vào ô bên dưới (chỉ lưu trên trình duyệt của thầy/cô).
     </div>
     <div class="field" style="margin-bottom:12px;">
       <label for="apiKeyInput">Gemini API Key:</label>
@@ -484,7 +484,7 @@
       <datalist id="modelSuggestions"><option value="gemini-2.5-flash"></option><option value="gemini-2.5-pro"></option><option value="gemini-2.0-flash"></option></datalist>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-outline" onclick="disableAI()">Tắt AI (Offline)</button>
+      <button class="btn btn-outline" onclick="disableAI()">Dùng chế độ miễn phí (0đ)</button>
       <button class="btn btn-outline" onclick="closeModal('aiModal')">Đóng</button>
       <button class="btn btn-primary" onclick="saveAI()">Lưu & Bật AI</button>
     </div>
@@ -516,10 +516,34 @@
   }
 
   const LANGSON_PHOTOS = [
-    { name: "🏙️ Thành phố Lạng Sơn (Lang Son City)", en: "Welcome to Lang Son City, a peaceful mountainous city by the Ky Cung River.", ipa: "/ˈwel.kəm tuː læŋ sɒn ˈsɪt.i, ə ˈpiːs.fəl ˈmaʊn.tɪ.nəs ˈsɪt.i baɪ ðə kiː kʊŋ ˈrɪv.ər/", vi: "Chào mừng đến với Thành phố Lạng Sơn, một thành phố miền núi thanh bình bên dòng sông Kỳ Cùng." },
-    { name: "🌾 Thung lũng Bắc Sơn (Bac Son Valley)", en: "Bac Son Valley in Lang Son is famous for its golden rice fields surrounded by green mountains.", ipa: "/bæk sɒn ˈvæl.i ɪn læŋ sɒn ɪz ˈfeɪ.məs fɔːr ɪts ˈɡoʊl.dən raɪs fiːldz/", vi: "Thung lũng Bắc Sơn ở Lạng Sơn nổi tiếng với những cánh đồng lúa chín vàng bao quanh bởi núi non xanh biếc." },
-    { name: "⛰️ Động Tam Thanh (Tam Thanh Cave)", en: "Tam Thanh Cave is a famous natural and cultural landmark in Lang Son.", ipa: "/tæm θænh keɪv ɪz ə ˈfeɪ.məs ˈnætʃ.rəl ænd ˈkʌl.tʃər.əl ˈlænd.mɑːrk ɪn læŋ sɒn/", vi: "Động Tam Thanh là một danh thắng thiên nhiên và di tích văn hóa nổi tiếng của Lạng Sơn." },
-    { name: "🚩 Cột cờ núi Phai Vệ (Phai Ve Flagpole)", en: "Phai Ve Flagpole stands proudly on the mountain top, overlooking Lang Son City.", ipa: "/faɪ veɪ ˈflæɡ.poʊl stændz ˈpraʊd.li ɒn ðə ˈmaʊn.tən tɒp/", vi: "Cột cờ núi Phai Vệ hiên ngang trên đỉnh núi, nhìn ra toàn cảnh Thành phố Lạng Sơn." }
+    {
+      name: "🏙️ Thành phố Lạng Sơn (Lang Son City)",
+      en: "Welcome to Lang Son City, a peaceful mountainous city by the Ky Cung River.",
+      speakEn: "Welcome to Lahng Surn City, a peaceful mountainous city by the Kee Koong River.",
+      ipa: "/ˈwel.kəm tuː læŋ sɜːn ˈsɪt.i, ə ˈpiːs.fəl ˈmaʊn.tɪ.nəs ˈsɪt.i baɪ ðə kiː kʊŋ ˈrɪv.ər/",
+      vi: "Chào mừng đến với Thành phố Lạng Sơn, một thành phố miền núi thanh bình bên dòng sông Kỳ Cùng."
+    },
+    {
+      name: "🌾 Thung lũng Bắc Sơn (Bac Son Valley)",
+      en: "Bac Son Valley in Lang Son is famous for its golden rice fields surrounded by green mountains.",
+      speakEn: "Bahk Surn Valley in Lahng Surn is famous for its golden rice fields surrounded by green mountains.",
+      ipa: "/bæk sɜːn ˈvæl.i ɪn læŋ sɜːn ɪz ˈfeɪ.məs fɔːr ɪts ˈɡoʊl.dən raɪs fiːldz səˈraʊn.dɪd baɪ ɡriːn ˈmaʊn.tɪnz/",
+      vi: "Thung lũng Bắc Sơn ở Lạng Sơn nổi tiếng với những cánh đồng lúa chín vàng bao quanh bởi núi non xanh biếc."
+    },
+    {
+      name: "⛰️ Động Tam Thanh (Tam Thanh Cave)",
+      en: "Tam Thanh Cave is a famous natural and cultural landmark in Lang Son.",
+      speakEn: "Tahm Tahn Cave is a famous natural and cultural landmark in Lahng Surn.",
+      ipa: "/tæm tæn keɪv ɪz ə ˈfeɪ.məs ˈnætʃ.rəl ænd ˈkʌl.tʃər.əl ˈlænd.mɑːrk ɪn læŋ sɜːn/",
+      vi: "Động Tam Thanh là một danh thắng thiên nhiên và di tích văn hóa nổi tiếng của Lạng Sơn."
+    },
+    {
+      name: "🚩 Cột cờ núi Phai Vệ (Phai Ve Flagpole)",
+      en: "Phai Ve Flagpole stands proudly on the mountain top, overlooking Lang Son City.",
+      speakEn: "Fai Veh Flagpole stands proudly on the mountain top, overlooking Lahng Surn City.",
+      ipa: "/faɪ veɪ ˈflæɡ.poʊl stændz ˈpraʊd.li ɒn ðə ˈmaʊn.tən tɒp, ˌoʊ.vərˈlʊk.ɪŋ læŋ sɜːn ˈsɪt.i/",
+      vi: "Cột cờ núi Phai Vệ hiên ngang trên đỉnh núi, nhìn ra toàn cảnh Thành phố Lạng Sơn."
+    }
   ];
 
   function selectLangSonPhoto(idx, shouldSpeak) {
@@ -528,6 +552,7 @@
     document.querySelectorAll("#lsGalleryGrid .ls-photo-card").forEach((el, i) => el.classList.toggle("active", i === idx));
     const box = document.getElementById("lsCaptionBox");
     const copyPayload = `${item.en} (${item.vi})`;
+    const speakPayload = item.speakEn || item.en;
     box.innerHTML = `
       <div style="flex:1; min-width:240px;">
         <div class="ls-caption-name">${escapeHtml(item.name)}</div>
@@ -536,10 +561,10 @@
         <div class="ls-caption-vi">→ ${escapeHtml(item.vi)}</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-teal btn-sm" data-text="${escapeHtml(item.en)}" onclick="speakText(this.dataset.text)">🔊 Nghe phát âm</button>
+        <button class="btn btn-teal btn-sm" data-text="${escapeHtml(speakPayload)}" onclick="speakText(this.dataset.text)">🔊 Nghe phát âm</button>
         <button class="btn btn-outline btn-sm" data-copy="${escapeHtml(copyPayload)}" onclick="copyText(this, this.dataset.copy)">📋 Chép câu</button>
       </div>`;
-    if (shouldSpeak) speakText(item.en);
+    if (shouldSpeak) speakText(speakPayload);
   }
 
   const CLASSROOM_SONGS = [
@@ -678,11 +703,36 @@
     thechat: { title: "🏃 Môn Giáo dục thể chất (PE)", items: [{ en: "Line up in four rows and stretch your arms.", ipa: "/laɪn ʌp ɪn fɔːr roʊz/", vi: "Xếp thành 4 hàng và vươn giãn cánh tay nào." }, { en: "Let's warm up before doing exercise.", ipa: "/lets wɔːrm ʌp/", vi: "Chúng ta cùng khởi động trước khi tập luyện nhé." }], quiz: [{ q: "What does 'Line up' mean?", opts: ["A. Ngồi xuống", "B. Xếp hàng", "C. Chạy nhanh", "D. Nghỉ giải lao"], ans: 1 }, { q: "Before exercise, we should _____.", opts: ["A. warm up", "B. sleep", "C. eat candy", "D. sit still"], ans: 0 }, { q: "'Breathe in' means _____.", opts: ["A. Thở ra", "B. Hít vào", "C. Nhảy lên", "D. Vỗ tay"], ans: 1 }] },
     hdtn: { title: "Hoạt động trải nghiệm / Hướng nghiệp", items: [{ en: "Let's work together to plan our class activity.", ipa: "/plæn ˈaʊər klæs ækˈtɪv.ə.ti/", vi: "Cùng nhau lập kế hoạch cho hoạt động của lớp nhé." }], quiz: [{ q: "What does 'experience' mean?", opts: ["A. Trải nghiệm", "B. Bài kiểm tra", "C. Sách", "D. Bảng"], ans: 0 }, { q: "What does 'teamwork' mean?", opts: ["A. Cá nhân", "B. Làm việc nhóm", "C. Nghỉ", "D. Tự học"], ans: 1 }, { q: "'Dream job' means _____.", opts: ["A. Nghề nghiệp mơ ước", "B. Bài tập khó", "C. Môn học", "D. Du lịch"], ans: 0 }] },
     langson: { title: "🏔️ Giáo dục địa phương Lạng Sơn", items: [
-      { en: "Welcome to Lang Son, a beautiful mountainous province in northern Vietnam!", ipa: "/ˈwel.kəm tuː læŋ sɒn/", vi: "Chào mừng đến với Lạng Sơn, tỉnh miền núi xinh đẹp ở phía Bắc Việt Nam!" },
-      { en: "Chi Lang Pass is a famous historical site symbolizing Vietnamese patriotism.", ipa: "/tʃiː læŋ pæs/", vi: "Ải Chi Lăng là di tích lịch sử nổi tiếng biểu tượng cho lòng yêu nước của dân tộc." },
-      { en: "Tam Thanh Cave and Mac Dynasty Citadel are must-visit landmarks in Lang Son.", ipa: "/tæm θænh keɪv/", vi: "Động Tam Thanh và Thành nhà Mạc là những danh thắng không thể bỏ qua ở Lạng Sơn." },
-      { en: "Practices of Then by the Tay, Nung, and Thai ethnic groups are inscribed by UNESCO as an Intangible Cultural Heritage of Humanity.", ipa: "/ˈpræk.tɪ.sɪz ɒv θen/", vi: "Thực hành Then của đồng bào dân tộc Tày – Nùng – Thái được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện nhân loại." },
-      { en: "Lang Son is famous for roast duck and roast pork.", ipa: "/roʊst dʌk ænd roʊst pɔːrk/", vi: "Lạng Sơn nổi tiếng với món vịt quay, lợn quay." }
+      {
+        en: "Welcome to Lang Son, a beautiful mountainous province in northern Vietnam!",
+        speakEn: "Welcome to Lahng Surn, a beautiful mountainous province in northern Vietnam!",
+        ipa: "/ˈwel.kəm tuː læŋ sɜːn/",
+        vi: "Chào mừng đến với Lạng Sơn, tỉnh miền núi xinh đẹp ở phía Bắc Việt Nam!"
+      },
+      {
+        en: "Chi Lang Pass is a famous historical site symbolizing Vietnamese patriotism.",
+        speakEn: "Chee Lahng Pass is a famous historical site symbolizing Vietnamese patriotism.",
+        ipa: "/tʃiː læŋ pæs/",
+        vi: "Ải Chi Lăng là di tích lịch sử nổi tiếng biểu tượng cho lòng yêu nước của dân tộc."
+      },
+      {
+        en: "Tam Thanh Cave and Mac Dynasty Citadel are must-visit landmarks in Lang Son.",
+        speakEn: "Tahm Tahn Cave and Mahk Dynasty Citadel are must-visit landmarks in Lahng Surn.",
+        ipa: "/tæm tæn keɪv/",
+        vi: "Động Tam Thanh và Thành nhà Mạc là những danh thắng không thể bỏ qua ở Lạng Sơn."
+      },
+      {
+        en: "Practices of Then by the Tay, Nung, and Thai ethnic groups are inscribed by UNESCO as an Intangible Cultural Heritage of Humanity.",
+        speakEn: "Practices of Ten by the Tai, Noong, and Thai ethnic groups are inscribed by UNESCO as an Intangible Cultural Heritage of Humanity.",
+        ipa: "/ˈpræk.tɪ.sɪz ɒv ten/",
+        vi: "Thực hành Then của đồng bào dân tộc Tày – Nùng – Thái được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện nhân loại."
+      },
+      {
+        en: "Lang Son is famous for roast duck and roast pork.",
+        speakEn: "Lahng Surn is famous for roast duck and roast pork.",
+        ipa: "/roʊst dʌk ænd roʊst pɔːrk/",
+        vi: "Lạng Sơn nổi tiếng với món vịt quay, lợn quay."
+      }
     ], quiz: [{ q: "Which traditional music is UNESCO-recognized in Lang Son?", opts: ["A. Quan ho", "B. Practices of Then (Thực hành Then)", "C. Opera", "D. Jazz"], ans: 1 }, { q: "What is 'Chi Lang Pass' in Vietnamese?", opts: ["A. Động Tam Thanh", "B. Mẫu Sơn", "C. Ải Chi Lăng", "D. Chợ Đông Kinh"], ans: 2 }, { q: "Which dishes are famous specialties of Lang Son?", opts: ["A. Roast duck & Roast pork", "B. Pizza", "C. Sushi", "D. Burger"], ans: 0 }] }
   };
 
@@ -755,7 +805,7 @@
           <div class="cmd-vi">→ ${escapeHtml(it.vi)}</div>
         </div>
         <div class="cmd-actions">
-          <button class="btn btn-outline btn-sm" data-text="${escapeHtml(it.en)}" onclick="speakText(this.dataset.text)">🔊 Nghe</button>
+          <button class="btn btn-outline btn-sm" data-text="${escapeHtml(it.speakEn || it.en)}" onclick="speakText(this.dataset.text)">🔊 Nghe</button>
           <button class="btn btn-outline btn-sm" data-copy="${escapeHtml(it.en + ' (' + it.vi + ')')}" onclick="copyText(this, this.dataset.copy)">📋 Chép</button>
         </div>
       </div>`).join("") + `</div>`;
@@ -836,7 +886,7 @@
   function updateModeBadge() {
     const key = localStorage.getItem("hs_gemini_key"), m = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
     const b = document.getElementById("modeBadge");
-    b.textContent = key ? `AI Gemini Trực tuyến (${m})` : "Tra cứu Offline + Demo AI (0đ)";
+    b.textContent = key ? `AI Gemini Trực tuyến (${m})` : "Tra cứu miễn phí (0đ)";
     b.classList.toggle("ai-on", !!key);
   }
 
@@ -847,18 +897,18 @@
     document.getElementById("chatBox").scrollIntoView({ behavior: "smooth", block: "center" });
     appendMsg("user", escapeHtml(text));
     const apiKey = localStorage.getItem("hs_gemini_key"), model = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
-    if (!apiKey) { appendMsg("bot", `<h3>💡 Đang ở chế độ Offline</h3><p>Bấm <strong>⚙️ Cài đặt AI</strong> ở góc trên để dán mã Gemini API miễn phí, hoặc dùng ngay bộ tra cứu Offline bên trên.</p>`); return; }
+    if (!apiKey) { appendMsg("bot", `<h3>💡 Đang ở chế độ Tra cứu miễn phí (0đ)</h3><p>Bấm <strong>⚙️ Cài đặt AI</strong> ở góc trên để dán mã Gemini API miễn phí nếu muốn tạo học liệu tùy biến, hoặc dùng ngay bộ tra cứu 10 hoạt động & 16 môn học có sẵn bên dưới.</p>`); return; }
     appendMsg("bot", `<em id="loadingAi" style="color:var(--primary);">⏳ Đang thiết kế học liệu song ngữ...</em>`);
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Bạn là TEACHER ENGLISH AI cho giáo viên lớp 1-9 tại Việt Nam. Trình bày ngắn gọn gồm Tiếng Anh, IPA, nghĩa tiếng Việt (không dùng từ 'con'). Yêu cầu: " + text }] }] })
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Bạn là TEACHER'S ENGLISH AI cho giáo viên lớp 1-9 tại Việt Nam. Trình bày ngắn gọn gồm Tiếng Anh, IPA, nghĩa tiếng Việt (không dùng từ 'con'). Yêu cầu: " + text }] }] })
       });
       const data = await res.json();
       const ld = document.getElementById("loadingAi"); if (ld) ld.parentElement.remove();
       if (data.error) { appendMsg("bot", `<h3>⚠️ Lỗi kết nối AI</h3><p>${escapeHtml(data.error.message)}</p>`); return; }
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi.";
-      appendMsg("bot", `<h3>🤖 Học liệu từ TEACHER ENGLISH AI</h3><div>${escapeHtml(reply).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>")}</div>`);
+      appendMsg("bot", `<h3>🤖 Học liệu từ TEACHER'S ENGLISH AI</h3><div>${escapeHtml(reply).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>")}</div>`);
       saveHistory("AI: " + text.slice(0, 45), { type: "prompt", text });
     } catch {
       const ld = document.getElementById("loadingAi"); if (ld) ld.parentElement.remove();
@@ -867,8 +917,8 @@
   }
 
   function exportToWord() {
-    const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:13pt;}.cmd-actions,.color-speak-btn{display:none;}</style></head><body><h2>HỌC LIỆU SONG NGỮ – TEACHER ENGLISH AI</h2>${document.getElementById("chatBox").innerHTML}</body></html>`;
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(['\ufeff', htmlDoc], { type: 'application/msword' })); a.download = "Hoc_lieu_Teacher_English_AI.doc"; a.click();
+    const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:13pt;}.cmd-actions,.color-speak-btn{display:none;}</style></head><body><h2>HỌC LIỆU SONG NGỮ – TEACHER'S ENGLISH AI</h2>${document.getElementById("chatBox").innerHTML}</body></html>`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(['\ufeff', htmlDoc], { type: 'application/msword' })); a.download = "Hoc_lieu_Teachers_English_AI.doc"; a.click();
   }
 
   function openModal(id) { if (id === "aiModal") { document.getElementById("apiKeyInput").value = localStorage.getItem("hs_gemini_key") || ""; document.getElementById("modelInput").value = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash"; } document.getElementById(id).classList.add("open"); }
@@ -894,7 +944,7 @@
   function clearChat() { document.getElementById("chatBox").innerHTML = ""; showWelcome(); }
 
   function showWelcome() {
-    appendMsg("bot", `<h3>👋 Chào mừng thầy/cô đến với TEACHER ENGLISH AI!</h3><ul style="margin:6px 0;padding-left:20px;color:#334155;"><li>Bấm vào <strong>5 Thẻ nổi bật</strong> hoặc <strong>Góc ảnh Xứ Lạng</strong> phía trên để xem câu giới thiệu song ngữ và nghe phát âm.</li><li>Nhập yêu cầu tự do vào khung <strong>🤖 TRỢ LÝ AI GIÁO VIÊN</strong> hoặc tra cứu nhanh 10 nhóm hoạt động & 16 môn học bên trên.</li></ul>`);
+    appendMsg("bot", `<h3>👋 Chào mừng thầy/cô đến với TEACHER'S ENGLISH AI!</h3><ul style="margin:6px 0;padding-left:20px;color:#334155;"><li>Bấm vào <strong>5 Thẻ nổi bật</strong> hoặc <strong>Góc ảnh Xứ Lạng</strong> phía trên để xem câu giới thiệu song ngữ và nghe phát âm.</li><li>Nhập yêu cầu tự do vào khung <strong>🤖 TRỢ LÝ AI GIÁO VIÊN</strong> hoặc tra cứu nhanh 10 nhóm hoạt động & 16 môn học bên trên.</li></ul>`);
   }
 
   // Khởi chạy mặc định

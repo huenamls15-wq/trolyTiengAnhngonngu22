@@ -1,4 +1,19 @@
 <!DOCTYPE html>
+<!--
+  TEACHER'S ENGLISH AI – Trợ lý tiếng Anh cho giáo viên lớp 1–9 (phiên bản 1.3)
+  Tác giả: Nông Bích Huệ – Trường Tiểu học và THCS Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
+
+  Cấu trúc (tất cả nằm cùng một thư mục, chạy trên mọi máy chủ web tĩnh như GitHub Pages):
+    index.html            Giao diện và xử lý (tệp này)
+    data.js               Toàn bộ nội dung: câu lệnh lớp học, 16 môn học, trắc nghiệm, ảnh, bài hát
+    sw.js                 Lưu sẵn trang để dùng được khi mất mạng
+    manifest.webmanifest  Thông tin để cài lên điện thoại, máy tính như một ứng dụng
+    qrcode.js             Thư viện tạo mã QR (qrcode-generator, Kazuhiko Arase, giấy phép MIT)
+    icon-192.png, icon-512.png, *.jpg   Biểu tượng và ảnh
+
+  Không dùng máy chủ riêng, không có tài khoản, không thu thập dữ liệu cá nhân.
+  Hướng dẫn triển khai và chỉnh sửa cho trường khác: README.md
+-->
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -6,6 +21,19 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="description" content="Trợ lý tiếng Anh dành cho giáo viên lớp 1–9: câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn." />
   <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="English AI" />
+  <!-- Thẻ xem trước khi gửi đường dẫn qua Zalo, Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="TEACHER'S ENGLISH AI – Trợ lý tiếng Anh cho giáo viên lớp 1–9" />
+  <meta property="og:description" content="Câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn. Miễn phí, dùng được khi mất mạng." />
+  <meta property="og:url" content="https://huenamls15-wq.github.io/trolyTiengAnhngonngu22/" />
+  <meta property="og:image" content="https://huenamls15-wq.github.io/trolyTiengAnhngonngu22/langson-city.jpg" />
   <title>TEACHER'S ENGLISH AI – Trợ lý AI Tiếng Anh dành cho Giáo viên (Lớp 1–9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +236,19 @@
     .footer-sources { max-width: 1200px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.28); font-size: 0.8rem; line-height: 1.65; color: rgba(255,255,255,0.92); }
     .footer-sources a { color: #fef08a; }
     .btn:focus-visible, .card-cta:focus-visible, .ls-photo-card:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+    /* ===== BỔ SUNG v1.3: ngoại tuyến, chia sẻ, chân trang ===== */
+    [hidden] { display: none !important; }
+    .net-status { background: #fef3c7; color: #92400e; text-align: center; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; border-bottom: 1px solid #fde68a; }
+    .share-lead { font-size: 0.9rem; color: #475569; margin: 4px 0 12px; }
+    .share-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; }
+    #qrCanvas { width: 220px; height: 220px; image-rendering: pixelated; background: #fff; }
+    .share-url { font-size: 0.82rem; color: #0f766e; word-break: break-all; text-align: center; font-weight: 600; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+    .footer-sources summary { cursor: pointer; font-weight: 700; }
+    .footer-sources[open] summary { margin-bottom: 6px; }
+    .footer-meta { max-width: 1200px; margin: 12px auto 0; font-size: 0.8rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
+    .footer-meta a { color: #fef08a; }
   </style>
   <script>
     /* Đặt ở phần <head> để ảnh nào lỗi ngay khi trang đang tải cũng gọi được hàm này
@@ -240,6 +281,8 @@
     </a>
     <div class="toolbar">
       <button class="btn btn-nav btn-sm" onclick="openModal('guideModal')">📘 Hướng dẫn</button>
+      <button class="btn btn-nav btn-sm" onclick="openShare()">🔗 Chia sẻ</button>
+      <button class="btn btn-nav btn-sm" id="installBtn" onclick="installApp()" hidden>📲 Cài vào máy</button>
       <a class="btn btn-nav btn-sm js-feedback" style="display:none;" target="_blank" rel="noopener">💬 Góp ý</a>
       <button class="btn btn-nav btn-sm" onclick="openModal('aiModal')">⚙️ Cài đặt AI</button>
       <button class="btn btn-nav btn-sm" onclick="openHistory()">🕒 Lịch sử</button>
@@ -250,6 +293,7 @@
     </div>
   </div>
 </header>
+<div id="netStatus" class="net-status" role="status" hidden>📴 Đang mất mạng – phần tra cứu, phiên âm và trắc nghiệm vẫn dùng được; Trợ lý AI và loa điện thoại cần Internet.</div>
 
 <section class="hero-banner">
   <div class="hero-inner">
@@ -498,14 +542,19 @@
       Trường Tiểu học Trung học cơ sở Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
     </div>
   </div>
-  <div class="footer-sources">
-    <strong>Nguồn tư liệu và công cụ</strong><br/>
+  <details class="footer-sources">
+    <summary>ℹ️ Nguồn tư liệu, công cụ và quyền riêng tư</summary>
     • Ảnh minh họa các thẻ chức năng: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (theo Giấy phép Unsplash).<br/>
     • Góc ảnh Xứ Lạng: ảnh thực tế do tác giả lựa chọn từ nguồn công khai quảng bá văn hóa – du lịch địa phương (chi tiết trong hồ sơ dự thi).<br/>
     • Giọng đọc: công cụ đọc văn bản có sẵn của trình duyệt; trên điện thoại có thể dùng dịch vụ đọc văn bản của Google qua Internet làm phương án dự phòng. Bài hát: chỉ liên kết tới trang tìm kiếm YouTube, không sao chép hay tải lại video.<br/>
-    • Công cụ AI: Google Gemini hỗ trợ soạn mã nguồn, giao diện và gợi ý phiên âm (khai báo đầy đủ trong hồ sơ dự thi); chức năng Trợ lý AI dùng Gemini API qua mã do chính giáo viên cung cấp.<br/>
-    • Trang không thu thập dữ liệu cá nhân; mã API và lịch sử tra cứu chỉ lưu trên trình duyệt của người dùng. Nội dung gửi tới Trợ lý AI do Google xử lý.<br/>
-    Phiên bản 1.1 • Cập nhật 12/2026 <a class="js-feedback" style="display:none;" target="_blank" rel="noopener">• Góp ý / Khảo sát</a>
+    • Phiên âm IPA: tạo theo Từ điển phát âm CMU (Đại học Carnegie Mellon), giọng Anh – Mỹ; tên riêng Việt Nam là cách đọc gần đúng.<br/>
+    • Mã QR: thư viện qrcode-generator (Kazuhiko Arase, giấy phép MIT). Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).<br/>
+    • Công cụ AI: Google Gemini và Claude (Anthropic) hỗ trợ soạn mã nguồn, giao diện, câu mẫu song ngữ và gợi ý phiên âm; tác giả rà soát nội dung trước khi sử dụng (khai báo đầy đủ trong hồ sơ dự thi). Chức năng Trợ lý AI dùng Gemini API qua mã do chính giáo viên cung cấp.<br/>
+    • Trang không thu thập dữ liệu cá nhân; mã API và lịch sử tra cứu chỉ lưu trên trình duyệt của người dùng. Nội dung gửi tới Trợ lý AI do Google xử lý.
+  </details>
+  <div class="footer-meta">
+    Kho câu mẫu có sẵn: <span id="contentStats">…</span><br/>
+    Phiên bản 1.3 • Cập nhật 12/2026 • Dùng được khi mất mạng • <a href="https://github.com/huenamls15-wq/trolyTiengAnhngonngu22#readme" target="_blank" rel="noopener">Hướng dẫn triển khai cho trường khác</a> <a class="js-feedback" style="display:none;" target="_blank" rel="noopener">• Góp ý / Khảo sát</a>
   </div>
 </footer>
 
@@ -558,6 +607,12 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
       <li>Bấm <strong>🎮 Tạo Trắc nghiệm</strong> để chơi 3 câu song ngữ; dùng <strong>📄 Xuất Word</strong> hoặc <strong>🖨️ In</strong> khi soạn bài.</li>
       <li>Muốn tạo học liệu theo yêu cầu riêng: vào <strong>⚙️ Cài đặt AI</strong>, dán mã Gemini API của chính thầy/cô (từ 18 tuổi).</li>
     </ol>
+    <div class="guide-box" style="background:#f0fdfa;border-color:#99f6e4;color:#134e4a;">
+      <strong>📶 Dùng nơi sóng yếu và chia sẻ cho trường khác</strong><br/>
+      • Mở trang một lần khi có mạng; sau đó phần tra cứu, phiên âm và trắc nghiệm dùng được cả khi mất mạng.<br/>
+      • Bấm <strong>🔗 Chia sẻ</strong> để lấy mã QR và đường dẫn gửi đồng nghiệp qua Zalo; có thể cài lên điện thoại như một ứng dụng.<br/>
+      • Trường khác muốn thay nội dung địa phương: chỉ cần sửa tệp <code>data.js</code> theo <a href="https://github.com/huenamls15-wq/trolyTiengAnhngonngu22#readme" target="_blank" rel="noopener">hướng dẫn chuyển giao</a>.
+    </div>
     <div class="guide-box">Công cụ hỗ trợ giáo viên, không thay thế giáo viên tiếng Anh. Thầy/cô nên nghe mẫu và cho học sinh nhắc lại; nội dung do AI tạo cần được rà soát trước khi dùng trên lớp.</div>
     <div class="modal-footer">
       <button class="btn btn-primary" onclick="closeModal('guideModal')">Đã hiểu</button>
@@ -565,7 +620,40 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
   </div>
 </div>
 
+<div class="modal-backdrop" id="shareModal">
+  <div class="modal">
+    <h2>🔗 Chia sẻ cho đồng nghiệp</h2>
+    <p class="share-lead">Quét mã QR hoặc gửi đường dẫn qua Zalo. Không cần tài khoản, không cần cài phần mềm, không mất phí.</p>
+    <div class="share-box">
+      <canvas id="qrCanvas" width="264" height="264" role="img" aria-label="Mã QR mở trang TEACHER'S ENGLISH AI"></canvas>
+      <div class="share-url" id="shareUrl"></div>
+    </div>
+    <div class="share-actions">
+      <button class="btn btn-outline" onclick="copyText(this, APP_URL)">📋 Chép đường dẫn</button>
+      <button class="btn btn-outline" onclick="downloadQr()">⬇️ Tải mã QR</button>
+      <button class="btn btn-outline" id="nativeShareBtn" onclick="shareNative()" hidden>📤 Chia sẻ…</button>
+    </div>
+    <div class="guide-box">
+      <strong>📲 Cài lên điện thoại để dùng như ứng dụng</strong><br/>
+      • Android (Chrome): bấm ⋮ rồi chọn <em>Thêm vào màn hình chính</em> hoặc <em>Cài đặt ứng dụng</em>.<br/>
+      • iPhone, iPad (Safari): bấm nút Chia sẻ rồi chọn <em>Thêm vào MH chính</em>.<br/>
+      Sau lần mở đầu tiên khi có mạng, phần tra cứu, phiên âm và trắc nghiệm dùng được cả khi mất mạng. Giọng đọc dùng giọng có sẵn trên máy (tùy thiết bị); Trợ lý AI cần Internet.
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('shareModal')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="qrcode.js"></script>
 <script>
+  // Dừng an toàn nếu thiếu tệp dữ liệu (ví dụ chỉ tải lên index.html).
+  if (typeof ACTIVITIES === "undefined" || typeof SUBJECTS === "undefined") {
+    document.body.insertAdjacentHTML("afterbegin", '<div style="background:#fee2e2;color:#991b1b;padding:12px;text-align:center;font-weight:600;">Không tải được tệp dữ liệu data.js. Hãy đặt data.js cùng thư mục với index.html rồi tải lại trang.</div>');
+    throw new Error("Thiếu data.js");
+  }
+
   const store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
@@ -577,36 +665,6 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
   const FEEDBACK_URL = "";
 
 
-  const LANGSON_PHOTOS = [
-    {
-      name: "🏙️ Thành phố Lạng Sơn (Lang Son City)",
-      en: "Welcome to Lang Son City, a peaceful mountainous city by the Ky Cung River.",
-      speakEn: "Welcome to Lahng Surn City, a peaceful mountainous city by the Kee Koong River.",
-      ipa: "/ˈwel.kəm tuː læŋ sɜːn ˈsɪt.i, ə ˈpiːs.fəl ˈmaʊn.tɪ.nəs ˈsɪt.i baɪ ðə kiː kʊŋ ˈrɪv.ər/",
-      vi: "Chào mừng đến với Thành phố Lạng Sơn, một thành phố miền núi thanh bình bên dòng sông Kỳ Cùng."
-    },
-    {
-      name: "🌾 Thung lũng Bắc Sơn (Bac Son Valley)",
-      en: "Bac Son Valley in Lang Son is famous for its golden rice fields surrounded by green mountains.",
-      speakEn: "Bahk Surn Valley in Lahng Surn is famous for its golden rice fields surrounded by green mountains.",
-      ipa: "/bæk sɜːn ˈvæl.i ɪn læŋ sɜːn ɪz ˈfeɪ.məs fɔːr ɪts ˈɡoʊl.dən raɪs fiːldz səˈraʊn.dɪd baɪ ɡriːn ˈmaʊn.tɪnz/",
-      vi: "Thung lũng Bắc Sơn ở Lạng Sơn nổi tiếng với những cánh đồng lúa chín vàng bao quanh bởi núi non xanh biếc."
-    },
-    {
-      name: "⛰️ Động Tam Thanh (Tam Thanh Cave)",
-      en: "Tam Thanh Cave is a famous natural and cultural landmark in Lang Son.",
-      speakEn: "Tahm Tahn Cave is a famous natural and cultural landmark in Lahng Surn.",
-      ipa: "/tæm tæn keɪv ɪz ə ˈfeɪ.məs ˈnætʃ.rəl ænd ˈkʌl.tʃər.əl ˈlænd.mɑːrk ɪn læŋ sɜːn/",
-      vi: "Động Tam Thanh là một danh thắng thiên nhiên và di tích văn hóa nổi tiếng của Lạng Sơn."
-    },
-    {
-      name: "🚩 Cột cờ núi Phai Vệ (Phai Ve Flagpole)",
-      en: "Phai Ve Flagpole stands proudly on the mountain top, overlooking Lang Son City.",
-      speakEn: "Fai Veh Flagpole stands proudly on the mountain top, overlooking Lahng Surn City.",
-      ipa: "/faɪ veɪ ˈflæɡ.poʊl stændz ˈpraʊd.li ɒn ðə ˈmaʊn.tən tɒp, ˌoʊ.vərˈlʊk.ɪŋ læŋ sɜːn ˈsɪt.i/",
-      vi: "Cột cờ núi Phai Vệ hiên ngang trên đỉnh núi, nhìn ra toàn cảnh Thành phố Lạng Sơn."
-    }
-  ];
 
   function selectLangSonPhoto(idx, shouldSpeak) {
     const item = LANGSON_PHOTOS[idx];
@@ -629,14 +687,6 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
     if (shouldSpeak) speakText(speakPayload);
   }
 
-  const CLASSROOM_SONGS = [
-    { title: "1. Hello! How Are You?", level: "Lớp 1–5", lyrics: "Hello, hello, how are you?\nI'm good! I'm great! I'm wonderful!\nI'm ready for my class today!", vi: "Xin chào, em thế nào? Em ổn! Em tuyệt lắm! Em sẵn sàng cho tiết học hôm nay!", tip: "👋 Vẫy tay khi hát 'Hello', giơ ngón cái khi hát 'I'm great!'.", yt: "https://www.youtube.com/results?search_query=Hello+How+Are+You+song+for+kids" },
-    { title: "2. If You're Happy and You Know It", level: "Lớp 1–6", lyrics: "If you're happy and you know it, clap your hands!\nIf you're happy and you know it, stomp your feet!\nIf you're happy and you know it, shout Hooray!", vi: "Nếu em vui, hãy vỗ tay! Hãy giậm chân! Hãy hô to Hooray!", tip: "👏 Vỗ tay 2 nhịp, giậm chân 2 nhịp, giơ 2 tay hô 'Hooray!'.", yt: "https://www.youtube.com/results?search_query=If+You+Are+Happy+And+You+Know+It+kids+song" },
-    { title: "3. Head, Shoulders, Knees and Toes", level: "Lớp 1–5", lyrics: "Head, shoulders, knees and toes, knees and toes!\nEyes and ears and mouth and nose!", vi: "Đầu, vai, đầu gối và ngón chân! Mắt, tai, miệng và mũi!", tip: "🤸 Hát chậm vòng 1, tăng tốc dần để HS chạm đúng bộ phận cơ thể.", yt: "https://www.youtube.com/results?search_query=Head+Shoulders+Knees+And+Toes+song+for+kids" },
-    { title: "4. Seven Days of the Week", level: "Lớp 1–6", lyrics: "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday!\nThe days of the week! Let's clap and sing along!", vi: "Thứ Hai đến Chủ Nhật! Các ngày trong tuần!", tip: "📅 Đếm ngón tay từ 1 đến 7 theo từng thứ và vỗ tay theo nhịp.", yt: "https://www.youtube.com/results?search_query=Days+of+the+Week+Song+for+Kids" },
-    { title: "5. Clean Up Song", level: "Lớp 1–5", lyrics: "Clean up, clean up, everybody, everywhere!\nClean up, clean up, everybody do your share!", vi: "Dọn dẹp nào mọi người ơi! Cùng cất đồ dùng gọn gàng nhé!", tip: "🧹 Bật khi kết thúc tiết Mỹ thuật hoặc thảo luận nhóm.", yt: "https://www.youtube.com/results?search_query=Clean+Up+Song+for+kids" },
-    { title: "6. Bye Bye Goodbye", level: "Lớp 1–9", lyrics: "Bye bye, goodbye! Bye bye, bye bye, goodbye!\nSee you next time!", vi: "Tạm biệt nhé! Hẹn gặp lại các em vào tiết học sau!", tip: "🎒 Cả lớp đứng lên vẫy tay chào thầy/cô trước khi tan học.", yt: "https://www.youtube.com/results?search_query=Bye+Bye+Goodbye+song+for+kids" }
-  ];
 
   function showClassroomSongs() {
     const html = CLASSROOM_SONGS.map(s => `
@@ -677,126 +727,8 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
     document.getElementById("aiStudio").scrollIntoView({ behavior: "smooth", block: "center" }); i.focus();
   }
 
-  const ART_COLORS = [
-    { en: "Red", ipa: "/red/", vi: "Đỏ", hex: "#e53935" }, { en: "Blue", ipa: "/bluː/", vi: "Xanh lam", hex: "#1e88e5" },
-    { en: "Yellow", ipa: "/ˈjel.oʊ/", vi: "Vàng", hex: "#fdd835" }, { en: "Green", ipa: "/ɡriːn/", vi: "Xanh lục", hex: "#43a047" },
-    { en: "Orange", ipa: "/ˈɒr.ɪndʒ/", vi: "Cam", hex: "#fb8c00" }, { en: "Purple", ipa: "/ˈpɜːr.pəl/", vi: "Tím", hex: "#8e24aa" },
-    { en: "Pink", ipa: "/pɪŋk/", vi: "Hồng", hex: "#ec407a" }, { en: "Brown", ipa: "/braʊn/", vi: "Nâu", hex: "#6d4c41" },
-    { en: "Black", ipa: "/blæk/", vi: "Đen", hex: "#212121" }, { en: "White", ipa: "/waɪt/", vi: "Trắng", hex: "#ffffff" },
-    { en: "Gray", ipa: "/ɡreɪ/", vi: "Xám", hex: "#9e9e9e" }, { en: "Sky blue", ipa: "/skaɪ bluː/", vi: "Xanh da trời", hex: "#29b6f6" }
-  ];
-  const MUSIC_INSTRUMENTS = [
-    { en: "Piano", ipa: "/piˈæn.oʊ/", vi: "Đàn piano", icon: "🎹" }, { en: "Guitar", ipa: "/ɡɪˈtɑːr/", vi: "Đàn ghi-ta", icon: "🎸" },
-    { en: "Violin", ipa: "/ˌvaɪ.əˈlɪn/", vi: "Đàn vi-ô-lông", icon: "🎻" }, { en: "Drum", ipa: "/drʌm/", vi: "Trống", icon: "🥁" },
-    { en: "Tambourine", ipa: "/ˌtæm.bəˈriːn/", vi: "Trống lắc tay", icon: "🪘" }, { en: "Recorder", ipa: "/rɪˈkɔːr.dər/", vi: "Sáo recorder", icon: "🪈" },
-    { en: "Bamboo flute", ipa: "/bæmˈbuː fluːt/", vi: "Sáo trúc", icon: "🎋" }, { en: "Tinh lute", ipa: "/tɪŋ luːt/", vi: "Đàn Tính (Tày – Nùng)", icon: "🪕" },
-    { en: "Monochord", ipa: "/ˈmɒn.ə.kɔːrd/", vi: "Đàn bầu", icon: "🎶" }, { en: "Xylophone", ipa: "/ˈzaɪ.lə.foʊn/", vi: "Đàn mộc cầm / T'rưng", icon: "🎼" }
-  ];
-  const PE_SPORTS = [
-    { en: "Football", ipa: "/ˈfʊt.bɔːl/", vi: "Bóng đá", icon: "⚽" }, { en: "Badminton", ipa: "/ˈbæd.mɪn.tən/", vi: "Cầu lông", icon: "🏸" },
-    { en: "Basketball", ipa: "/ˈbæs.kɪt.bɔːl/", vi: "Bóng rổ", icon: "🏀" }, { en: "Volleyball", ipa: "/ˈvɒl.i.bɔːl/", vi: "Bóng chuyền", icon: "🏐" },
-    { en: "Table tennis", ipa: "/ˈteɪ.bəl ˈten.ɪs/", vi: "Bóng bàn", icon: "🏓" }, { en: "Swimming", ipa: "/ˈswɪm.ɪŋ/", vi: "Bơi lội", icon: "🏊" },
-    { en: "Running", ipa: "/ˈrʌn.ɪŋ/", vi: "Chạy bộ", icon: "🏃" }, { en: "Jump rope", ipa: "/dʒʌmp roʊp/", vi: "Nhảy dây", icon: "🪢" },
-    { en: "Push-up", ipa: "/ˈpʊʃ.ʌp/", vi: "Chống đẩy", icon: "💪" }, { en: "Stretching", ipa: "/ˈstretʃ.ɪŋ/", vi: "Giãn cơ / Khởi động", icon: "🤸" }
-  ];
 
-  const ACTIVITIES = {
-    "1": { title: "1. Chào hỏi đầu giờ, Xin phép & Câu lệnh thường dùng",
-      g12: [
-        { en: "Hello, class!", ipa: "/həˈloʊ klæs/", vi: "Chào cả lớp!" },
-        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "GV: Chào buổi sáng cả lớp!" },
-        { en: "Good morning, teacher!", ipa: "/ɡʊd ˈmɔːr.nɪŋ ˈtiː.tʃər/", vi: "HS: Chúng em chào thầy/cô ạ!" },
-        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "GV: Chào buổi chiều cả lớp!" },
-        { en: "How are you today?", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "GV: Hôm nay các em thế nào?" },
-        { en: "I'm fine, thank you.", ipa: "/aɪm faɪn θæŋk juː/", vi: "HS: Em khỏe ạ, cảm ơn thầy/cô." },
-        { en: "Are you ready?", ipa: "/ɑːr juː ˈred.i/", vi: "GV: Các em sẵn sàng chưa?" },
-        { en: "Yes, we are!", ipa: "/jes wiː ɑːr/", vi: "HS: Rồi ạ!" },
-        { en: "May I go out, please?", ipa: "/meɪ aɪ ɡoʊ aʊt pliːz/", vi: "HS: Em xin phép ra ngoài ạ." },
-        { en: "Yes, you may.", ipa: "/jes juː meɪ/", vi: "GV: Được, em đi đi." },
-        { en: "May I come in?", ipa: "/meɪ aɪ kʌm ɪn/", vi: "HS: Em xin phép vào lớp ạ." },
-        { en: "Stand up, please!", ipa: "/stænd ʌp pliːz/", vi: "Các em đứng lên!" },
-        { en: "Sit down, please!", ipa: "/sɪt daʊn pliːz/", vi: "Các em ngồi xuống!" },
-        { en: "Be quiet, please!", ipa: "/biː ˈkwaɪ.ət pliːz/", vi: "Các em trật tự nào!" },
-        { en: "Listen carefully!", ipa: "/ˈlɪs.ən ˈker.fəl.i/", vi: "Hãy lắng nghe nhé!" },
-        { en: "Look at the board!", ipa: "/lʊk æt ðə bɔːrd/", vi: "Nhìn lên bảng!" },
-        { en: "Repeat after me!", ipa: "/rɪˈpiːt ˈæf.tər miː/", vi: "Nhắc lại theo thầy/cô!" },
-        { en: "Clap your hands!", ipa: "/klæp jɔːr hændz/", vi: "Vỗ tay nào!" },
-        { en: "Very good!", ipa: "/ˈver.i ɡʊd/", vi: "Rất tốt!" },
-        { en: "Try again!", ipa: "/traɪ əˈɡen/", vi: "Thử lại nhé!" }
-      ],
-      g35: [
-        { en: "Good morning, class!", ipa: "/ɡʊd ˈmɔːr.nɪŋ klæs/", vi: "Chào buổi sáng cả lớp!" },
-        { en: "Good afternoon, class!", ipa: "/ɡʊd ˌæf.tərˈnuːn klæs/", vi: "Chào buổi chiều cả lớp!" },
-        { en: "How are you today? Nice to see you!", ipa: "/haʊ ɑːr juː təˈdeɪ/", vi: "Hôm nay các em thế nào? Rất vui được gặp các em!" },
-        { en: "Are you ready for the lesson? Let's warm up!", ipa: "/ɑːr juː ˈred.i fɔːr ðə ˈles.ən/", vi: "Cả lớp đã sẵn sàng cho bài học chưa? Cùng khởi động nhé!" }
-      ],
-      g69: [
-        { en: "Good morning, everyone!", ipa: "/ɡʊd ˈmɔːr.nɪŋ ˈev.ri.wʌn/", vi: "Chào buổi sáng tất cả các em!" },
-        { en: "Good afternoon, everyone!", ipa: "/ɡʊd ˌæf.tərˈnuːn ˈev.ri.wʌn/", vi: "Chào buổi chiều tất cả các em!" },
-        { en: "Let's settle down and get started.", ipa: "/lets ˈset.əl daʊn ænd ɡet ˈstɑːr.tɪd/", vi: "Chúng ta ổn định trật tự và bắt đầu tiết học nhé." },
-        { en: "Is anyone absent today, class monitor?", ipa: "/ɪz ˈen.i.wʌn ˈæb.sənt təˈdeɪ/", vi: "Lớp trưởng ơi, hôm nay lớp mình có bạn nào vắng không?" }
-      ]
-    },
-    "2": { title: "2. Kiểm tra bài cũ", g12: [{ en: "Who remembers the last lesson?", ipa: "/huː rɪˈmem.bərz ðə læst ˈles.ən/", vi: "Ai nhớ bài học trước nào?" }], g35: [{ en: "Let's review what we learned in the previous lesson.", ipa: "/lets rɪˈvjuː wʌt wiː lɜːrnd/", vi: "Chúng ta cùng ôn lại kiến thức tiết trước nhé." }], g69: [{ en: "Let's briefly recap the key concepts from our previous session.", ipa: "/lets ˈbriːf.li ˈriː.kæp/", vi: "Chúng ta hãy tóm tắt nhanh các khái niệm chính tiết trước." }] },
-    "3": { title: "3. Giới thiệu bài mới", g12: [{ en: "Today we learn a new lesson!", ipa: "/təˈdeɪ wiː lɜːrn ə njuː ˈles.ən/", vi: "Hôm nay chúng ta học một bài mới nhé!" }], g35: [{ en: "Please open your textbooks to today's lesson.", ipa: "/pliːz ˈoʊ.pən jɔːr ˈtekst.bʊks/", vi: "Các em mở sách giáo khoa đến bài học hôm nay nhé." }], g69: [{ en: "In today's lesson, we are going to explore a new topic.", ipa: "/ɪn təˈdeɪz ˈles.ən wiː ɑːr ˈɡoʊ.ɪŋ tuː ɪkˈsplɔːr/", vi: "Trong bài học hôm nay, chúng ta sẽ khám phá một chủ đề mới." }] },
-    "4": { title: "4. Giao nhiệm vụ & Thảo luận nhóm", g12: [{ en: "Work with your friend!", ipa: "/wɜːrk wɪð jɔːr frend/", vi: "Làm việc cùng bạn bên cạnh nhé!" }], g35: [{ en: "Work in groups and complete the worksheet.", ipa: "/wɜːrk ɪn ɡruːps/", vi: "Các em làm việc theo nhóm và hoàn thành phiếu học tập." }], g69: [{ en: "Collaborate in your teams and prepare a short presentation.", ipa: "/kəˈlæb.ə.reɪt ɪn jɔːr tiːmz/", vi: "Hãy hợp tác theo nhóm và chuẩn bị bài trình bày ngắn." }] },
-    "5": { title: "5. Thực hành & Luyện tập", g12: [{ en: "Try it by yourself!", ipa: "/traɪ ɪt baɪ jɔːrˈself/", vi: "Tự làm thử nhé!" }], g35: [{ en: "Now, let's practice the exercises in your textbook.", ipa: "/naʊ lets ˈpræk.tɪs/", vi: "Bây giờ chúng ta cùng thực hành các bài tập nhé." }], g69: [{ en: "Apply what we just learned to solve this problem.", ipa: "/əˈplaɪ wʌt wiː dʒʌst lɜːrnd/", vi: "Hãy vận dụng kiến thức vừa học để giải quyết vấn đề này." }] },
-    "6": { title: "6. Khen ngợi & Động viên", g12: [{ en: "Good job! High five!", ipa: "/ɡʊd dʒɒb! haɪ faɪv/", vi: "Làm tốt lắm! Đập tay nào!" }], g35: [{ en: "Excellent answer! Let's give a big hand!", ipa: "/ˈek.səl.ənt ˈæn.sər/", vi: "Câu trả lời xuất sắc! Cả lớp vỗ tay khen bạn nào!" }], g69: [{ en: "That is a very insightful explanation. Well done!", ipa: "/ðæt ɪz ə ˈver.i ˈɪn.saɪt.fəl ˌek.spləˈneɪ.ʃən/", vi: "Đó là một lời giải thích rất sâu sắc. Làm tốt lắm!" }] },
-    "7": { title: "7. Quản lý kỷ luật lớp học", g12: [{ en: "Be quiet, please!", ipa: "/biː ˈkwaɪ.ət pliːz/", vi: "Giữ trật tự nào cả lớp!" }], g35: [{ en: "Pay attention, please. Listen to your classmate.", ipa: "/peɪ əˈten.ʃən pliːz/", vi: "Chú ý nào các em. Hãy lắng nghe bạn phát biểu." }], g69: [{ en: "Could I have everyone's attention at the front, please?", ipa: "/kʊd aɪ hæv ˈev.ri.wʌnz əˈten.ʃən/", vi: "Cả lớp vui lòng hướng sự chú ý lên phía trên bảng nhé." }] },
-    "8": { title: "8. Chuyển tiếp hoạt động", g12: [{ en: "Time is up! Stop now.", ipa: "/taɪm ɪz ʌp! stɒp naʊ/", vi: "Hết giờ rồi! Dừng tay nào." }], g35: [{ en: "Great! Now let's move on to the next activity.", ipa: "/naʊ lets muːv ɒn/", vi: "Tuyệt vời! Bây giờ chúng ta chuyển sang hoạt động tiếp theo." }], g69: [{ en: "Now that we've mastered the theory, let's shift to practice.", ipa: "/lets ʃɪft tuː ˈpræk.tɪs/", vi: "Sau khi nắm vững lý thuyết, chúng ta chuyển sang thực hành." }] },
-    "9": { title: "9. Củng cố & Trò chơi", g12: [{ en: "Let's play a fun game!", ipa: "/lets pleɪ ə fʌn ɡeɪm/", vi: "Chúng ta cùng chơi một trò chơi vui nhé!" }], g35: [{ en: "Let's check your understanding with a quick quiz!", ipa: "/lets tʃek jɔːr ˌʌn.dərˈstæn.dɪŋ/", vi: "Hãy kiểm tra mức độ hiểu bài bằng một bài đố nhanh nhé!" }], g69: [{ en: "Let's wrap up with a quick bilingual challenge.", ipa: "/lets ræp ʌp wɪð ə kwɪk baɪˈlɪŋ.ɡwəl ˈtʃæl.ɪndʒ/", vi: "Chúng ta chốt kiến thức bằng một thử thách song ngữ nhanh nhé." }] },
-    "10": { title: "10. Tổng kết & Dặn dò", g12: [{ en: "Goodbye, class! See you next time!", ipa: "/ɡʊdˈbaɪ klæs/", vi: "Tạm biệt cả lớp! Hẹn gặp lại!" }], g35: [{ en: "Don't forget to review the lesson and prepare for the next class.", ipa: "/doʊnt fərˈɡet tuː rɪˈvjuː/", vi: "Đừng quên ôn bài và chuẩn bị cho tiết học tới nhé." }], g69: [{ en: "To summarize, remember the key takeaways we discussed today.", ipa: "/tuː ˈsʌm.ə.raɪz/", vi: "Tóm lại, hãy ghi nhớ những nội dung trọng tâm hôm nay." }] }
-  };
 
-  const SUBJECTS = {
-    tinhoc: { title: "Môn Tin học (Informatics)", items: [{ en: "Turn on your computer and open Scratch.", ipa: "/tɜːrn ɒn jɔːr kəmˈpjuː.tər/", vi: "Hãy bật máy tính và mở phần mềm Scratch." }, { en: "Drag and drop the green flag block.", ipa: "/dræɡ ænd drɒp/", vi: "Kéo và thả khối lệnh lá cờ màu xanh." }, { en: "Save your file in your folder before closing.", ipa: "/seɪv jɔːr faɪl/", vi: "Lưu tệp vào thư mục trước khi tắt máy." }], quiz: [{ q: "What does 'Drag and drop' mean in Scratch?", opts: ["A. Xóa khối lệnh", "B. Kéo và thả", "C. Lưu tệp", "D. Tắt máy"], ans: 1 }, { q: "Which button starts a Scratch program?", opts: ["A. Red stop", "B. Green flag", "C. Blue arrow", "D. Yellow star"], ans: 1 }, { q: "Always _____ your file before shutting down.", opts: ["A. delete", "B. hide", "C. save", "D. close"], ans: 2 }] },
-    toan: { title: "Môn Toán học (Mathematics)", items: [{ en: "Read the word problem carefully.", ipa: "/riːd ðə wɜːrd ˈprɒb.ləm/", vi: "Đọc kỹ bài toán có lời văn nhé." }, { en: "Find the numerator and the denominator of this fraction.", ipa: "/ˈnjuː.mə.reɪ.tər ænd dɪˈnɒm.ɪ.neɪ.tər/", vi: "Tìm tử số và mẫu số của phân số này." }], quiz: [{ q: "What is 'fraction' in Vietnamese?", opts: ["A. Số thập phân", "B. Phân số", "C. Chu vi", "D. Diện tích"], ans: 1 }, { q: "The top number of a fraction is the _____.", opts: ["A. numerator", "B. denominator", "C. angle", "D. radius"], ans: 0 }, { q: "1/2 + 1/2 equals _____.", opts: ["A. 2/4", "B. 0", "C. 1", "D. 2"], ans: 2 }] },
-    tiengviet: { title: "Môn Tiếng Việt (Tiểu học)", items: [{ en: "Read the passage aloud with clear pronunciation.", ipa: "/riːd ðə ˈpæs.ɪdʒ əˈlaʊd/", vi: "Đọc to đoạn văn với phát âm rõ ràng nhé." }, { en: "Write neatly in your notebook.", ipa: "/raɪt ˈniːt.li/", vi: "Viết thật nắn nót vào vở của em nhé." }], quiz: [{ q: "What does 'story' mean?", opts: ["A. Bài thơ", "B. Câu chuyện", "C. Bức tranh", "D. Quyển vở"], ans: 1 }, { q: "Which word means 'đọc to'?", opts: ["A. Read aloud", "B. Write down", "C. Sit down", "D. Stand up"], ans: 0 }, { q: "What does 'notebook' mean?", opts: ["A. Bút chì", "B. Thước kẻ", "C. Quyển vở", "D. Cái bảng"], ans: 2 }] },
-    nguvan: { title: "Môn Ngữ văn (THCS)", items: [{ en: "What is the main message of this literary work?", ipa: "/wʌt ɪz ðə meɪn ˈmes.ɪdʒ/", vi: "Thông điệp chính của tác phẩm văn học này là gì?" }, { en: "Analyze the main character using supporting details.", ipa: "/ˈæn.əl.aɪz ðə meɪn ˈkær.ək.tər/", vi: "Phân tích nhân vật chính kèm dẫn chứng." }], quiz: [{ q: "What does 'main character' mean?", opts: ["A. Tác giả", "B. Nhân vật chính", "C. Bối cảnh", "D. Kết truyện"], ans: 1 }, { q: "Which word means 'đoạn văn'?", opts: ["A. Title", "B. Paragraph", "C. Author", "D. Poem"], ans: 1 }, { q: "A word that describes a noun is an _____.", opts: ["A. adjective", "B. verb", "C. number", "D. symbol"], ans: 0 }] },
-    tnxh: { title: "Môn Tự nhiên & Xã hội (Lớp 1–3)", items: [{ en: "Look at the plants and animals around us.", ipa: "/plænts ænd ˈæn.ɪ.məlz/", vi: "Quan sát cây cối và các loài vật xung quanh chúng ta." }, { en: "Wash your hands with soap before eating.", ipa: "/wɒʃ jɔːr hændz/", vi: "Rửa tay bằng xà phòng trước khi ăn nhé." }], quiz: [{ q: "What does 'plants' mean?", opts: ["A. Động vật", "B. Thực vật", "C. Bầu trời", "D. Dòng sông"], ans: 1 }, { q: "We should wash our hands before _____.", opts: ["A. eating", "B. sleeping", "C. singing", "D. running"], ans: 0 }, { q: "Which word means 'sạch sẽ'?", opts: ["A. Dirty", "B. Clean", "C. Big", "D. Small"], ans: 1 }] },
-    khoahoc: { title: "Môn Khoa học (Lớp 4–5)", items: [{ en: "Plants need sunlight, water, and air to grow.", ipa: "/ˈsʌn.laɪt ˈwɔː.tər ænd er/", vi: "Cây xanh cần ánh sáng, nước và không khí để phát triển." }, { en: "How can we save clean water in our daily life?", ipa: "/seɪv kliːn ˈwɔː.tər/", vi: "Chúng ta tiết kiệm nước sạch hàng ngày bằng cách nào?" }], quiz: [{ q: "Plants need sunlight, air, and _____ to grow.", opts: ["A. plastic", "B. water", "C. metal", "D. glass"], ans: 1 }, { q: "Which action helps protect water?", opts: ["A. Throw trash", "B. Turn off the tap", "C. Waste water", "D. Cut trees"], ans: 1 }, { q: "Ice is water in the _____ state.", opts: ["A. solid", "B. liquid", "C. gas", "D. wind"], ans: 0 }] },
-    khtn: { title: "Môn Khoa học tự nhiên (THCS)", items: [{ en: "Observe the experiment carefully and record the results.", ipa: "/əbˈzɜːrv ði ɪkˈsper.ɪ.mənt/", vi: "Quan sát thí nghiệm cẩn thận và ghi kết quả." }], quiz: [{ q: "What does 'observe' mean?", opts: ["A. Quan sát", "B. Vẽ tranh", "C. Đọc thuộc", "D. Xóa bỏ"], ans: 0 }, { q: "What does 'experiment' mean?", opts: ["A. Bài tập", "B. Thí nghiệm", "C. Biểu đồ", "D. Kính lúp"], ans: 1 }, { q: "Which word means 'khối lượng'?", opts: ["A. Speed", "B. Mass", "C. Light", "D. Heat"], ans: 1 }] },
-    lsdl: { title: "Môn Lịch sử & Địa lý", items: [{ en: "Look at the map and find the northern provinces of Vietnam.", ipa: "/lʊk æt ðə mæp/", vi: "Nhìn vào bản đồ và tìm các tỉnh phía Bắc Việt Nam." }], quiz: [{ q: "What does 'map' mean?", opts: ["A. Bản đồ", "B. Lịch sử", "C. Ngọn núi", "D. Dòng sông"], ans: 0 }, { q: "Which direction is 'North'?", opts: ["A. Nam", "B. Đông", "C. Bắc", "D. Tây"], ans: 2 }, { q: "'Historical site' means _____.", opts: ["A. Di tích lịch sử", "B. Công viên", "C. Trường học", "D. Bệnh viện"], ans: 0 }] },
-    daoduc: { title: "Môn Đạo đức (Tiểu học)", items: [{ en: "Always say 'Thank you' and 'Sorry' politely.", ipa: "/θæŋk juː ænd ˈsɒr.i/", vi: "Luôn nói 'Cảm ơn' và 'Xin lỗi' một cách lễ phép." }], quiz: [{ q: "What do you say when someone helps you?", opts: ["A. Goodbye", "B. Thank you", "C. Sit down", "D. Be quiet"], ans: 1 }, { q: "What does 'honest' mean?", opts: ["A. Trung thực", "B. Nhanh nhẹn", "C. Khỏe mạnh", "D. Vui vẻ"], ans: 0 }, { q: "When you make a mistake, say _____.", opts: ["A. Hello", "B. Good job", "C. I'm sorry", "D. Welcome"], ans: 2 }] },
-    gdcd: { title: "Môn Giáo dục công dân (THCS)", items: [{ en: "Every citizen must obey traffic laws.", ipa: "/əˈbeɪ ˈtræf.ɪk lɔːz/", vi: "Mỗi công dân đều phải tuân thủ luật giao thông." }], quiz: [{ q: "What does 'responsible' mean?", opts: ["A. Có trách nhiệm", "B. Tự do", "C. Kiên nhẫn", "D. Tự tin"], ans: 0 }, { q: "What does 'traffic laws' mean?", opts: ["A. Nội quy", "B. Luật giao thông", "C. Quyền trẻ em", "D. Môi trường"], ans: 1 }, { q: "Which word means 'công dân'?", opts: ["A. Teacher", "B. Citizen", "C. Doctor", "D. Tourist"], ans: 1 }] },
-    congnghe: { title: "Môn Công nghệ (Technology)", items: [{ en: "Always follow safety rules when using tools.", ipa: "/ˈseɪf.ti ruːlz/", vi: "Luôn tuân thủ quy tắc an toàn khi sử dụng dụng cụ." }], quiz: [{ q: "What does 'safety rules' mean?", opts: ["A. Quy tắc an toàn", "B. Bài tập", "C. Trò chơi", "D. Thời khóa biểu"], ans: 0 }, { q: "Before making a model, prepare _____.", opts: ["A. materials", "B. songs", "C. poems", "D. exams"], ans: 0 }, { q: "Which word means 'lắp ráp'?", opts: ["A. Sing", "B. Assemble", "C. Sleep", "D. Run"], ans: 1 }] },
-    amnhac: { title: "🎵 Môn Âm nhạc (Music)", byStage: { primary: [{ en: "Let's sing together! One, two, three!", ipa: "/lets sɪŋ təˈɡeð.ər/", vi: "Cả lớp cùng hát nào! Một, hai, ba!" }, { en: "Clap your hands to the beat and rhythm!", ipa: "/biːt ænd ˈrɪð.əm/", vi: "Vỗ tay theo phách và nhịp điệu nào!" }], secondary: [{ en: "Analyze the melody, tempo, and dynamics of this musical piece.", ipa: "/ˈmel.ə.di ˈtem.poʊ/", vi: "Phân tích giai điệu, nhịp độ và sắc thái tác phẩm." }] }, quiz: [{ q: "What does 'rhythm' mean?", opts: ["A. Màu sắc", "B. Nhịp điệu", "C. Hình vuông", "D. Bản đồ"], ans: 1 }, { q: "What does 'melody' mean?", opts: ["A. Giai điệu", "B. Nhạc cụ", "C. Ca sĩ", "D. Sân khấu"], ans: 0 }, { q: "Which instrument is used in Then singing?", opts: ["A. Tinh lute (Đàn Tính)", "B. Piano", "C. Drum", "D. Violin"], ans: 0 }] },
-    mythuat: { title: "🎨 Môn Mỹ thuật (Fine Arts)", byStage: { primary: [{ en: "Take out your drawing paper, pencils, and crayons.", ipa: "/ˈdrɔː.ɪŋ ˈpeɪ.pər/", vi: "Cả lớp lấy giấy vẽ, bút chì và bút sáp màu ra nào." }, { en: "Color your picture neatly using bright colors!", ipa: "/ˈkʌl.ər jɔːr ˈpɪk.tʃər/", vi: "Tô màu bức tranh thật gọn gàng nhé!" }], secondary: [{ en: "Pay attention to composition, proportion, and light-shadow contrast.", ipa: "/ˌkɒm.pəˈzɪʃ.ən/", vi: "Chú ý đến bố cục, tỷ lệ và độ tương phản sáng tối." }] }, quiz: [{ q: "Red, blue, and yellow are primary _____.", opts: ["A. songs", "B. colors", "C. notes", "D. lines"], ans: 1 }, { q: "What does 'sketch' mean?", opts: ["A. Phác thảo", "B. Ca hát", "C. Nhảy múa", "D. Đọc thơ"], ans: 0 }, { q: "Which word means 'tác phẩm mỹ thuật'?", opts: ["A. Artwork", "B. Homework", "C. Rhythm", "D. Melody"], ans: 0 }] },
-    thechat: { title: "🏃 Môn Giáo dục thể chất (PE)", items: [{ en: "Line up in four rows and stretch your arms.", ipa: "/laɪn ʌp ɪn fɔːr roʊz/", vi: "Xếp thành 4 hàng và vươn giãn cánh tay nào." }, { en: "Let's warm up before doing exercise.", ipa: "/lets wɔːrm ʌp/", vi: "Chúng ta cùng khởi động trước khi tập luyện nhé." }], quiz: [{ q: "What does 'Line up' mean?", opts: ["A. Ngồi xuống", "B. Xếp hàng", "C. Chạy nhanh", "D. Nghỉ giải lao"], ans: 1 }, { q: "Before exercise, we should _____.", opts: ["A. warm up", "B. sleep", "C. eat candy", "D. sit still"], ans: 0 }, { q: "'Breathe in' means _____.", opts: ["A. Thở ra", "B. Hít vào", "C. Nhảy lên", "D. Vỗ tay"], ans: 1 }] },
-    hdtn: { title: "Hoạt động trải nghiệm / Hướng nghiệp", items: [{ en: "Let's work together to plan our class activity.", ipa: "/plæn ˈaʊər klæs ækˈtɪv.ə.ti/", vi: "Cùng nhau lập kế hoạch cho hoạt động của lớp nhé." }], quiz: [{ q: "What does 'experience' mean?", opts: ["A. Trải nghiệm", "B. Bài kiểm tra", "C. Sách", "D. Bảng"], ans: 0 }, { q: "What does 'teamwork' mean?", opts: ["A. Cá nhân", "B. Làm việc nhóm", "C. Nghỉ", "D. Tự học"], ans: 1 }, { q: "'Dream job' means _____.", opts: ["A. Nghề nghiệp mơ ước", "B. Bài tập khó", "C. Môn học", "D. Du lịch"], ans: 0 }] },
-    langson: { title: "🏔️ Giáo dục địa phương Lạng Sơn", items: [
-      {
-        en: "Welcome to Lang Son, a beautiful mountainous province in northern Vietnam!",
-        speakEn: "Welcome to Lahng Surn, a beautiful mountainous province in northern Vietnam!",
-        ipa: "/ˈwel.kəm tuː læŋ sɜːn/",
-        vi: "Chào mừng đến với Lạng Sơn, tỉnh miền núi xinh đẹp ở phía Bắc Việt Nam!"
-      },
-      {
-        en: "Chi Lang Pass is a famous historical site symbolizing Vietnamese patriotism.",
-        speakEn: "Chee Lahng Pass is a famous historical site symbolizing Vietnamese patriotism.",
-        ipa: "/tʃiː læŋ pæs/",
-        vi: "Ải Chi Lăng là di tích lịch sử nổi tiếng biểu tượng cho lòng yêu nước của dân tộc."
-      },
-      {
-        en: "Tam Thanh Cave and Mac Dynasty Citadel are must-visit landmarks in Lang Son.",
-        speakEn: "Tahm Tahn Cave and Mahk Dynasty Citadel are must-visit landmarks in Lahng Surn.",
-        ipa: "/tæm tæn keɪv/",
-        vi: "Động Tam Thanh và Thành nhà Mạc là những danh thắng không thể bỏ qua ở Lạng Sơn."
-      },
-      {
-        en: "Practices of Then by the Tay, Nung, and Thai ethnic groups are inscribed by UNESCO as an Intangible Cultural Heritage of Humanity.",
-        speakEn: "Practices of Ten by the Tai, Noong, and Thai ethnic groups are inscribed by UNESCO as an Intangible Cultural Heritage of Humanity.",
-        ipa: "/ˈpræk.tɪ.sɪz ɒv ten/",
-        vi: "Thực hành Then của đồng bào dân tộc Tày – Nùng – Thái được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện nhân loại."
-      },
-      {
-        en: "Lang Son is famous for roast duck and roast pork.",
-        speakEn: "Lahng Surn is famous for roast duck and roast pork.",
-        ipa: "/roʊst dʌk ænd roʊst pɔːrk/",
-        vi: "Lạng Sơn nổi tiếng với món vịt quay, lợn quay."
-      }
-    ], quiz: [{ q: "Which traditional music is UNESCO-recognized in Lang Son?", opts: ["A. Quan ho", "B. Practices of Then (Thực hành Then)", "C. Opera", "D. Jazz"], ans: 1 }, { q: "What is 'Chi Lang Pass' in Vietnamese?", opts: ["A. Động Tam Thanh", "B. Mẫu Sơn", "C. Ải Chi Lăng", "D. Chợ Đông Kinh"], ans: 2 }, { q: "Which dishes are famous specialties of Lang Son?", opts: ["A. Roast duck & Roast pork", "B. Pizza", "C. Sushi", "D. Burger"], ans: 0 }] }
-  };
 
   // ====== PHÁT ÂM CHUẨN CHO MÁY TÍNH & ĐIỆN THOẠI ======
   let availableVoices = [], mobileAudio = null, fallbackTimer = null;
@@ -856,7 +788,16 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
   }
 
   function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
-  function copyText(btn, text) { navigator.clipboard.writeText(text).then(() => { const old = btn.textContent; btn.textContent = "✅ Đã chép"; setTimeout(() => btn.textContent = old, 1300); }); }
+  function copyText(btn, text) {
+    const done = function () { const old = btn.textContent; btn.textContent = "✅ Đã chép"; setTimeout(function () { btn.textContent = old; }, 1300); };
+    const fallback = function () {
+      const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Sao chép đường dẫn:", text); }
+      t.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
 
   function buildCommandsHtml(items) {
     return `<div class="cmd-list">` + items.map((it, i) => `
@@ -941,7 +882,9 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
 
   function generateQuickQuiz() {
     const k = document.getElementById("subjectSelect").value || "langson";
-    appendMsg("bot", `<h3>${escapeHtml(SUBJECTS[k].title)}</h3>` + buildQuizHtml(SUBJECTS[k].quiz, "🎮 Bộ 3 câu trắc nghiệm song ngữ tương tác"));
+    const bank = SUBJECTS[k].quiz.slice();
+    for (let i = bank.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = bank[i]; bank[i] = bank[j]; bank[j] = t; }
+    appendMsg("bot", `<h3>${escapeHtml(SUBJECTS[k].title)}</h3>` + buildQuizHtml(bank.slice(0, 3), `🎮 Bộ 3 câu trắc nghiệm song ngữ (chọn ngẫu nhiên từ ${SUBJECTS[k].quiz.length} câu, bấm lại để có đề mới)`));
     saveHistory(`Trắc nghiệm: ${SUBJECTS[k].title}`, { type: "quiz", subKey: k });
   }
 
@@ -1048,6 +991,78 @@ Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mìn
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
   });
   document.querySelectorAll(".js-feedback").forEach(function (a) { if (FEEDBACK_URL) { a.href = FEEDBACK_URL; a.style.display = ""; } });
+
+  (function showContentStats() {
+    const el = document.getElementById("contentStats"); if (!el) return;
+    let act = 0, sub = 0, quiz = 0;
+    Object.keys(ACTIVITIES).forEach(function (k) { ["g12", "g35", "g69"].forEach(function (lv) { act += ACTIVITIES[k][lv].length; }); });
+    Object.keys(SUBJECTS).forEach(function (k) {
+      const s = SUBJECTS[k];
+      sub += s.items ? s.items.length : s.byStage.primary.length + s.byStage.secondary.length;
+      quiz += s.quiz.length;
+    });
+    el.textContent = act + " câu lệnh lớp học (10 nhóm hoạt động × 3 cấp lớp), " + sub + " câu theo 16 môn học, " + quiz + " câu trắc nghiệm song ngữ.";
+  })();
+
+  // ====== CHIA SẺ, CÀI ĐẶT, NGOẠI TUYẾN ======
+  const APP_URL = (function () {
+    const u = new URL(window.location.href); u.hash = ""; u.search = "";
+    return u.href.replace(/index\.html$/, "");
+  })();
+
+  function drawQr(text) {
+    const canvas = document.getElementById("qrCanvas");
+    const qr = qrcode(0, "M"); qr.addData(text); qr.make();
+    const n = qr.getModuleCount(), cell = 8, margin = 4 * cell, size = n * cell + margin * 2;
+    canvas.width = size; canvas.height = size;
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, size, size);
+    g.fillStyle = "#0f172a";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(margin + c * cell, margin + r * cell, cell, cell);
+  }
+
+  function openShare() {
+    document.getElementById("shareUrl").textContent = APP_URL;
+    try { drawQr(APP_URL); } catch (e) { document.getElementById("qrCanvas").hidden = true; }
+    document.getElementById("nativeShareBtn").hidden = !navigator.share;
+    openModal("shareModal");
+  }
+
+  function shareNative() {
+    if (!navigator.share) return;
+    navigator.share({ title: "TEACHER'S ENGLISH AI", text: "Trợ lý tiếng Anh miễn phí cho giáo viên lớp 1–9", url: APP_URL }).catch(function () {});
+  }
+
+  function downloadQr() {
+    const a = document.createElement("a");
+    a.href = document.getElementById("qrCanvas").toDataURL("image/png");
+    a.download = "Ma-QR-Teacher-English-AI.png";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  let deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferredInstall = e;
+    document.getElementById("installBtn").hidden = false;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null; document.getElementById("installBtn").hidden = true;
+  });
+  function installApp() {
+    if (!deferredInstall) { openShare(); return; }
+    deferredInstall.prompt();
+    deferredInstall.userChoice.finally(function () { deferredInstall = null; document.getElementById("installBtn").hidden = true; });
+  }
+
+  function updateNetStatus() { document.getElementById("netStatus").hidden = navigator.onLine; }
+  window.addEventListener("online", updateNetStatus);
+  window.addEventListener("offline", updateNetStatus);
+  updateNetStatus();
+
+  // Lưu sẵn trang vào máy (chỉ chạy trên https hoặc máy cục bộ, theo quy định của trình duyệt).
+  if ("serviceWorker" in navigator && (window.location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(window.location.hostname))) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
 
   // Khởi chạy mặc định
   selectLangSonPhoto(0, false);

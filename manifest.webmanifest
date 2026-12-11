@@ -1,0 +1,20 @@
+{
+  "name": "TEACHER'S ENGLISH AI – Trợ lý tiếng Anh cho giáo viên lớp 1–9",
+  "short_name": "English AI",
+  "description": "Câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn. Dùng được khi mất mạng.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0f766e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

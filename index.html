@@ -1,9 +1,11 @@
-
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="Trợ lý tiếng Anh dành cho giáo viên lớp 1–9: câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn." />
+  <meta name="theme-color" content="#0f766e" />
   <title>TEACHER'S ENGLISH AI – Trợ lý AI Tiếng Anh dành cho Giáo viên (Lớp 1–9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,9 +54,7 @@
       position: relative;
       background-image:
         linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.15) 60%, rgba(15, 23, 42, 0.05) 100%),
-        url('langson-city.png'),
         url('langson-city.jpg'),
-        url('langson-city.jpeg'),
         linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
       background-position: center;
       background-size: cover;
@@ -179,7 +179,7 @@
     .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .quiz-feedback { font-size: 0.85rem; margin-top: 6px; font-weight: 700; }
 
-    .scenic-footer { background-image: linear-gradient(90deg, rgba(15,23,42,0.72) 0%, rgba(15,23,42,0.38) 55%, rgba(15,23,42,0.68) 100%), url('phai-ve.png'), url('phai-ve.jpg'), linear-gradient(135deg, #1e3a8a, #0f766e); background-position: center; background-size: cover; color: #fff; padding: 38px 20px; margin-top: 24px; }
+    .scenic-footer { background-image: linear-gradient(90deg, rgba(15,23,42,0.72) 0%, rgba(15,23,42,0.38) 55%, rgba(15,23,42,0.68) 100%), url('phai-ve.jpg'), linear-gradient(135deg, #1e3a8a, #0f766e); background-position: center; background-size: cover; color: #fff; padding: 38px 20px; margin-top: 24px; }
     .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
     .footer-brand h3 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; color: #fef08a; }
     .footer-brand p { margin: 0; font-size: 0.9rem; color: rgba(255,255,255,0.92); }
@@ -196,7 +196,36 @@
     @media (max-width: 1100px) { .featured-5-grid { grid-template-columns: repeat(3, 1fr); } .ls-gallery-grid, .tools-8-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .featured-5-grid, .ls-gallery-grid, .tools-8-grid { grid-template-columns: 1fr; } .footer-credit { text-align: left; } .action-row .btn { flex: 1 1 100%; } }
     @media print { header, .hero-banner, .featured-5-grid, .purpose-box, .tools-8-grid, .ai-studio-panel, .panel, .scenic-footer, .cmd-actions, .color-speak-btn { display: none !important; } body { background: #fff; } #chatBox { max-height: none; border: none; background: #fff; padding: 0; } }
+
+    /* ===== BỔ SUNG v1.1 ===== */
+    .ai-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 0.66rem; font-weight: 800; vertical-align: middle; }
+    .tools-note { margin: -4px 0 12px; font-size: 0.82rem; color: #475569; }
+    .ai-note { margin-top: 12px; font-size: 0.8rem; line-height: 1.5; color: #e0f2fe; }
+    .ai-label { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 0.82rem; }
+    .small-note { margin-top: 8px; font-size: 0.78rem; color: #64748b; }
+    .guide-steps { margin: 8px 0 0; padding-left: 20px; font-size: 0.9rem; color: #334155; }
+    .guide-steps li { margin-bottom: 6px; }
+    .footer-sources { max-width: 1200px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.28); font-size: 0.8rem; line-height: 1.65; color: rgba(255,255,255,0.92); }
+    .footer-sources a { color: #fef08a; }
+    .btn:focus-visible, .card-cta:focus-visible, .ls-photo-card:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
   </style>
+  <script>
+    /* Đặt ở phần <head> để ảnh nào lỗi ngay khi trang đang tải cũng gọi được hàm này
+       (trước đây hàm nằm cuối trang nên báo lỗi "tryNextExt is not defined"). */
+    const LS_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0ea5e9'/><stop offset='100%' stop-color='#bae6fd'/></linearGradient><linearGradient id='field' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#eab308'/><stop offset='100%' stop-color='#84cc16'/></linearGradient></defs><rect width='600' height='340' fill='url(#sky)'/><circle cx='490' cy='70' r='34' fill='#fef08a' opacity='0.9'/><path d='M0 220 Q120 100 240 190 T480 160 T600 210 L600 340 L0 340 Z' fill='#15803d'/><path d='M0 245 Q160 150 320 225 T600 220 L600 340 L0 340 Z' fill='#166534'/><path d='M0 275 Q200 235 420 275 T600 265 L600 340 L0 340 Z' fill='url(#field)'/><text x='300' y='318' text-anchor='middle' fill='#ffffff' font-family='Arial' font-size='20' font-weight='bold'>XỨ LẠNG QUÊ HƯƠNG</text></svg>`
+    );
+
+    // Thử lần lượt .jpg (mặc định) → .png → .jpeg; không có tệp nào thì hiện ảnh minh họa thay thế.
+    function tryNextExt(img) {
+      if (!img) return;
+      const base = img.getAttribute("data-base");
+      const step = parseInt(img.getAttribute("data-step") || "0", 10);
+      if (base && step === 0) { img.setAttribute("data-step", "1"); img.src = base + ".png"; }
+      else if (base && step === 1) { img.setAttribute("data-step", "2"); img.src = base + ".jpeg"; }
+      else { img.onerror = null; img.src = LS_FALLBACK_SVG; }
+    }
+  </script>
 </head>
 <body>
 
@@ -210,6 +239,8 @@
       </div>
     </a>
     <div class="toolbar">
+      <button class="btn btn-nav btn-sm" onclick="openModal('guideModal')">📘 Hướng dẫn</button>
+      <a class="btn btn-nav btn-sm js-feedback" style="display:none;" target="_blank" rel="noopener">💬 Góp ý</a>
       <button class="btn btn-nav btn-sm" onclick="openModal('aiModal')">⚙️ Cài đặt AI</button>
       <button class="btn btn-nav btn-sm" onclick="openHistory()">🕒 Lịch sử</button>
       <button class="btn btn-nav btn-sm" onclick="exportToWord()">📄 Xuất Word</button>
@@ -234,7 +265,7 @@
     <div class="feature-card card-mint" onclick="jumpToSection('workspace', () => { document.getElementById('subjectSelect').value='langson'; lookupSubject(); })">
       <div>
         <div class="card-img-wrap">
-          <img src="langson-city.png" data-base="langson-city" onerror="tryNextExt(this)" alt="Thành phố Lạng Sơn">
+          <img src="langson-city.jpg" data-base="langson-city" onerror="tryNextExt(this)" alt="Thành phố Lạng Sơn">
           <span class="card-tag">🏔️ Xứ Lạng quê em</span>
         </div>
         <h3>Quê hương trong em</h3>
@@ -246,11 +277,11 @@
     <div class="feature-card card-amber" onclick="jumpToSection('workspace', () => { document.getElementById('gradeSelect').value='1'; document.getElementById('activitySelect').value='1'; lookupActivity(); })">
       <div>
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Chào hỏi lớp học">
-          <span class="card-tag">👋 Lớp 1–9 (30 câu)</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Chào hỏi lớp học">
+          <span class="card-tag">👋 Lớp 1–9</span>
         </div>
         <h3>Chào hỏi & Xin phép</h3>
-        <p>Bộ 30 câu chào hỏi đầu giờ, xin phép ra ngoài, đứng lên ngồi xuống kèm giọng đọc chậm 0.75x cho Tiểu học.</p>
+        <p>Bộ 20 câu chào hỏi đầu giờ, xin phép ra ngoài, đứng lên ngồi xuống cho Lớp 1–2 (kèm mẫu câu Lớp 3–9) và giọng đọc chậm 0.75x cho Tiểu học.</p>
       </div>
       <button class="card-cta">Khám phá ngay →</button>
     </div>
@@ -258,7 +289,7 @@
     <div class="feature-card card-blue" onclick="jumpToSection('workspace', () => { document.getElementById('activitySelect').value='3'; lookupActivity(); })">
       <div>
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Giới thiệu bài mới">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Giới thiệu bài mới">
           <span class="card-tag">📖 Dẫn dắt tiết học</span>
         </div>
         <h3>Giới thiệu bài mới</h3>
@@ -270,7 +301,7 @@
     <div class="feature-card card-pink" onclick="jumpToSection('workspace', () => generateQuickQuiz())">
       <div>
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Trò chơi học tập">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Trò chơi học tập">
           <span class="card-tag">🎮 Tương tác lớp học</span>
         </div>
         <h3>Trò chơi & Trắc nghiệm</h3>
@@ -282,7 +313,7 @@
     <div class="feature-card card-purple" onclick="jumpToSection('workspace', () => showClassroomSongs())">
       <div>
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Bài hát tiếng Anh lớp học">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Bài hát tiếng Anh lớp học">
           <span class="card-tag">🎵 Khởi động vui</span>
         </div>
         <h3>Bài hát tiếng Anh vui</h3>
@@ -297,28 +328,28 @@
     <h3 class="section-title">📸 Góc ảnh Xứ Lạng – Bấm vào từng ảnh để xem câu giới thiệu & nghe phát âm tiếng Anh</h3>
     <div class="ls-gallery-grid" id="lsGalleryGrid">
       <div class="ls-photo-card active" onclick="selectLangSonPhoto(0, true)">
-        <img src="langson-city.png" data-base="langson-city" onerror="tryNextExt(this)" alt="Thành phố Lạng Sơn">
+        <img src="langson-city.jpg" data-base="langson-city" onerror="tryNextExt(this)" alt="Thành phố Lạng Sơn">
         <div class="ls-photo-overlay">
           <div class="ls-photo-title">🏙️ Thành phố Lạng Sơn</div>
           <div class="ls-photo-en">Lang Son City • 🔊 Nghe</div>
         </div>
       </div>
       <div class="ls-photo-card" onclick="selectLangSonPhoto(1, true)">
-        <img src="bac-son.png" data-base="bac-son" onerror="tryNextExt(this)" alt="Thung lũng Bắc Sơn">
+        <img src="bac-son.jpg" data-base="bac-son" onerror="tryNextExt(this)" alt="Thung lũng Bắc Sơn">
         <div class="ls-photo-overlay">
           <div class="ls-photo-title">🌾 Thung lũng Bắc Sơn</div>
           <div class="ls-photo-en">Bac Son Valley • 🔊 Nghe</div>
         </div>
       </div>
       <div class="ls-photo-card" onclick="selectLangSonPhoto(2, true)">
-        <img src="tam-thanh.png" data-base="tam-thanh" onerror="tryNextExt(this)" alt="Động Tam Thanh">
+        <img src="tam-thanh.jpg" data-base="tam-thanh" onerror="tryNextExt(this)" alt="Động Tam Thanh">
         <div class="ls-photo-overlay">
           <div class="ls-photo-title">⛰️ Động Tam Thanh</div>
           <div class="ls-photo-en">Tam Thanh Cave • 🔊 Nghe</div>
         </div>
       </div>
       <div class="ls-photo-card" onclick="selectLangSonPhoto(3, true)">
-        <img src="phai-ve.png" data-base="phai-ve" onerror="tryNextExt(this)" alt="Cột cờ núi Phai Vệ">
+        <img src="phai-ve.jpg" data-base="phai-ve" onerror="tryNextExt(this)" alt="Cột cờ núi Phai Vệ">
         <div class="ls-photo-overlay">
           <div class="ls-photo-title">🚩 Cột cờ núi Phai Vệ</div>
           <div class="ls-photo-en">Phai Ve Flagpole • 🔊 Nghe</div>
@@ -326,6 +357,7 @@
       </div>
     </div>
     <div id="lsCaptionBox" class="ls-caption-box"></div>
+    <div class="small-note">Phiên âm các địa danh Việt Nam là cách đọc gần đúng theo tiếng Anh, giúp giáo viên giới thiệu quê hương bằng tiếng Anh.</div>
   </div>
 
   <div class="purpose-box">
@@ -335,15 +367,16 @@
 
   <div class="panel">
     <h3 class="section-title">🛠️ 8 Chức năng tạo học liệu song ngữ nhanh</h3>
+    <p class="tools-note">Các chức năng có nhãn <span class="ai-tag" style="margin-left:0;">AI</span> cần bật Trợ lý AI (⚙️ Cài đặt AI). Phần tra cứu bên dưới (10 nhóm hoạt động, 16 môn học, trắc nghiệm, bài hát, Góc ảnh Xứ Lạng) dùng được ngay, không cần AI.</p>
     <div class="tools-8-grid">
-      <button class="tool-card" onclick="useTemplate('cmd')"><span class="tool-ico">🗣️</span><div><div class="tool-name">Tạo câu lệnh lớp học</div><div class="tool-sub">Câu lệnh ngắn gọn, có IPA & nghĩa</div></div></button>
-      <button class="tool-card" onclick="useTemplate('lesson')"><span class="tool-ico">📖</span><div><div class="tool-name">Tạo bài giảng song ngữ</div><div class="tool-sub">Khung tiến trình tiết học 5–7 phút</div></div></button>
-      <button class="tool-card" onclick="useTemplate('dialogue')"><span class="tool-ico">💬</span><div><div class="tool-name">Tạo hội thoại theo chủ đề</div><div class="tool-sub">Hội thoại GV – HS tự nhiên, dễ nói</div></div></button>
-      <button class="tool-card" onclick="useTemplate('vocab')"><span class="tool-ico">🔤</span><div><div class="tool-name">Từ vựng & mẫu câu môn học</div><div class="tool-sub">Thuật ngữ chuẩn theo 16 môn</div></div></button>
-      <button class="tool-card" onclick="useTemplate('quiz')"><span class="tool-ico">📝</span><div><div class="tool-name">Tạo bài tập trắc nghiệm</div><div class="tool-sub">Câu hỏi A, B, C, D kèm đáp án</div></div></button>
-      <button class="tool-card" onclick="useTemplate('game')"><span class="tool-ico">🎲</span><div><div class="tool-name">Tạo trò chơi tiếng Anh</div><div class="tool-sub">Trò chơi khởi động & củng cố lớp</div></div></button>
-      <button class="tool-card" onclick="useTemplate('script')"><span class="tool-ico">🎤</span><div><div class="tool-name">Lời dẫn & hướng dẫn hoạt động</div><div class="tool-sub">Dẫn dắt thảo luận nhóm, thực hành</div></div></button>
-      <button class="tool-card" onclick="useTemplate('translate')"><span class="tool-ico">✨</span><div><div class="tool-name">Dịch & chuẩn hóa câu tiếng Anh</div><div class="tool-sub">Chỉnh sửa câu tự nhiên cho giáo viên</div></div></button>
+      <button class="tool-card" onclick="useTemplate('cmd')"><span class="tool-ico">🗣️</span><div><div class="tool-name">Tạo câu lệnh lớp học <span class="ai-tag">AI</span></div><div class="tool-sub">Câu lệnh ngắn gọn, có IPA & nghĩa</div></div></button>
+      <button class="tool-card" onclick="useTemplate('lesson')"><span class="tool-ico">📖</span><div><div class="tool-name">Tạo bài giảng song ngữ <span class="ai-tag">AI</span></div><div class="tool-sub">Khung tiến trình tiết học 5–7 phút</div></div></button>
+      <button class="tool-card" onclick="useTemplate('dialogue')"><span class="tool-ico">💬</span><div><div class="tool-name">Tạo hội thoại theo chủ đề <span class="ai-tag">AI</span></div><div class="tool-sub">Hội thoại GV – HS tự nhiên, dễ nói</div></div></button>
+      <button class="tool-card" onclick="useTemplate('vocab')"><span class="tool-ico">🔤</span><div><div class="tool-name">Từ vựng & mẫu câu môn học <span class="ai-tag">AI</span></div><div class="tool-sub">Thuật ngữ chuẩn theo 16 môn</div></div></button>
+      <button class="tool-card" onclick="useTemplate('quiz')"><span class="tool-ico">📝</span><div><div class="tool-name">Tạo bài tập trắc nghiệm <span class="ai-tag">AI</span></div><div class="tool-sub">Câu hỏi A, B, C, D kèm đáp án</div></div></button>
+      <button class="tool-card" onclick="useTemplate('game')"><span class="tool-ico">🎲</span><div><div class="tool-name">Tạo trò chơi tiếng Anh <span class="ai-tag">AI</span></div><div class="tool-sub">Trò chơi khởi động & củng cố lớp</div></div></button>
+      <button class="tool-card" onclick="useTemplate('script')"><span class="tool-ico">🎤</span><div><div class="tool-name">Lời dẫn & hướng dẫn hoạt động <span class="ai-tag">AI</span></div><div class="tool-sub">Dẫn dắt thảo luận nhóm, thực hành</div></div></button>
+      <button class="tool-card" onclick="useTemplate('translate')"><span class="tool-ico">✨</span><div><div class="tool-name">Dịch & chuẩn hóa câu tiếng Anh <span class="ai-tag">AI</span></div><div class="tool-sub">Chỉnh sửa câu tự nhiên cho giáo viên</div></div></button>
     </div>
   </div>
 
@@ -357,6 +390,7 @@
       <textarea id="userInput" placeholder="Hãy nhập yêu cầu của thầy cô..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendPrompt(); }"></textarea>
       <button class="btn btn-accent" style="padding: 12px 22px;" onclick="sendPrompt()">✨ Tạo học liệu AI ➤</button>
     </div>
+    <div class="ai-note">🔒 Không nhập thông tin cá nhân của học sinh (họ tên, ngày sinh, địa chỉ...). Khi dùng mã Gemini miễn phí, nội dung gửi đi có thể được Google dùng để cải tiến dịch vụ. Nội dung do AI tạo: thầy/cô vui lòng rà soát phiên âm (IPA) và ngữ cảnh trước khi dùng trên lớp.</div>
   </div>
 
   <div id="workspace" style="scroll-margin-top: 84px; display: grid; gap: 14px;">
@@ -369,7 +403,7 @@
         <label for="audioEngine" style="font-size:0.82rem; font-weight:700;">📱 Loa:</label>
         <select id="audioEngine">
           <option value="auto" selected>Tự động (Máy tính & ĐT)</option>
-          <option value="mobile">Loa điện thoại (Ổn định 100%)</option>
+          <option value="mobile">Loa điện thoại (dự phòng, cần Internet)</option>
         </select>
         <label for="voiceGender" style="font-size:0.82rem; font-weight:700;">🗣️ Giọng:</label>
         <select id="voiceGender">
@@ -392,8 +426,8 @@
         <div class="field">
           <label for="gradeSelect"><span class="step-num">1</span> Khối lớp (Lớp 1 – Lớp 9)</label>
           <select id="gradeSelect">
-            <option value="1">Lớp 1 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
-            <option value="2">Lớp 2 (Tiểu học – 30 câu chào hỏi & xin phép)</option>
+            <option value="1">Lớp 1 (Tiểu học – 20 câu chào hỏi & xin phép)</option>
+            <option value="2">Lớp 2 (Tiểu học – 20 câu chào hỏi & xin phép)</option>
             <option value="3">Lớp 3 (Tiểu học chuẩn)</option>
             <option value="4">Lớp 4 (Tiểu học chuẩn)</option>
             <option value="5" selected>Lớp 5 (Tiểu học chuẩn)</option>
@@ -464,6 +498,15 @@
       Trường Tiểu học Trung học cơ sở Hùng Sơn, xã Tràng Định, tỉnh Lạng Sơn
     </div>
   </div>
+  <div class="footer-sources">
+    <strong>Nguồn tư liệu và công cụ</strong><br/>
+    • Ảnh minh họa các thẻ chức năng: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (theo Giấy phép Unsplash).<br/>
+    • Góc ảnh Xứ Lạng: ảnh thực tế do tác giả lựa chọn từ nguồn công khai quảng bá văn hóa – du lịch địa phương (chi tiết trong hồ sơ dự thi).<br/>
+    • Giọng đọc: công cụ đọc văn bản có sẵn của trình duyệt; trên điện thoại có thể dùng dịch vụ đọc văn bản của Google qua Internet làm phương án dự phòng. Bài hát: chỉ liên kết tới trang tìm kiếm YouTube, không sao chép hay tải lại video.<br/>
+    • Công cụ AI: Google Gemini hỗ trợ soạn mã nguồn, giao diện và gợi ý phiên âm (khai báo đầy đủ trong hồ sơ dự thi); chức năng Trợ lý AI dùng Gemini API qua mã do chính giáo viên cung cấp.<br/>
+    • Trang không thu thập dữ liệu cá nhân; mã API và lịch sử tra cứu chỉ lưu trên trình duyệt của người dùng. Nội dung gửi tới Trợ lý AI do Google xử lý.<br/>
+    Phiên bản 1.1 • Cập nhật 12/2026 <a class="js-feedback" style="display:none;" target="_blank" rel="noopener">• Góp ý / Khảo sát</a>
+  </div>
 </footer>
 
 <div class="modal-backdrop" id="aiModal">
@@ -474,14 +517,17 @@
 2. Bấm <strong>Get API key → Create API key</strong> rồi sao chép mã.<br/>
 3. Dán vào ô bên dưới (chỉ lưu trên trình duyệt của thầy/cô).
     </div>
+    <div class="guide-box" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">
+Tính năng AI dành cho giáo viên từ 18 tuổi, dùng mã của chính mình và không chia sẻ mã cho người khác. Không nhập thông tin cá nhân của học sinh. Nếu báo lỗi tên model, trang sẽ tự thử model khác; thầy/cô cũng có thể đổi tên model ở ô bên dưới.
+    </div>
     <div class="field" style="margin-bottom:12px;">
       <label for="apiKeyInput">Gemini API Key:</label>
       <input type="password" id="apiKeyInput" placeholder="Dán mã AIza... tại đây" />
     </div>
     <div class="field">
       <label for="modelInput">Tên Model Gemini:</label>
-      <input type="text" id="modelInput" list="modelSuggestions" value="gemini-2.5-flash" />
-      <datalist id="modelSuggestions"><option value="gemini-2.5-flash"></option><option value="gemini-2.5-pro"></option><option value="gemini-2.0-flash"></option></datalist>
+      <input type="text" id="modelInput" list="modelSuggestions" value="gemini-3.5-flash" />
+      <datalist id="modelSuggestions"><option value="gemini-3.5-flash"></option><option value="gemini-3.6-flash"></option><option value="gemini-3.5-flash-lite"></option></datalist>
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="disableAI()">Dùng chế độ miễn phí (0đ)</button>
@@ -502,18 +548,34 @@
   </div>
 </div>
 
-<script>
-  const LS_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0ea5e9'/><stop offset='100%' stop-color='#bae6fd'/></linearGradient><linearGradient id='field' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#eab308'/><stop offset='100%' stop-color='#84cc16'/></linearGradient></defs><rect width='600' height='340' fill='url(#sky)'/><circle cx='490' cy='70' r='34' fill='#fef08a' opacity='0.9'/><path d='M0 220 Q120 100 240 190 T480 160 T600 210 L600 340 L0 340 Z' fill='#15803d'/><path d='M0 245 Q160 150 320 225 T600 220 L600 340 L0 340 Z' fill='#166534'/><path d='M0 275 Q200 235 420 275 T600 265 L600 340 L0 340 Z' fill='url(#field)'/><text x='300' y='318' text-anchor='middle' fill='#ffffff' font-family='Arial' font-size='20' font-weight='bold'>XỨ LẠNG QUÊ HƯƠNG</text></svg>`
-  );
+<div class="modal-backdrop" id="guideModal">
+  <div class="modal">
+    <h2>📘 Hướng dẫn dùng nhanh (khoảng 1 phút)</h2>
+    <ol class="guide-steps">
+      <li>Chọn <strong>Khối lớp</strong>, <strong>Nhóm hoạt động</strong> và <strong>Môn học</strong> ở phần tra cứu.</li>
+      <li>Bấm <strong>Tra cứu Câu lệnh lớp học</strong> hoặc <strong>Tra cứu Bài giảng Môn học</strong> để xem câu tiếng Anh, phiên âm (IPA) và nghĩa tiếng Việt.</li>
+      <li>Bấm <strong>🔊 Nghe</strong> để nghe giọng đọc mẫu; chọn tốc độ 0.75x cho học sinh Tiểu học.</li>
+      <li>Bấm <strong>🎮 Tạo Trắc nghiệm</strong> để chơi 3 câu song ngữ; dùng <strong>📄 Xuất Word</strong> hoặc <strong>🖨️ In</strong> khi soạn bài.</li>
+      <li>Muốn tạo học liệu theo yêu cầu riêng: vào <strong>⚙️ Cài đặt AI</strong>, dán mã Gemini API của chính thầy/cô (từ 18 tuổi).</li>
+    </ol>
+    <div class="guide-box">Công cụ hỗ trợ giáo viên, không thay thế giáo viên tiếng Anh. Thầy/cô nên nghe mẫu và cho học sinh nhắc lại; nội dung do AI tạo cần được rà soát trước khi dùng trên lớp.</div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('guideModal')">Đã hiểu</button>
+    </div>
+  </div>
+</div>
 
-  function tryNextExt(img) {
-    const base = img.dataset.base;
-    const step = parseInt(img.dataset.step || "0", 10);
-    if (step === 0) { img.dataset.step = "1"; img.src = base + ".jpg"; }
-    else if (step === 1) { img.dataset.step = "2"; img.src = base + ".jpeg"; }
-    else { img.onerror = null; img.src = LS_FALLBACK_SVG; }
-  }
+<script>
+  const store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+  const DEFAULT_MODEL = "gemini-3.5-flash";
+  const MODEL_FALLBACKS = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  // Dán đường dẫn Google Forms khảo sát vào giữa hai dấu nháy (ví dụ "https://forms.gle/xxxx") để hiện nút "Góp ý".
+  const FEEDBACK_URL = "";
+
 
   const LANGSON_PHOTOS = [
     {
@@ -568,12 +630,12 @@
   }
 
   const CLASSROOM_SONGS = [
-    { title: "1. Hello! How Are You?", level: "Lớp 1–5", lyrics: "Hello, hello, how are you?\nI'm good! I'm great! I'm wonderful!\nI'm ready for my class today!", vi: "Xin chào, em thế nào? Em ổn! Em tuyệt lắm! Em sẵn sàng cho tiết học hôm nay!", tip: "👋 Vẫy tay khi hát 'Hello', giơ ngón cái khi hát 'I'm great!'.", yt: "https://www.youtube.com/results?search_query=Hello+Hello+How+Are+You+Super+Simple+Songs" },
+    { title: "1. Hello! How Are You?", level: "Lớp 1–5", lyrics: "Hello, hello, how are you?\nI'm good! I'm great! I'm wonderful!\nI'm ready for my class today!", vi: "Xin chào, em thế nào? Em ổn! Em tuyệt lắm! Em sẵn sàng cho tiết học hôm nay!", tip: "👋 Vẫy tay khi hát 'Hello', giơ ngón cái khi hát 'I'm great!'.", yt: "https://www.youtube.com/results?search_query=Hello+How+Are+You+song+for+kids" },
     { title: "2. If You're Happy and You Know It", level: "Lớp 1–6", lyrics: "If you're happy and you know it, clap your hands!\nIf you're happy and you know it, stomp your feet!\nIf you're happy and you know it, shout Hooray!", vi: "Nếu em vui, hãy vỗ tay! Hãy giậm chân! Hãy hô to Hooray!", tip: "👏 Vỗ tay 2 nhịp, giậm chân 2 nhịp, giơ 2 tay hô 'Hooray!'.", yt: "https://www.youtube.com/results?search_query=If+You+Are+Happy+And+You+Know+It+kids+song" },
-    { title: "3. Head, Shoulders, Knees and Toes", level: "Lớp 1–5", lyrics: "Head, shoulders, knees and toes, knees and toes!\nEyes and ears and mouth and nose!", vi: "Đầu, vai, đầu gối và ngón chân! Mắt, tai, miệng và mũi!", tip: "🤸 Hát chậm vòng 1, tăng tốc dần để HS chạm đúng bộ phận cơ thể.", yt: "https://www.youtube.com/results?search_query=Head+Shoulders+Knees+And+Toes+Super+Simple+Songs" },
+    { title: "3. Head, Shoulders, Knees and Toes", level: "Lớp 1–5", lyrics: "Head, shoulders, knees and toes, knees and toes!\nEyes and ears and mouth and nose!", vi: "Đầu, vai, đầu gối và ngón chân! Mắt, tai, miệng và mũi!", tip: "🤸 Hát chậm vòng 1, tăng tốc dần để HS chạm đúng bộ phận cơ thể.", yt: "https://www.youtube.com/results?search_query=Head+Shoulders+Knees+And+Toes+song+for+kids" },
     { title: "4. Seven Days of the Week", level: "Lớp 1–6", lyrics: "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday!\nThe days of the week! Let's clap and sing along!", vi: "Thứ Hai đến Chủ Nhật! Các ngày trong tuần!", tip: "📅 Đếm ngón tay từ 1 đến 7 theo từng thứ và vỗ tay theo nhịp.", yt: "https://www.youtube.com/results?search_query=Days+of+the+Week+Song+for+Kids" },
-    { title: "5. Clean Up Song", level: "Lớp 1–5", lyrics: "Clean up, clean up, everybody, everywhere!\nClean up, clean up, everybody do your share!", vi: "Dọn dẹp nào mọi người ơi! Cùng cất đồ dùng gọn gàng nhé!", tip: "🧹 Bật khi kết thúc tiết Mỹ thuật hoặc thảo luận nhóm.", yt: "https://www.youtube.com/results?search_query=Clean+Up+Song+Super+Simple+Songs" },
-    { title: "6. Bye Bye Goodbye", level: "Lớp 1–9", lyrics: "Bye bye, goodbye! Bye bye, bye bye, goodbye!\nSee you next time!", vi: "Tạm biệt nhé! Hẹn gặp lại các em vào tiết học sau!", tip: "🎒 Cả lớp đứng lên vẫy tay chào thầy/cô trước khi tan học.", yt: "https://www.youtube.com/results?search_query=Bye+Bye+Goodbye+Super+Simple+Songs" }
+    { title: "5. Clean Up Song", level: "Lớp 1–5", lyrics: "Clean up, clean up, everybody, everywhere!\nClean up, clean up, everybody do your share!", vi: "Dọn dẹp nào mọi người ơi! Cùng cất đồ dùng gọn gàng nhé!", tip: "🧹 Bật khi kết thúc tiết Mỹ thuật hoặc thảo luận nhóm.", yt: "https://www.youtube.com/results?search_query=Clean+Up+Song+for+kids" },
+    { title: "6. Bye Bye Goodbye", level: "Lớp 1–9", lyrics: "Bye bye, goodbye! Bye bye, bye bye, goodbye!\nSee you next time!", vi: "Tạm biệt nhé! Hẹn gặp lại các em vào tiết học sau!", tip: "🎒 Cả lớp đứng lên vẫy tay chào thầy/cô trước khi tan học.", yt: "https://www.youtube.com/results?search_query=Bye+Bye+Goodbye+song+for+kids" }
   ];
 
   function showClassroomSongs() {
@@ -848,9 +910,9 @@
   }
 
   function saveHistory(label, actionData) {
-    const list = JSON.parse(localStorage.getItem("hs_history") || "[]");
+    const list = JSON.parse(store.get("hs_history") || "[]");
     list.unshift({ label, time: new Date().toLocaleTimeString("vi-VN"), actionData });
-    localStorage.setItem("hs_history", JSON.stringify(list.slice(0, 20)));
+    store.set("hs_history", JSON.stringify(list.slice(0, 20)));
   }
 
   function lookupActivity() {
@@ -884,10 +946,35 @@
   }
 
   function updateModeBadge() {
-    const key = localStorage.getItem("hs_gemini_key"), m = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
+    const key = store.get("hs_gemini_key"), m = store.get("hs_gemini_model") || DEFAULT_MODEL;
     const b = document.getElementById("modeBadge");
     b.textContent = key ? `AI Gemini Trực tuyến (${m})` : "Tra cứu miễn phí (0đ)";
     b.classList.toggle("ai-on", !!key);
+  }
+
+  const SYSTEM_PROMPT = "Bạn là TEACHER'S ENGLISH AI, trợ lý cho giáo viên lớp 1-9 tại Việt Nam, đặc biệt là giáo viên không chuyên tiếng Anh. Trình bày ngắn gọn gồm Tiếng Anh, phiên âm IPA, nghĩa tiếng Việt (không dùng từ 'con'). Nếu không chắc về phiên âm hoặc thuật ngữ, hãy nói rõ để giáo viên kiểm tra lại.";
+
+  async function callGemini(model, apiKey, text, useQueryKey) {
+    let url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+    const headers = { "Content-Type": "application/json" };
+    if (useQueryKey) url += "?key=" + encodeURIComponent(apiKey); else headers["x-goog-api-key"] = apiKey;
+    const res = await fetch(url, {
+      method: "POST", headers: headers,
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }, contents: [{ role: "user", parts: [{ text: text }] }] })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  function geminiErrorMessage(status, data) {
+    const m = (data && data.error && data.error.message) ? data.error.message : "";
+    if (status === 400 && /API key/i.test(m)) return "Mã API chưa đúng. Thầy/cô kiểm tra lại mã (bắt đầu bằng AIza) trong ⚙️ Cài đặt AI.";
+    if (status === 401 || status === 403) return "Mã API không có quyền sử dụng hoặc đã bị giới hạn. Thầy/cô có thể tạo mã mới tại aistudio.google.com.";
+    if (status === 404) return "Tên model không còn khả dụng. Vào ⚙️ Cài đặt AI để chọn model khác (ví dụ gemini-3.5-flash).";
+    if (status === 429) return "Mã API đã hết hạn mức tạm thời. Thầy/cô vui lòng thử lại sau ít phút hoặc dùng phần tra cứu có sẵn bên dưới.";
+    if (status >= 500) return "Dịch vụ AI của Google đang bận. Thầy/cô vui lòng thử lại sau ít phút.";
+    return "Không nhận được phản hồi từ AI (mã lỗi " + status + ").";
   }
 
   async function sendPrompt() {
@@ -896,24 +983,33 @@
     inp.value = "";
     document.getElementById("chatBox").scrollIntoView({ behavior: "smooth", block: "center" });
     appendMsg("user", escapeHtml(text));
-    const apiKey = localStorage.getItem("hs_gemini_key"), model = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash";
+    const apiKey = store.get("hs_gemini_key");
     if (!apiKey) { appendMsg("bot", `<h3>💡 Đang ở chế độ Tra cứu miễn phí (0đ)</h3><p>Bấm <strong>⚙️ Cài đặt AI</strong> ở góc trên để dán mã Gemini API miễn phí nếu muốn tạo học liệu tùy biến, hoặc dùng ngay bộ tra cứu 10 hoạt động & 16 môn học có sẵn bên dưới.</p>`); return; }
+    const saved = store.get("hs_gemini_model") || DEFAULT_MODEL;
+    const candidates = [saved].concat(MODEL_FALLBACKS.filter(function (m) { return m !== saved; }));
     appendMsg("bot", `<em id="loadingAi" style="color:var(--primary);">⏳ Đang thiết kế học liệu song ngữ...</em>`);
+    let data = null, usedModel = null, lastStatus = 0, lastData = null, sawQuota = false, networkError = false;
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Bạn là TEACHER'S ENGLISH AI cho giáo viên lớp 1-9 tại Việt Nam. Trình bày ngắn gọn gồm Tiếng Anh, IPA, nghĩa tiếng Việt (không dùng từ 'con'). Yêu cầu: " + text }] }] })
-      });
-      const data = await res.json();
-      const ld = document.getElementById("loadingAi"); if (ld) ld.parentElement.remove();
-      if (data.error) { appendMsg("bot", `<h3>⚠️ Lỗi kết nối AI</h3><p>${escapeHtml(data.error.message)}</p>`); return; }
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi.";
-      appendMsg("bot", `<h3>🤖 Học liệu từ TEACHER'S ENGLISH AI</h3><div>${escapeHtml(reply).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>")}</div>`);
-      saveHistory("AI: " + text.slice(0, 45), { type: "prompt", text });
-    } catch {
-      const ld = document.getElementById("loadingAi"); if (ld) ld.parentElement.remove();
-      appendMsg("bot", `<h3>⚠️ Không thể kết nối mạng</h3><p>Vui lòng kiểm tra Internet.</p>`);
-    }
+      for (const model of candidates) {
+        let r;
+        try { r = await callGemini(model, apiKey, text, false); }
+        catch (e) { r = await callGemini(model, apiKey, text, true); }
+        lastStatus = r.status; lastData = r.data;
+        if (r.status === 429) sawQuota = true;
+        if (r.ok) { data = r.data; usedModel = model; break; }
+        if (r.status !== 404 && r.status !== 429) break;
+      }
+    } catch (e) { networkError = true; }
+    const ld = document.getElementById("loadingAi"); if (ld) ld.parentElement.remove();
+    if (networkError) { appendMsg("bot", `<h3>⚠️ Không thể kết nối mạng</h3><p>Vui lòng kiểm tra Internet rồi thử lại.</p>`); return; }
+    if (!data) { appendMsg("bot", `<h3>⚠️ Lỗi kết nối AI</h3><p>${escapeHtml(geminiErrorMessage(sawQuota ? 429 : lastStatus, lastData))}</p>`); return; }
+    if (usedModel !== saved) { store.set("hs_gemini_model", usedModel); updateModeBadge(); }
+    let reply = "";
+    try { reply = data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join(""); } catch (e) { reply = ""; }
+    if (!reply) { appendMsg("bot", `<h3>⚠️ AI chưa trả về nội dung</h3><p>Có thể do bộ lọc an toàn. Thầy/cô thử diễn đạt lại yêu cầu rõ hơn nhé.</p>`); return; }
+    const switched = usedModel !== saved ? `<p style="font-size:0.82rem;color:#64748b;">ℹ️ Model "${escapeHtml(saved)}" không dùng được nên trang đã tự chuyển sang "${escapeHtml(usedModel)}".</p>` : "";
+    appendMsg("bot", `<h3>🤖 Học liệu từ TEACHER'S ENGLISH AI</h3>${switched}<div>${escapeHtml(reply).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>")}</div><div class="ai-label">⚠️ Nội dung do AI tạo: thầy/cô vui lòng rà soát phiên âm (IPA), nghĩa và ngữ cảnh trước khi dùng trên lớp.</div>`);
+    saveHistory("AI: " + text.slice(0, 45), { type: "prompt", text: text });
   }
 
   function exportToWord() {
@@ -921,18 +1017,18 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(['\ufeff', htmlDoc], { type: 'application/msword' })); a.download = "Hoc_lieu_Teachers_English_AI.doc"; a.click();
   }
 
-  function openModal(id) { if (id === "aiModal") { document.getElementById("apiKeyInput").value = localStorage.getItem("hs_gemini_key") || ""; document.getElementById("modelInput").value = localStorage.getItem("hs_gemini_model") || "gemini-2.5-flash"; } document.getElementById(id).classList.add("open"); }
+  function openModal(id) { if (id === "aiModal") { document.getElementById("apiKeyInput").value = store.get("hs_gemini_key") || ""; document.getElementById("modelInput").value = store.get("hs_gemini_model") || DEFAULT_MODEL; } document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-  function saveAI() { const k = document.getElementById("apiKeyInput").value.trim(), m = document.getElementById("modelInput").value.trim() || "gemini-2.5-flash"; if (k) localStorage.setItem("hs_gemini_key", k); localStorage.setItem("hs_gemini_model", m); updateModeBadge(); closeModal("aiModal"); alert("Đã lưu cấu hình AI!"); }
-  function disableAI() { localStorage.removeItem("hs_gemini_key"); updateModeBadge(); closeModal("aiModal"); }
+  function saveAI() { const k = document.getElementById("apiKeyInput").value.trim(), m = document.getElementById("modelInput").value.trim() || DEFAULT_MODEL; if (k) store.set("hs_gemini_key", k); store.set("hs_gemini_model", m); updateModeBadge(); closeModal("aiModal"); alert("Đã lưu cấu hình AI!"); }
+  function disableAI() { store.del("hs_gemini_key"); updateModeBadge(); closeModal("aiModal"); }
 
   function openHistory() {
-    const list = JSON.parse(localStorage.getItem("hs_history") || "[]");
+    const list = JSON.parse(store.get("hs_history") || "[]");
     document.getElementById("historyList").innerHTML = list.length ? list.map((it, i) => `<div class="history-item" onclick="replayHistory(${i})"><span>${escapeHtml(it.label)}</span><span style="color:var(--muted);font-size:0.8rem;">${escapeHtml(it.time)}</span></div>`).join("") : "<p style='color:var(--muted)'>Chưa có lịch sử.</p>";
     openModal("historyModal");
   }
   function replayHistory(i) {
-    const it = JSON.parse(localStorage.getItem("hs_history") || "[]")[i]; closeModal("historyModal");
+    const it = JSON.parse(store.get("hs_history") || "[]")[i]; closeModal("historyModal");
     if (!it || !it.actionData) return; const d = it.actionData;
     if (d.type === "quiz") { document.getElementById("subjectSelect").value = d.subKey; generateQuickQuiz(); }
     else if (d.type === "songs") showClassroomSongs();
@@ -940,12 +1036,18 @@
     else if (d.type === "subject") { document.getElementById("gradeSelect").value = d.grade; document.getElementById("subjectSelect").value = d.subKey; lookupSubject(); }
     else if (d.type === "prompt") { document.getElementById("userInput").value = d.text; sendPrompt(); }
   }
-  function clearHistory() { localStorage.removeItem("hs_history"); openHistory(); }
+  function clearHistory() { store.del("hs_history"); openHistory(); }
   function clearChat() { document.getElementById("chatBox").innerHTML = ""; showWelcome(); }
 
   function showWelcome() {
-    appendMsg("bot", `<h3>👋 Chào mừng thầy/cô đến với TEACHER'S ENGLISH AI!</h3><ul style="margin:6px 0;padding-left:20px;color:#334155;"><li>Bấm vào <strong>5 Thẻ nổi bật</strong> hoặc <strong>Góc ảnh Xứ Lạng</strong> phía trên để xem câu giới thiệu song ngữ và nghe phát âm.</li><li>Nhập yêu cầu tự do vào khung <strong>🤖 TRỢ LÝ AI GIÁO VIÊN</strong> hoặc tra cứu nhanh 10 nhóm hoạt động & 16 môn học bên trên.</li></ul>`);
+    appendMsg("bot", `<h3>👋 Chào mừng thầy/cô đến với TEACHER'S ENGLISH AI!</h3><ul style="margin:6px 0;padding-left:20px;color:#334155;"><li>Bấm vào <strong>5 Thẻ nổi bật</strong> hoặc <strong>Góc ảnh Xứ Lạng</strong> phía trên để xem câu giới thiệu song ngữ và nghe phát âm.</li><li>Nhập yêu cầu tự do vào khung <strong>🤖 TRỢ LÝ AI GIÁO VIÊN</strong> hoặc tra cứu nhanh 10 nhóm hoạt động & 16 môn học bên trên.</li><li>Các chức năng có nhãn <strong>AI</strong> cần bật Trợ lý AI trong <strong>⚙️ Cài đặt AI</strong>; phần tra cứu dùng được ngay, không cần AI.</li></ul>`);
   }
+
+  document.querySelectorAll(".ls-photo-card").forEach(function (el) {
+    el.setAttribute("tabindex", "0"); el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
+  });
+  document.querySelectorAll(".js-feedback").forEach(function (a) { if (FEEDBACK_URL) { a.href = FEEDBACK_URL; a.style.display = ""; } });
 
   // Khởi chạy mặc định
   selectLangSonPhoto(0, false);

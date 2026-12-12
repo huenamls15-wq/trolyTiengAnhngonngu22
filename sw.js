@@ -5,7 +5,7 @@
  *
  * Khi cập nhật nội dung: tăng số VERSION bên dưới (ví dụ "1.3.1") để mọi máy tải bản mới.
  */
-const VERSION = "1.3.0";
+const VERSION = "1.3.1";
 const CACHE_PREFIX = "teacher-english-ai-";
 const CACHE = CACHE_PREFIX + VERSION;
 

@@ -1,7 +1,7 @@
 {
   "name": "TEACHER'S ENGLISH AI – Trợ lý tiếng Anh cho giáo viên lớp 1–9",
   "short_name": "English AI",
-  "description": "Câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn. Dùng được khi mất mạng.",
+  "description": "Câu lệnh lớp học, phiên âm IPA, giọng đọc mẫu, 16 môn học và văn hóa Lạng Sơn. Dùng được khi mất mạng (sau lần mở đầu tiên có mạng).",
   "lang": "vi",
   "dir": "ltr",
   "id": "./",
